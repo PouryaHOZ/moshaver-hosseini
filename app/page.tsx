@@ -22,7 +22,7 @@ export default function Main(){
             <h2 className="text-xl text-slate-700">من <span className="text-blue-500 text-2xl">دکتر محمد مهدی حسینی</span> هستم</h2>
             <h2>دانشجوی <span className="text-blue-500 font-morvarid text-3xl">پزشکی قم</span> و <span className="text-blue-500 font-morvarid text-3xl">دبیر رسمی</span> آموزش و پرورش</h2>
             <FadeIn><h2 className="flex flex-col-reverse items-center gap-2"><Image className='size-16' src={trophyPrizeMedal} alt=""/><span>با <span className="text-yellow-500 text-4xl font-khodkar">بیش از 5 سال</span> سابقه تدریس در تیزهوشان و آموزشگاه های معتبر تهران!</span></h2></FadeIn>
-            <FadeIn><h2>آماده هستم تا به شما در رسید به اهدافتون راهنمایی کنم!</h2></FadeIn>
+            <FadeIn><h2>افتخار دارم تا شما رو در مسیر موفقیت همراهی کنم</h2></FadeIn>
             <FadeIn><Image quality={10} className="size-80 mx-auto" src={rocket} alt="با آموزشگاه کنکوری ما در قم، پیشرفت بکنید!"/></FadeIn>
         </div></ZoomIn>
         <ZoomIn><div className="flex px-2 flex-col leading-loose gap-10 bg-emerald-50 py-16">
@@ -41,14 +41,14 @@ export default function Main(){
                 <FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
                 <Image quality={10} className="size-64" src={classIcon} alt="مشاوره کنکور قم"/>
                 <h1 className="text-2xl font-bold text-center">تدریس حرفه ای فیزیک و شیمی، چه در منزل، چه در آموزشگاه!</h1>
-                <h2 className="text-xl font-bold text-right text-slate-700">
+                <h2 className="text-xl font-bold text-center text-slate-700">
                 تمامی مباحث فیزیک و شیمی را از پایه تا پیشرفته به شما تدریس می‌کنم تا در کنکور و امتحانات نهایی بهترین نتیجه را بگیرید. تدریس برای پسران و دختران به‌صورت خصوصی و در منزل یا آموزشگاه، متناسب با نیاز شما انجام میشه.
                 </h2>
                 </div></FadeIn>
                 <FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
                 <Image quality={10} className="size-64" src={maleStudentStudyingIcon} alt="مشاوره کنکور قم"/>
                 <h1 className="text-2xl font-bold text-center">آمادگی برای امتحانات نهایی و کنکور!</h1>
-                <h2 className="text-xl font-bold text-right text-slate-700">
+                <h2 className="text-xl font-bold text-center text-slate-700">
                 تکنیک های تست زنی، روش های دادن امتحانات نهایی و شیوه خوندن دروس برای کنکور و امتحانات نهایی، همه این ها رو به شما یاد میدم تا بالاترین درصد ممکن و نمره 20 بگیرید!
                 </h2>
                 <h2 className="text-2xl font-bold text-center text-emerald-700">
@@ -58,7 +58,7 @@ export default function Main(){
                 <FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
                 <Image quality={10} className="size-64" src={stepUpMaleIcon} alt="مشاوره کنکور قم"/>
                 <h1 className="text-2xl font-bold text-center">مشاوره تحصیلی!</h1>
-                <h2 className="text-xl font-bold text-right text-slate-700">
+                <h2 className="text-xl font-bold text-center text-slate-700">
                     برای موفقیت و قبولی در مدارس تیزهوشان و دیگر مدارس برتر، برنامه ریزی دقیق و هدفمند به شما ارائه میدم
                 </h2>
                 <h2 className="text-2xl font-bold text-center text-emerald-700">
@@ -68,7 +68,7 @@ export default function Main(){
                 <FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
                 <Image quality={10} className="size-64" src={supportingBussinessIcon} alt="آموزشگاه کنکور قم"/>
                 <h1 className="text-2xl font-bold text-center">پشتیبانی و پیگیری!</h1>
-                <h2 className="text-xl font-bold text-right text-slate-700">
+                <h2 className="text-xl font-bold text-center text-slate-700">
                     در تمام طول مسیر همراه شما هستم تا هر سوالی یا چالشی براتون پیش اومد، حل کنم و در اینکه با برنامه پیش برید، کمک میکنم.
                     <br/>
                     با انگیزه و انرژی مثبت همیشه کنار شما هستم!
@@ -124,16 +124,16 @@ export default function Main(){
                     کیفیت بالا و قیمت مناسب!
                 </h1>
                 <h2 className="text-justify ">
-                    اگه مشکل مالی هم داشته باشید، با شما کنار میام و نمیزارم از خدماتم محروم بشید!
+                    با هر شرایط مالی که دارید، به شما خدمات مشاوره ارائه میدم!
                     <br/>
-                    و مطمئن باشید کیفیت رو حفظ میکنم و به بهترین شکل خدماتم رو ارائه میدم!
+                    با همون کیفیت بالا
                 </h2>
             </div>
             </div></FadeIn>
         </div></ZoomIn>
         <ZoomIn><div className='flex flex-col py-16 gap-24 bg-amber-50'>
             <h1 className="text-2xl font-bold text-amber-600 text-center">
-                برای دریافت مشاوره و اطلاعات بیشتر، همین حالا با من تماس بگیرید!
+            برای شروع یک مسیر موفقیت‌آمیز در کنکور، همین حالا تماس بگیرید و اولین قدم رو به سوی آینده‌ای درخشان بردارید!
             </h1>
             <h2 className="text-xl font-bold text-amber-600 text-center">
                 مطمئن باشید، یک جلسه کافیه تا تفاوت رو حس کنید!
