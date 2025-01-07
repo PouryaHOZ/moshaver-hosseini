@@ -14,6 +14,6 @@ export default function Introduction(){
             <h2>دانشجوی <span className="text-blue-500 font-morvarid text-3xl">پزشکی قم</span> و <span className="text-blue-500 font-morvarid text-3xl">دبیر رسمی</span> آموزش و پرورش</h2>
             <FadeIn><h2 className="flex flex-col-reverse items-center gap-2"><Image quality={1} className='size-16' src={trophyPrizeMedal} alt=""/><span>با <span className="text-yellow-500 text-4xl font-khodkar">بیش از 5 سال</span> سابقه تدریس در تیزهوشان و آموزشگاه های معتبر تهران!</span></h2></FadeIn>
             <FadeIn><h2>افتخار دارم تا شما رو در مسیر موفقیت همراهی کنم</h2></FadeIn>
-            <FadeIn><Image quality={5} className="size-80 mx-auto" src={rocket} alt="با آموزشگاه کنکوری ما در قم، پیشرفت بکنید!"/></FadeIn>
+            <FadeIn><Image quality={1} className="size-80 mx-auto" src={rocket} alt="با آموزشگاه کنکوری ما در قم، پیشرفت بکنید!"/></FadeIn>
         </div></>)
 }

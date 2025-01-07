@@ -5,9 +5,9 @@ import teacherIcon from '@/public/icons/teacher.svg'
 import miladTower from '@/public/img/milad-tower.png'
 import savingsIcon from '@/public/icons/savings.svg'
 
-function WhyUsElement({info, className, classNameImage}:{info:{icon:string, title:string, description:string}, className?:string, classNameImage?:string}) {
-    return(<FadeIn><div className={"flex items-center "+className}>
-        <div className="w-32"><Image quality={1} src={info.icon} className={"size-32 w-fit mx-auto "+classNameImage} alt=""/></div>
+function WhyUsElement({info}:{info:{icon:string, title:string, description:string, className?:string, classNameImage?:string}}) {
+    return(<FadeIn><div className={"flex items-center "+info.className}>
+        <div className="w-32"><Image quality={1} src={info.icon} className={"size-32 w-fit mx-auto "+info.classNameImage} alt=""/></div>
         <div className="flex-1 flex-col items-center">
             <h1 className="text-2xl text-indigo-700 font-bold">
                 {info.title}
@@ -19,6 +19,8 @@ function WhyUsElement({info, className, classNameImage}:{info:{icon:string, titl
         </div>
         </FadeIn>)
 }
+
+
 export default function WhyUs(){
     const whyUsList = [
         {
@@ -30,6 +32,8 @@ export default function WhyUs(){
             icon:teacherIcon,
             title:"مدرس رسمی آموزش و پرورش هستم",
             description:"پس به بهترین شیوه میتونم تدریس کنم",
+            className: "flex-row-reverse",
+            classNameImage: 'scale-x-[-1]',
         },
         {
             icon:miladTower,
@@ -40,15 +44,13 @@ export default function WhyUs(){
             icon:savingsIcon,
             title:"کیفیت بالا و قیمت مناسب!",
             description:"با هر شرایط مالی که دارید، به شما خدمات مشاوره ارائه میدم! با همون کیفیت بالا!",
+            className: "flex-row-reverse",
         }
     ]
     return(<ZoomIn><div className="flex flex-col bg-indigo-50 items-center text-md text-center py-16 px-2 leading-loose gap-24">
         <h1 className="text-4xl font-bold text-indigo-500 text-center">
             چرا من؟
         </h1>
-        <WhyUsElement info={whyUsList[0]}/>
-        <WhyUsElement className="flex-row-reverse" classNameImage=' scale-x-[-1]' info={whyUsList[1]}/>
-        <WhyUsElement info={whyUsList[2]}/>
-        <WhyUsElement className="flex-row-reverse" info={whyUsList[3]}/>
+        {whyUsList.map((info, index)=>(<WhyUsElement key={index} info={info}/>))}
     </div></ZoomIn>)
 }
