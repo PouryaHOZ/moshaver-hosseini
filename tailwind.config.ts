@@ -10,8 +10,6 @@ const config: Config = {
     extend: {
       fontFamily: {
         iransans: "var(--font-iransans)",
-        khodkar: "var(--font-khodkar)",
-        bzibar: "var(--font-bziba)",
         morvarid: "var(--font-morvarid)",
 
       },
