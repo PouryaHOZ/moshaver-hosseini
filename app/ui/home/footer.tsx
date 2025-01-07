@@ -5,6 +5,6 @@ export default function Footer(){
         <h1 className="bottom-4 relative py-1 border-2 border-indigo-600 px-2 bg-indigo-200 rounded-2xl w-fit mx-auto">حقوق این سایت برای <span className="font-bold text-black">دکتر محمدمهدی حسینی</span> محفوظ است</h1>
         <div className="flex gap-2 w-full justify-center items-center"><h1>
             طراحی و توسعه و بهینه سازی <span className="font-bold text-black">پوریا حبیب اله زاده</span>
-        </h1><Image src={pouryaHOZ} className="size-12 rounded-full" alt="پوریا حبیب اله زاده"/></div>
+        </h1><Image quality={1} src={pouryaHOZ} className="size-12 rounded-full" alt="پوریا حبیب اله زاده"/></div>
     </footer>)
 }

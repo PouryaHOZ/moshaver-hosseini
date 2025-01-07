@@ -7,7 +7,7 @@ import savingsIcon from '@/public/icons/savings.svg'
 
 function WhyUsElement({info, className, classNameImage}:{info:{icon:string, title:string, description:string}, className?:string, classNameImage?:string}) {
     return(<FadeIn><div className={"flex items-center "+className}>
-        <div className="w-32"><Image src={info.icon} className={"size-32 w-fit mx-auto "+classNameImage} alt=""/></div>
+        <div className="w-32"><Image quality={1} src={info.icon} className={"size-32 w-fit mx-auto "+classNameImage} alt=""/></div>
         <div className="flex-1 flex-col items-center">
             <h1 className="text-2xl text-indigo-700 font-bold">
                 {info.title}
