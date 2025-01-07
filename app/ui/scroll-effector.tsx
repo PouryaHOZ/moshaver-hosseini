@@ -3,13 +3,13 @@
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { /*useEffect,*/ useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ZoomIn({children}:{children: React.ReactNode}){
     const sectionRef = useRef(null);
-    /*useEffect(() => {
+    useEffect(() => {
         gsap.fromTo(
           sectionRef.current,
           { opacity: 0 },
@@ -25,13 +25,13 @@ export function ZoomIn({children}:{children: React.ReactNode}){
             },
           }
         );
-      }, []);*/
+      }, []);
     return(<div ref={sectionRef}>{children}</div>)
 }
 
 export function FadeIn({children}:{children: React.ReactNode}){
     const sectionRef = useRef(null);
-    /*useEffect(() => {
+    useEffect(() => {
         gsap.fromTo(
           sectionRef.current,
           { opacity: 0, y: 100 },
@@ -47,6 +47,6 @@ export function FadeIn({children}:{children: React.ReactNode}){
             },
           }
         );
-      }, []);*/
+      }, []);
     return(<div ref={sectionRef}>{children}</div>)
 }
