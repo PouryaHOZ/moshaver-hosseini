@@ -5,14 +5,14 @@ import teacherIcon from '@/public/icons/teacher.svg'
 import miladTower from '@/public/img/milad-tower.png'
 import savingsIcon from '@/public/icons/savings.svg'
 
-function WhyUsElement({info}:{info:{icon:string, title:string, description:string, className?:string, classNameImage?:string}}) {
+function WhyUsElement({info}:{info:{icon:string, alt:string, title:string, description:string, className?:string, classNameImage?:string}}) {
     return(<FadeIn><div className={"flex items-center "+info.className}>
-        <div className="w-32"><Image quality={1} src={info.icon} className={"size-32 w-fit mx-auto "+info.classNameImage} alt=""/></div>
+        <div className="w-32"><Image src={info.icon} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={"size-32 w-fit mx-auto "+info.classNameImage} alt={info.alt}/></div>
         <div className="flex-1 flex-col items-center">
             <h1 className="text-2xl text-indigo-700 font-bold">
                 {info.title}
             </h1>
-            <h2 className="text-justify ">
+            <h2 className="text-justify">
                 {info.description}
             </h2>
         </div>
@@ -25,11 +25,13 @@ export default function WhyUs(){
     const whyUsList = [
         {
             icon:doctorIcon,
+            alt:"عکس دانشجو پزشکی در قم",
             title:"دانشجوی پزشکی قم هستم",
             description:"پس من تمام این مسیر رو گذروندم و کامل با مسیر رتبه برتری آشنایی دارم",
         },
         {
             icon:teacherIcon,
+            alt:"عکس تدریس فیزیک و شیمی در آموزشگاه قم",
             title:"مدرس رسمی آموزش و پرورش هستم",
             description:"پس به بهترین شیوه میتونم تدریس کنم",
             className: "flex-row-reverse",
@@ -37,11 +39,13 @@ export default function WhyUs(){
         },
         {
             icon:miladTower,
+            alt:"عکس برج میلاد بابت تدریس در آموزشگاه های تهران",
             title:"سابقه تدریس و مشاوره مدارس تیزهوشان و موسسات تهران و مدرسه ماندگار امام صادق قم دارم",
             description:"پس هم تجربه خیلی خوبی در تدریس دارم و هم به بهترین ها مشاوره دادم",
         },
         {
             icon:savingsIcon,
+            alt:"عکس قلک برای کیفیت بالا و قیمت به صرفه",
             title:"کیفیت بالا و قیمت مناسب!",
             description:"با هر شرایط مالی که دارید، به شما خدمات مشاوره ارائه میدم! با همون کیفیت بالا!",
             className: "flex-row-reverse",
