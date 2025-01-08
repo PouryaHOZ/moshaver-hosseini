@@ -52,6 +52,7 @@ export default function RootLayout({
     <html lang="fa" dir="rtl">
       <head>
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
+        <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}>
         {children}
