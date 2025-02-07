@@ -19,8 +19,8 @@ export function ZoomIn({children}:{children: React.ReactNode}){
             duration: 1,
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 80%', // When 80% of viewport enters
-              end: 'bottom 20%', // When 20% of viewport leaves
+              start: 'top 90%', // When 80% of viewport enters
+              end: 'bottom 10%', // When 20% of viewport leaves
               toggleActions: 'play none none none', // Play animation on enter
             },
           }
@@ -41,8 +41,8 @@ export function FadeIn({children}:{children: React.ReactNode}){
             duration: 1,
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 80%', // When 80% of viewport enters
-              end: 'bottom 20%', // When 20% of viewport leaves
+              start: 'top 90%', // When 80% of viewport enters
+              end: 'bottom 10%', // When 20% of viewport leaves
               toggleActions: 'play none none none', // Play animation on enter
             },
           }
