@@ -3,6 +3,6 @@ import { usePathname } from "next/navigation";
 
 export default function CanonicalUrl(){
     const pathname = usePathname(); // گرفتن مسیر صفحه جاری
-    const canonicalUrl = `https://testyara.ir${pathname}`;
+    const canonicalUrl = `https://moshaverhosseini.ir${pathname}`;
     return(<link rel="canonical" href={canonicalUrl} />)
 }
