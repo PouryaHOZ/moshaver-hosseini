@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleAnalytics } from "@next/third-parties/google";
+import CanonicalUrl from "./ui/canonical-url";
 
 export const metadata: Metadata = {
   title: 'مشاوره کنکور و مدرس فیزیک و شیمی در قم | دکتر حسینی',
@@ -59,6 +60,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
+        <CanonicalUrl/>
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}>
         {children}
