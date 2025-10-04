@@ -12,7 +12,7 @@ function WhyUsElement({info}:{info:{icon:string, alt:string, title:string, descr
             <h1 className="text-2xl text-indigo-700 font-bold">
                 {info.title}
             </h1>
-            <h2 className="text-justify">
+            <h2 className="">
                 {info.description}
             </h2>
         </div>
