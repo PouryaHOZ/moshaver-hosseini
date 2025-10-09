@@ -6,7 +6,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import CanonicalUrl from "./ui/canonical-url";
 
 export const metadata: Metadata = {
-  title: 'مشاوره کنکور و مدرس فیزیک و شیمی در قم | دکتر حسینی',
+  title: 'مشاوره کنکور در قم | مدرس فیزیک و شیمی | دکتر حسینی',
   description: 'دکتر محمد مهدی حسینی، دانشجوی پزشکی قم و دبیر رسمی آموزش و پرورش با 5 سال تجربه تدریس فیزیک و شیمی در تیزهوشان تهران. مشاوره کنکور تجربی و ریاضی، قبولی در پزشکی و رشته‌های برتر.',
   openGraph:{
     siteName:"مشاور حسینی",

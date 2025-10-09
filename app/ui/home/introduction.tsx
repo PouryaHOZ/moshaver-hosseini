@@ -7,7 +7,7 @@ import { FadeIn } from '../scroll-effector'
 
 export default function Introduction(){
     return(<>
-        <Image quality={5} fetchPriority='high' loading='eager' className="object-cover mx-auto h-[50vh]" src={introductionImage} alt="دکتر محمدمهدی حسینی، مشاور و مدرس کنکور قم"/>
+        <Image fetchPriority='high' loading='eager' className="object-cover mx-auto h-[50vh]" src={introductionImage} alt="دکتر محمدمهدی حسینی، مشاور و مدرس کنکور قم"/>
         <div className="flex px-2 flex-col gap-10 text-center bg-blue-50 text-xl py-16 leading-loose font-bold">
             <div className="flex flex-col-reverse gap-5"><Image quality={1} src={wavingHandIcon} alt="دست تکان دادن برای خوش آمدگویی به کنکوری های قم" className="size-16 mx-auto"/><h1 className="text-blue-500 justify-normal text-4xl">سلام به شما عزیزان!</h1></div>
             <h2 className="text-xl text-slate-700">من <span className="text-blue-500 text-2xl">دکتر محمد مهدی حسینی</span> هستم</h2>
