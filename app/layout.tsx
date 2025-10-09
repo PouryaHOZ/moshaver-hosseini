@@ -4,6 +4,7 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleAnalytics } from "@next/third-parties/google";
 import CanonicalUrl from "./ui/canonical-url";
+import Schema from "./ui/schema";
 
 export const metadata: Metadata = {
   title: 'مشاوره کنکور در قم | مدرس فیزیک و شیمی | دکتر حسینی',
@@ -61,6 +62,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
         <CanonicalUrl/>
+        <Schema/>
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}>
         {children}
