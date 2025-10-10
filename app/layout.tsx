@@ -7,7 +7,7 @@ import CanonicalUrl from "./ui/canonical-url";
 import Schema from "./ui/schema";
 
 export const metadata: Metadata = {
-  title: 'مشاوره کنکور در قم | مدرس فیزیک و شیمی | دکتر حسینی',
+  title: 'مشاور کنکور در قم | مدرس فیزیک و شیمی | دکتر حسینی',
   description: 'دکتر محمدمهدی حسینی هستم، مشاور کنکور تجربی و ریاضی در قم | دانشجوی پزشکی قم | دبیر رسمی آموزش پرورش | مدرس فیزیک و شیمی تیزهوشان تهران و قم | قبولی خود را با ما تضمین کنید!',
   openGraph:{
     siteName:"مشاور حسینی",
