@@ -11,7 +11,7 @@ export default function NotFound(){
         <Link className="text-sm text-slate-500" href="/">بازگشت به صفحه اصلی</Link>
         <div className="flex gap-10">
             <a title="تلفن" href="tel:09931434970"><PhoneIcon className="size-10 border-2 border-slate-600 text-slate-600 rounded-full p-2"/></a>
-            <a rel="noopener" title="آدرس ایتا" target="_blank" href="https://web.eitaa.com/#@rah_sefid"><Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-10 outline outline-2 outline-slate-600 -outline-offset-2 rounded-full"/></a>
+            <a rel="noopener" title="آدرس ایتا" target="_blank" href="https://web.eitaa.com/#@rah_sefid"><Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-10 outline-solid outline-2 outline-slate-600 -outline-offset-2 rounded-full"/></a>
         </div>
     </div>
     )

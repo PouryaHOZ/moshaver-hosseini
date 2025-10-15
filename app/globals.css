@@ -1,6 +1,50 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-iransans: var(--font-iransans);
+  --font-morvarid: var(--font-morvarid);
+}
+
+@theme {
+  --font-iransans: var(--font-iransans);
+  --font-morvarid: var(--font-morvarid);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 .banner-showcase::after {
   box-shadow: inset 0px 0px 20px 10px currentColor;
@@ -31,11 +75,11 @@
 }
 
 .button {
-	@apply  border-2 border-solid border-amber-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-amber-200 hover:bg-amber-50 focus:ring focus:ring-amber-200;
+	@apply  border-2 border-solid border-amber-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-amber-200 hover:bg-amber-50 focus:ring-3 focus:ring-amber-200;
 }
 
 .shimmer{
-  @apply before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/60 before:to-transparent
+  @apply before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-linear-to-r before:from-transparent before:via-white/60 before:to-transparent
 }
 
 @keyframes home-top-float-text{
