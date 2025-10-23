@@ -3,8 +3,10 @@ import Image from 'next/image'
 import classIcon from '@/public/icons/class.svg'
 import supportingBussinessIcon from '@/public/icons/supporting-business-person.svg'
 import stepUpMaleIcon from '@/public/icons/step-up-male.svg'
+import bookGiftIcon from '@/public/icons/book-gift.svg'
 import maleStudentStudyingIcon from '@/public/icons/male-student-studying.svg'
 import manToConsultIcon from '@/public/icons/man-to-consult.svg'
+import teachingIcon from '@/public/icons/teacher-male-giving-a-lesson.svg'
 
 function WhatDoWeDoElement({info}:{info: {title:string, alt:string, icon:string, descriptionA:string, descriptionB?:string}}) {
     return(<FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
@@ -24,8 +26,8 @@ export default function WhatDoWeDo(){
         {
             alt:"عکس مشاوره به دانش آموز کنکوری در قم",
             icon: manToConsultIcon,
-            title: "مشاوره و برنامه ریزی کنکور",
-            descriptionA: "با تجربه و دانش عمیق، به شما کمک می‌کنم تا یک برنامه‌ریزی شخصی و دقیق برای موفقیت در کنکور، به‌ویژه در رشته‌های پزشکی و مهندسی طراحی کنید، و در این مسیر، موفق بشید",
+            title: "مشاوره کنکور و هدایت تحصیلی",
+            descriptionA: "با تجربه فراوان و دقت بالا - توسط مشاور مجرب دکتر حسینی - به صورت کاملا حرفه ای شما را برای رسیدن به اهدافتان راهنمایی می کنیم.",
             descriptionB: "شما تنها نیستید، من در هر قدم همراهتون هستم!"
         },{
             alt:"عکس تدریس در آموزشگاه کنکور قم",
@@ -53,10 +55,62 @@ export default function WhatDoWeDo(){
             descriptionB:"یک جلسه کافیست تا تفاوت را حس کنید!"
         },
     ]
-    return(<ZoomIn><div className="flex px-2 flex-col leading-loose gap-10 bg-emerald-50 py-16">
-        <FadeIn><h1 className="font-bold text-emerald-500 text-4xl text-center">چه خدماتی به شما ارائه می دهیم؟</h1></FadeIn>
+    return(<ZoomIn><div className="flex border-t-4 px-2 flex-col leading-loose gap-10 bg-gray-50 py-16">
+        <FadeIn><h2 className="font-bold text-gray-800 text-4xl text-center">خدمات ما</h2></FadeIn>
         <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
-            {whatDoWeDoList.map((info, index) => <WhatDoWeDoElement key={index} info={info}/>)}
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={manToConsultIcon} alt="عکس مشاوره"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">مشاوره کنکور و هدایت تحصیلی</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                با <span className="text-emerald-500">تجربه فراوان و دقت بالا</span> - توسط مشاور <span className="bg-amber-400 px-1">مجرب</span> دکتر حسینی - به صورت <span className="border- border-b-2 border-emerald-500">کاملا حرفه ای</span> شما را برای رسیدن به اهدافتان راهنمایی می کنیم.
+                </h4>
+            </div></FadeIn>
+        </div>
+        <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={stepUpMaleIcon} alt="نماد ترقی"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">برنامه ریزی هفتگی و گزارش کار</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                برای شما <span className="text-amber-500">برنامه ریزی هفتگی</span> انجام می دهیم و <span className="text-emerald-500">گزارش کار</span> به صورت <span className="border-b-2 border-dashed border-amber-500">منظم</span> میگیریم تا به طور <span className="bg-amber-400 px-1">دقیق</span> روندتان را بررسی کنیم. اینگونه با <span className="text-sky-500">اطمینان خاطر</span> و با <span className="text-emerald-500">روندی منظم</span> به سوی <span className="text-xl text-red-500">موفقیت</span> قدم بر میدارید!
+                </h4>
+            </div></FadeIn>
+        </div>
+        <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={bookGiftIcon} alt="نماد ترقی"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">آموزش روش های تستی - تشریحی</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                به شما راه و روش <span className="text-amber-500 text-xl">20 نهایی</span> و <span className="text-red-500 text-xl">100 کنکور</span> را می آموزیم تا موفقیتتان را تضمین کنیم!
+                </h4>
+            </div></FadeIn>
+        </div>
+        <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={bookGiftIcon} alt="نماد ترقی"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">آموزش روش های تستی - تشریحی</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                بهترین و مناسب ترین منابع تستی - تشریحی را به شما معرفی می کنیم تا بتوانید متناسب با سطحتان بهترین عملکرد را در سال کنکورتان داشته باشید!
+                </h4>
+            </div></FadeIn>
+        </div>
+        <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={teachingIcon} alt="نماد آموزش"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">تدریس فیزیک و شیمی - حضوری در قم</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                آموزش های حضوری دروس فیزیک و شیمی در قم برگزار میکنیم - دخترانه و پسرانه - در موسسات کنکوری، یا حتی در خانه!
+هم به صورت تستی و هم تشریحی
+                </h4>
+            </div></FadeIn>
+        </div>
+        <div className="flex flex-col gap-20 flex-wrap jusitify-evenly">
+            <FadeIn><div className="flex gap-5 flex-col items-center">
+                <Image quality={1} className="size-36" src={bookGiftIcon} alt="نماد ترقی"/>
+                <h3 className="text-xl font-bold text-center text-gray-800">آموزش روش های تمرکز و ایجاد انگیزه</h3>
+                <h4 className="text-md font-bold text-center text-gray-600">
+                تکنیک های مقابله با استرس و اضطراب و افزایش تمرکز به شما می آموزیم و مشاوره های انگیزشی میدهیم تا بازده را به حداکثر برسانیم!
+                </h4>
+            </div></FadeIn>
         </div>
     </div></ZoomIn>)
 }

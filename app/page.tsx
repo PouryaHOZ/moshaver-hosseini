@@ -7,7 +7,7 @@ import Introduction from './ui/home/introduction'
 import CTAFloat from './ui/cta'
 export default function Main(){
     return(<>
-        <CTAFloat/>
+        {/*<CTAFloat/>*/}
         <Introduction/>
         <WhatDoWeDo/>
         <WhyUs/>

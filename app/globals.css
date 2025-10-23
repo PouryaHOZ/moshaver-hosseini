@@ -3,11 +3,13 @@
 @theme {
   --font-iransans: var(--font-iransans);
   --font-morvarid: var(--font-morvarid);
+  --font-elham: var(--font-elham);
 }
 
 @theme {
   --font-iransans: var(--font-iransans);
   --font-morvarid: var(--font-morvarid);
+  --font-elham: var(--font-elham)
 }
 
 /*
@@ -80,6 +82,10 @@
 
 .shimmer{
   @apply before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-linear-to-r before:from-transparent before:via-white/60 before:to-transparent
+}
+
+.header-btn {
+  @apply text-xl border-2 p-1 px-2 h-fit w-fit rounded-md border-gray-300 shadow-sm;
 }
 
 @keyframes home-top-float-text{

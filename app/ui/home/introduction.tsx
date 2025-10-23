@@ -1,19 +1,11 @@
-import Image from 'next/image'
-import introductionImage from '@/public/img/introduction-image.jpg'
-import rocket from '@/public/img/rocket-320.png'
-import trophyPrizeMedal from '@/public/icons/trophy-prize-medal.svg'
 import wavingHandIcon from '@/public/icons/waving-hand.svg'
-import { FadeIn } from '../scroll-effector'
+import { FadeIn, ZoomIn } from '../scroll-effector'
 
 export default function Introduction(){
-    return(<>
-        <Image fetchPriority='high' loading='eager' className="object-cover mx-auto h-[50vh]" src={introductionImage} alt="دکتر محمدمهدی حسینی، مشاور و مدرس کنکور قم"/>
-        <div className="flex px-2 flex-col gap-10 text-center bg-blue-50 text-xl py-16 leading-loose font-bold">
-            <div className="flex flex-col-reverse gap-5"><Image quality={1} src={wavingHandIcon} alt="دست تکان دادن برای خوش آمدگویی به کنکوری های قم" className="size-16 mx-auto"/><h1 className="text-blue-500 justify-normal text-4xl">سلام به شما عزیزان!</h1></div>
-            <h2 className="text-xl text-slate-700">من <span className="text-blue-500 text-2xl">دکتر محمد مهدی حسینی</span> هستم</h2>
-            <h2>دانشجوی <span className="text-blue-500 text-2xl">پزشکی قم</span> و <span className="text-blue-500 text-2xl">دبیر رسمی</span> آموزش و پرورش</h2>
-            <FadeIn><h2 className="flex flex-col-reverse items-center gap-2"><Image quality={1} className='size-16' src={trophyPrizeMedal} alt="مدال نشان‌دهنده سابقه تدریس فیزیک و شیمی کنکور در تهران و قم"/><span>با <span className="text-red-400 text-2xl">بیش از <span className="text-3xl">5</span> سال</span> سابقه تدریس در تیزهوشان و آموزشگاه های معتبر <span className="text-2xl text-indigo-500">تهران و قم!</span></span></h2></FadeIn>
-            <FadeIn><h2>افتخار دارم تا شما رو در مسیر موفقیت همراهی کنم</h2></FadeIn>
-            <FadeIn><Image className="size-80 mx-auto" src={rocket} alt="موشک، نمایانگر پیشرفت در آموزشگاه کنکوری قم"/></FadeIn>
-        </div></>)
+    return(<ZoomIn><FadeIn><div className="pt-24 bg-gray-100 px-4">
+        <p className='text-4xl text-center'>سلام! من حسینی هستم</p>
+        <p className='text-xl'><span className='text-emerald-600'>دانشجوی پزشکی قم</span> و <span className="text-amber-500">مشاور موفق کنکور</span>!</p>
+        <p className="text-xl">با بیش از <span className="text-emerald-600 text-3xl">{new Date().getFullYear()-2018}</span> سال تجربه تدریس و مشاوره در <span className='bg-amber-500'>تیزهوشان - نمونه دولتی و موسسات معتبر</span> <span className='text-emerald-600'>تهران و قم</span>!</p>
+        <video autoPlay controls className="w-full aspect-[calc(1080/1660)] mx-auto" src="/videos/introduction-video.mp4"/>
+    </div></FadeIn></ZoomIn>)
 }

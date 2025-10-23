@@ -5,9 +5,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleAnalytics } from "@next/third-parties/google";
 import CanonicalUrl from "./ui/canonical-url";
 import Schema from "./ui/schema";
+import {Header, Footer } from "./ui/header-footer";
 
 export const metadata: Metadata = {
-  title: 'مشاور کنکور در قم | مدرس فیزیک و شیمی | دکتر حسینی',
+  title: 'بهترین مشاور کنکور در قم | دکتر حسینی',
   description: 'دکتر محمدمهدی حسینی هستم، مشاور کنکور تجربی و ریاضی در قم | دانشجوی پزشکی قم | دبیر رسمی آموزش پرورش | مدرس فیزیک و شیمی تیزهوشان تهران و قم | قبولی خود را با ما تضمین کنید!',
   openGraph:{
     siteName:"مشاور حسینی",
@@ -50,6 +51,10 @@ const Morvarid = localFont({
   src: "./fonts/far-morvarid.woff",
   variable: "--font-morvarid"
 })
+const Elham = localFont({
+  src: "./fonts/far-elham.woff",
+  variable: "--font-elham"
+})
 export default function RootLayout({
   children,
 }: {
@@ -64,8 +69,10 @@ export default function RootLayout({
         <CanonicalUrl/>
         <Schema/>
       </head>
-      <body className={`${iranSans.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}>
+      <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
+        <Header/>
         {children}
+        <Footer/>
         <SpeedInsights/>
       </body>
     </html>
