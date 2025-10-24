@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { PhotoIcon } from "@heroicons/react/24/outline"
+import { ForwardRefExoticComponent, RefAttributes, SVGProps } from "react"
 export default function Blogs(){
     const lastThreeBlogs = [
         {
@@ -29,7 +30,7 @@ export default function Blogs(){
         </div>
     </div>)
 }
-function BlogElement({data}:{data:{thumbnail:string,title:string,starter:string,link:string}}){
+function BlogElement({data}:{data:{thumbnail:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>;title:string,starter:string,link:string}}){
     return(<div className="flex flex-col  items-center px-4 py-2 flex-col w-92 border-6 shadow-xl rounded-3xl">
         {/*<Image alt={`تصویر مطلب ${data.title}`} src={data.thumbnail}/>*/}
         <data.thumbnail className="mx-8 aspect-[16/9] border-4 mt-4 rounded-2xl bg-gray-100 text-gray-700"/>
