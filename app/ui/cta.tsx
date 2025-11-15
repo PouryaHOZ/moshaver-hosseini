@@ -1,5 +1,7 @@
 'use client'
 import {PhoneIcon} from '@heroicons/react/24/solid'
+import eitaaIcon from "@/public/icons/eitaa.svg"
+import Image from 'next/image'
 export default function CTA(){
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {
@@ -9,8 +11,15 @@ export default function CTA(){
           });
         }
     };
-    return(<div className="bg-yellow-50 rounded-xl shadow-md opacity-80 fixed z-40 bottom-12 text-nowrap right-[50%] translate-x-[50%] flex flex-col">
-        <p className="font-bold text-md p-4">همین الان برای مشاوره رایگان تماس بگیرید!</p>
-        <a onClick={handleClick} className="bg-yellow-300 p-4 font-bold text-center text-2xl m-2 rounded-2xl shadow-xs flex flex-row-reverse justify-center gap-3" href="tel:09931434970">کلیک کنید!<PhoneIcon className="size-6"/></a>
+    return(<div className='fixed bottom-20 z-50 flex w-full'>
+      <p className='bg-amber-100 text-gray-600 rounded-3xl text-xl w-fit shadow-md m-auto px-4 py-3 border-2 border-amber-200'>
+        مشاوره نیاز دارید؟ همین الان تماس بگیرید!
+        <br/>
+        <a href="tel:09931434970" className='text-center text-2xl text-black'>برای مشاوره روی تلفن کلیک کنید!</a>
+      </p>
+      <div className='flex flex-col gap-2'>
+        <a href="tel:09931434970" className='rounded-full p-4 border-2 border-gray-300 border-dashed shadow-lg bg-gray-50'><PhoneIcon className='size-8'/></a>
+        <a href="tel:09931434970" className='rounded-full p-4 border-2 border-gray-300 border-dashed shadow-lg bg-gray-50'><Image alt='Eitaa Link Moshaver Hosseini' src={eitaaIcon} className='size-8'/></a>
+      </div>
     </div>)
 }

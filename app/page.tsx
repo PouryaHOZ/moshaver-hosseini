@@ -7,7 +7,7 @@ import Tops from './ui/home/tops'
 import Blogs from './ui/home/blogs'
 export default function Main(){
     return(<>
-        {/*<CTAFloat/>*/}
+        <CTAFloat/>
         <Introduction/>
         <WhatDoWeDo/>
         <Tops/>
