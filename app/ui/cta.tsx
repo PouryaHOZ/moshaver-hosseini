@@ -11,7 +11,7 @@ export default function CTA(){
           });
         }
     };
-    return(<div className='fixed bottom-20 z-50 gap-2 opacity-70 right-1/2 translate-x-1/2 text-nowrap flex w-fit'>
+    return(<div className='fixed bottom-12 z-50 gap-2 opacity-70 right-1/2 translate-x-1/2 text-nowrap flex w-fit'>
       <p className='bg-amber-100 text-gray-600 rounded-3xl text-xl w-fit shadow-md m-auto px-4 py-3 border-2 border-amber-200'>
         مشاوره نیاز دارید؟ همین الان تماس بگیرید!
         <br/>
