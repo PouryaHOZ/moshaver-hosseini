@@ -1,11 +1,11 @@
 'use client'
 import {PhoneIcon} from '@heroicons/react/24/solid'
-import eitaaIcon from "@/public/icons/eitaa.svg"
+import eitaaIcon from "@/public/icons/eitaa-colorful.svg"
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
 export default function CTA(){
-    const [isExpanded, setIsExpanded] = useState(false);
+    const [isExpanded, setIsExpanded] = useState(true);
     const [isNearFooter, setIsNearFooter] = useState(false);
     
     const handleClick = () => {
@@ -108,6 +108,7 @@ export default function CTA(){
                     hover:scale-110 active:scale-95
                     transition-all duration-300
                     hover:bg-emerald-50/50
+                w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
                 '
                 aria-label="کانال ایتای دکتر حسینی"
             >
