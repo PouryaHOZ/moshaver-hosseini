@@ -43,19 +43,6 @@ function TopElement({data, index}:{data:{name:string,avatar:ForwardRefExoticComp
         <div className="card-modern flex w-full md:w-80 justify-between items-center p-6 group hover:scale-105 transition-transform duration-300 relative overflow-hidden">
             {/* Decorative gradient background */}
             <div className="absolute inset-0 bg-gradient-to-br from-amber-50 to-emerald-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
-            {/* Trophy badge for top 3 */}
-            {index < 3 && (
-                <div className="absolute -top-2 -right-2 z-10">
-                    <div className="relative">
-                        <TrophyIcon className="size-8 text-amber-500 drop-shadow-lg"/>
-                        <span className="absolute inset-0 flex items-center justify-center text-white text-xs font-bold">
-                            {index + 1}
-                        </span>
-                    </div>
-                </div>
-            )}
-            
             <div className="flex flex-col flex-1 relative z-10">
                 <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 group-hover:text-amber-600 transition-colors">{data.name}</h3>
                 <h4 className="text-sm sm:text-base md:text-lg text-gray-600 mt-1 font-medium">{data.acceptance}</h4>
