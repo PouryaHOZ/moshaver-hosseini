@@ -21,9 +21,13 @@ export default function Blogs(){
             link:"/blogs/3",
         },
     ]
-    return(<div className="flex flex-col pb-6 items-center gap-10 border-t-4">
-        <h2 className="text-4xl font-bold text-gray-800 w-fit border-gray-400 bg-gray-50 shadow-lg border-4 border-t-0 py-4 px-6 rounded-[0_0_32px_32px]">مطالب اخیر!</h2>
-        <div className="flex flex-wrap gap-10 items-center justify-center">
+    return(<div className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 border-t-4 border-amber-200 bg-gradient-to-b from-white to-gray-50 py-16 md:py-20">
+        <div className="text-center">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">مقالات مشاوره کنکور و تدریس فیزیک و شیمی</h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
+            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">مطالب آموزشی برای موفقیت در کنکور - مشاور کنکور در قم</p>
+        </div>
+        <div className="flex flex-wrap gap-6 md:gap-8 items-center justify-center max-w-6xl mx-auto px-4">
             {lastThreeBlogs.map((e,i)=>{
                 return (<BlogElement key={`blog-element-${i}`} data={e}/>)
             })}
@@ -31,12 +35,25 @@ export default function Blogs(){
     </div>)
 }
 function BlogElement({data}:{data:{thumbnail:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>;title:string,starter:string,link:string}}){
-    return(<div className="flex flex-col  items-center px-4 py-2 flex-col w-92 border-6 shadow-xl rounded-3xl">
-        {/*<Image alt={`تصویر مطلب ${data.title}`} src={data.thumbnail}/>*/}
-        <data.thumbnail className="mx-8 aspect-[16/9] border-4 mt-4 rounded-2xl bg-gray-100 text-gray-700"/>
-        <h3 className="text-2xl w-full">{data.title}</h3>
-        <p className="text-gray-500">{data.starter}</p>
-        <Link className="text-lg w-full text-left" href={data.link}>مطالعه بیشتر</Link>
-    </div>)
-
+    return(
+        <Link href={data.link} className="group">
+            <div className="card-modern flex flex-col items-start p-0 overflow-hidden w-full md:w-80 h-full hover:scale-105 transition-transform duration-300">
+                {/* Thumbnail */}
+                <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-amber-100 to-emerald-100 overflow-hidden">
+                    <data.thumbnail className="w-full h-full object-cover text-gray-400 group-hover:scale-110 transition-transform duration-500"/>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                
+                {/* Content */}
+                <div className="flex flex-col gap-3 p-6 w-full">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 group-hover:text-amber-600 transition-colors line-clamp-2">{data.title}</h3>
+                    <p className="text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed line-clamp-3">{data.starter}</p>
+                    <div className="flex items-center gap-2 mt-2 text-amber-600 font-semibold group-hover:gap-4 transition-all">
+                        <span>مطالعه بیشتر</span>
+                        <span className="text-xl">→</span>
+                    </div>
+                </div>
+            </div>
+        </Link>
+    )
 }
