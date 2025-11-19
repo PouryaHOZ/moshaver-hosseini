@@ -6,54 +6,117 @@ import { PhoneIcon } from "@heroicons/react/24/solid"
 import pouryaHOZ from '@/public/img/pourya-hoz.jpg'
 import Link from "next/link"
 export function Header(){
-    return(<div className="flex flex-wrap z-50 px-1 shadow-sm justify-evenly items-center fixed bg-gray-50 w-full">
-        <div className="flex justify-center md:gap-8 flex-1 items-center">
-            <h1 className="text-2xl md:text-3xl">مشاور حسینی</h1>
-            <Image src={profile} alt="عکس مشاور حسینی" className="size-16 rounded-full border-4"/>
+    return(<header className="flex flex-wrap z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
+        <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent">مشاور حسینی</h1>
+            <div className="relative">
+                <Image src={profile} alt="عکس مشاور حسینی" className="size-14 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300"/>
+            </div>
         </div>
-        <div className="flex justify-evenly flex-1">
-            <Link className="header-btn" href="/blog">وبلاگ</Link>
-            <Link className="header-btn" href="/contactus">تماس با ما</Link>
-        </div>
-    </div>)
+        <nav className="flex justify-center md:justify-end flex-1 gap-4">
+            <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold" href="/blog">وبلاگ</Link>
+            <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold" href="/contactus">تماس با ما</Link>
+        </nav>
+    </header>)
 }
 
 export function Footer(){
-    return(<footer className="bg-gray-200"><div className="flex pt-4 border-t-4 border-gray-300 pb-8 flex-col md:flex-row md:flex-wrap justify-evenly bg-gray-200 gap-8 px-4">
-        <div>
-            <h2 className="text-3xl">لینک های مفید</h2>
-        </div>
-        <div>
-            <h2 className="text-3xl">راهنمای سایت</h2>
-            <div className="flex flex-col gap-2 text-xl mt-4 text-gray-600">
-                <Link href="/">صفحه اصلی</Link>
-                <Link href="/blog">وبلاگ</Link>
-                <Link href="/contactus">تماس با ما</Link>
-            </div>
-        </div>
-        <div>
-            <h2 className="text-3xl">راه های ارتباطی</h2>
-            <div className="flex flex-col gap-4 mt-4 md:flex-wrap">
-                <Link title="تلفن" className="flex w-fit mx-auto gap-2 text-2xl text-gray-600 items-center flex-row-reverse" href="tel:09931434970"><PhoneIcon className="size-10 border-2 border-slate-600 text-slate-600 rounded-full p-1"/>09931434970</Link>
-                <div className="flex justify-evenly">
-                <Link rel="noopener" title="لینک ایتا" target="_blank" href="https://web.eitaa.com/#@rah_sefid"><Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-10 outline-solid outline-2 outline-slate-600 -outline-offset-2 rounded-full"/></Link>
-                <Link rel="noopener" title="لینک دیوار" target="_blank" href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"><Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-10 outline-solid p-1 outline-2 outline-slate-600 -outline-offset-2 rounded-full"/></Link>
+    return(
+        <footer className="bg-gradient-to-b from-gray-100 to-gray-200 border-t-4 border-amber-300">
+            <div className="flex pt-8 md:pt-12 pb-8 flex-col md:flex-row md:flex-wrap justify-evenly gap-8 md:gap-12 px-4 md:px-8 max-w-7xl mx-auto">
+                {/* Site Navigation */}
+                <div className="flex flex-col gap-4">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">راهنمای سایت</h2>
+                    <div className="flex flex-col gap-3 text-base sm:text-lg md:text-xl">
+                        <Link href="/" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">صفحه اصلی</Link>
+                        <Link href="/blog" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">وبلاگ</Link>
+                        <Link href="/contactus" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">تماس با ما</Link>
+                    </div>
+                </div>
+
+                {/* Contact Information */}
+                <div className="flex flex-col gap-4">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">راه های ارتباطی</h2>
+                    <div className="flex flex-col gap-4">
+                        <Link 
+                            title="تلفن" 
+                            className="flex w-fit gap-3 text-xl md:text-2xl text-gray-700 items-center hover:text-amber-600 transition-colors group" 
+                            href="tel:09931434970"
+                        >
+                            <div className="p-2 bg-white rounded-full shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all">
+                                <PhoneIcon className="size-6 md:size-8 text-amber-600"/>
+                            </div>
+                            <span className="font-semibold text-base sm:text-lg md:text-xl lg:text-2xl">09931434970</span>
+                        </Link>
+                        <div className="flex gap-4">
+                            <Link 
+                                rel="noopener" 
+                                title="لینک ایتا" 
+                                target="_blank" 
+                                href="https://web.eitaa.com/#@rah_sefid"
+                                className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
+                            >
+                                <Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-6 md:size-8"/>
+                            </Link>
+                            <Link 
+                                rel="noopener" 
+                                title="لینک دیوار" 
+                                target="_blank" 
+                                href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"
+                                className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
+                            >
+                                <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-6 md:size-8"/>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                {/* About Section */}
+                <div className="flex flex-col gap-4">
+                    <div className="flex items-center gap-4 mb-2">
+                        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">مشاور حسینی</h2>
+                        <div className="relative">
+                            <Image src={profile} alt="عکس مشاور حسینی" className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg"/>
+                        </div>
+                    </div>
+                    <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xs">
+                        مشاور کنکور و مدرس فیزیک و شیمی در قم<br/>
+                        دانشجوی پزشکی قم<br/>
+                        مشاور و مدرس تعدادی از دانشجویان پزشکی و مهندسی
+                    </p>
                 </div>
             </div>
-        </div>
-        <div>
-            <div className="flex justify-evenly items-center">
-                <h2 className="text-3xl">مشاور حسینی</h2>
-                <Image src={profile} alt="عکس مشاور حسینی" className="size-16 rounded-full border-4 border-gray-400"/>
+
+            {/* Copyright Section - Enhanced for readability */}
+            <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 pb-24 md:pb-28 relative">
+                {/* Enhanced background for better contrast */}
+                <div className="absolute inset-0 bg-gradient-to-b from-amber-200/90 to-amber-300/90 backdrop-blur-sm"></div>
+                
+                <div className="relative z-10 space-y-4">
+                    {/* Copyright Card - More prominent */}
+                    <div className="py-3 px-6 bg-white/95 backdrop-blur-md rounded-2xl w-fit mx-auto border-2 border-amber-500/50 shadow-xl">
+                        <p className="text-gray-800 font-semibold">
+                            حقوق این سایت برای <span className="font-bold text-amber-700 text-base md:text-lg">دکتر محمدمهدی حسینی</span> محفوظ است
+                        </p>
+                    </div>
+                    
+                    {/* Developer Credit - Enhanced design */}
+                    <div className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4">
+                        <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md rounded-full px-4 py-2 shadow-lg border border-amber-300/50">
+                            <p className="text-gray-800 font-medium">
+                                طراحی و توسعه و بهینه‌سازی
+                            </p>
+                            <span className="font-bold text-amber-700 text-base md:text-lg">پوریا حبیب اله زاده</span>
+                        </div>
+                        <Image 
+                            quality={75} 
+                            src={pouryaHOZ} 
+                            className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl bg-white p-1" 
+                            alt="پوریا حبیب اله زاده"
+                        />
+                    </div>
+                </div>
             </div>
-            <p className="text-md text-gray-600">مشاور کنکور و مدرس فیزیک و شیمی در قم<br/>دانشجوی پزشکی قم<br/>مشاور و مدرس تعدادی از دانشجو های پزشکی و مهندسی</p>
-        </div>
-    </div>
-    <div className="text-slate-700 text-sm text-center border-t-2 border-amber-600 bg-amber-300 rounded-[1rem_1rem_0_0]">
-        <p className="bottom-4 relative py-1 border-2 border-amber-600 px-2 bg-amber-200 rounded-2xl w-fit mx-auto">حقوق این سایت برای <span className="font-bold text-black">دکتر محمدمهدی حسینی</span> محفوظ است</p>
-        <div className="flex gap-2 w-full justify-center items-center"><p>
-            طراحی و توسعه و بهینه سازی <span className="font-bold text-black">پوریا حبیب اله زاده</span>
-        </p><Image quality={1} src={pouryaHOZ} className="size-12 rounded-full" alt="پوریا حبیب اله زاده"/></div>
-    </div>
-    </footer>)
+        </footer>
+    )
 }
