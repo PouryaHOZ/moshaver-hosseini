@@ -1,17 +1,6 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-<<<<<<< Updated upstream
-    return [
-      {
-        url: 'https://moshaverhosseini.ir/',
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 1,
-      },
-    ]
-  }
-=======
   const baseUrl = 'https://moshaverhosseini.ir';
   const currentDate = new Date();
   
@@ -30,4 +19,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 }
->>>>>>> Stashed changes
