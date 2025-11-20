@@ -145,6 +145,25 @@ html {
 	scroll-behavior: smooth;
 }
 
+/* Custom scrollbar for TOC */
+.custom-scrollbar::-webkit-scrollbar {
+	width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+	background: #f59e0b;
+	border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+	background: #d97706;
+}
+
 /* Enhanced card styles */
 .card-modern {
 	@apply bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100;
@@ -192,4 +211,69 @@ html {
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;
+}
+
+/* Typography plugin styles for blog content */
+.prose {
+	@apply text-gray-800 leading-relaxed;
+}
+
+.prose h1 {
+	@apply text-3xl md:text-4xl font-bold text-gray-900 mt-8 mb-4 pb-3 border-b-2 border-amber-200;
+}
+
+.prose h2 {
+	@apply text-2xl md:text-3xl font-bold text-gray-800 mt-8 mb-4;
+}
+
+.prose h3 {
+	@apply text-xl md:text-2xl font-semibold text-gray-800 mt-6 mb-3;
+}
+
+.prose p {
+	@apply mb-6 leading-8 text-base md:text-lg;
+}
+
+.prose ul, .prose ol {
+	@apply mb-6 mr-6 space-y-2;
+}
+
+.prose ul {
+	@apply list-disc;
+}
+
+.prose ol {
+	@apply list-decimal;
+}
+
+.prose li {
+	@apply leading-7;
+}
+
+.prose a {
+	@apply text-amber-600 hover:text-amber-800 underline transition-colors;
+}
+
+.prose img {
+	@apply rounded-lg shadow-lg my-8 w-full;
+}
+
+.prose blockquote {
+	@apply border-r-4 border-amber-400 pr-4 my-6 italic text-gray-700;
+}
+
+.prose code {
+	@apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+}
+
+.prose pre {
+	@apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-6;
+}
+
+.prose pre code {
+	@apply bg-transparent p-0;
+}
+
+.prose hr {
+	@apply my-8 border-t-2 border-gray-200;
 }
