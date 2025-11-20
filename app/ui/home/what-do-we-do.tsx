@@ -12,7 +12,7 @@ import teachingIcon from '@/public/icons/teacher-male-giving-a-lesson.svg'
 
 function WhatDoWeDoElement({info}:{info: {title:string, alt:string, icon:string, descriptionA:string, descriptionB?:string}}) {
     return(<FadeIn><div className="flex flex-1 gap-5 flex-col items-center">
-        <Image quality={1} className="size-64" src={info.icon} alt={info.alt}/>
+        <Image quality={85} className="size-64" src={info.icon} alt={info.alt}/>
         <h1 className="text-2xl font-bold text-center">{info.title}</h1>
         <h2 className="text-xl font-bold text-center text-slate-700">
         {info.descriptionA}

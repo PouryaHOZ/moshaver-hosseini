@@ -3,10 +3,13 @@ import {PhoneIcon} from '@heroicons/react/24/solid'
 import eitaaIcon from "@/public/icons/eitaa-colorful.svg"
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import usePrefersReducedMotion from './hooks/use-prefers-reduced-motion'
 
 export default function CTA(){
     const [isExpanded, setIsExpanded] = useState(true);
     const [isNearFooter, setIsNearFooter] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
+    const prefersReducedMotion = usePrefersReducedMotion();
     
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {
@@ -36,43 +39,58 @@ export default function CTA(){
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
     
+    if (!isVisible) return null;
+
     return(
         <div 
             className={`
-                fixed z-50 right-1/2 translate-x-1/2 flex items-center gap-2 
+                fixed z-50 right-4 md:right-8 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
                 transition-all duration-300
-                ${isNearFooter ? 'bottom-32 md:bottom-36 opacity-70' : 'bottom-4 md:bottom-6 opacity-100'}
+                ${isNearFooter ? 'opacity-80' : 'opacity-100'}
             `}
+            style={{ bottom: isNearFooter ? '9rem' : undefined }}
             onMouseEnter={() => setIsExpanded(true)}
             onMouseLeave={() => setIsExpanded(false)}
+            role="region"
+            aria-label="تماس سریع با دکتر حسینی"
         >
             {/* Main CTA Container - Glassmorphism Design */}
             <div className={`
-                flex items-center gap-3 rounded-full
+                relative flex items-center gap-3 rounded-full
                 backdrop-blur-md bg-white/80 md:bg-white/90
                 border border-white/50 shadow-2xl
                 px-3 md:px-4 py-2 md:py-3
                 transition-all duration-300
                 ${isExpanded ? 'px-4 md:px-6' : 'px-3 md:px-4'}
             `}>
+                <button
+                    type="button"
+                    aria-label="بستن ابزارک تماس"
+                    className="absolute -top-2 -left-2 size-6 rounded-full bg-white/90 text-gray-500 hover:text-gray-700 shadow-md border border-gray-200 flex items-center justify-center text-sm"
+                    onClick={() => setIsVisible(false)}
+                >
+                    ×
+                </button>
                 {/* Phone Button - Primary Action */}
                 <a 
                     onClick={handleClick} 
                     href="tel:09931434970" 
-                    className='
+                    className={`
                         relative rounded-full p-3 md:p-4
                         bg-gradient-to-br from-amber-500 to-amber-600
                         shadow-lg hover:shadow-xl
                         hover:scale-110 active:scale-95
                         transition-all duration-300
-                        animate-[pulse-glow_2s_ease-in-out_infinite]
+                        ${prefersReducedMotion ? '' : 'animate-[pulse-glow_2s_ease-in-out_infinite]'}
                         group
-                    '
+                    `}
                     aria-label="تماس با دکتر حسینی"
                 >
                     <PhoneIcon className='size-5 md:size-6 text-white'/>
                     {/* Pulse ring effect */}
-                    <span className='absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-75'></span>
+                    {!prefersReducedMotion && (
+                        <span className='absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40'></span>
+                    )}
                 </a>
                 
                 {/* Text Content - Expandable */}
@@ -108,7 +126,7 @@ export default function CTA(){
                     hover:scale-110 active:scale-95
                     transition-all duration-300
                     hover:bg-emerald-50/50
-                w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
+                    w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
                 '
                 aria-label="کانال ایتای دکتر حسینی"
             >
