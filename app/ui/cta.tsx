@@ -44,7 +44,7 @@ export default function CTA(){
     return(
         <div 
             className={`
-                fixed z-50 right-4 md:right-8 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
+                fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
                 transition-all duration-300
                 ${isNearFooter ? 'opacity-80' : 'opacity-100'}
             `}

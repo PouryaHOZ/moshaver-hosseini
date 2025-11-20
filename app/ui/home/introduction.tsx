@@ -5,7 +5,6 @@ import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid
 
 export default function Introduction(){
     const experienceYears = new Date().getFullYear() - 2018;
-    const videoDescriptionId = "introduction-video-description";
     return(
         <ZoomIn>
             <FadeIn>
@@ -75,7 +74,6 @@ export default function Introduction(){
                                     src="/videos/introduction-video.mp4"
                                     poster="/img/introduction-image.jpg"
                                     aria-label="ویدیو معرفی دکتر حسینی - مشاور کنکور در قم"
-                                    aria-describedby={videoDescriptionId}
                                 >
                                 </video>
                                 {/* Badge - also needs pointer-events-none except for the badge itself */}
@@ -84,9 +82,6 @@ export default function Introduction(){
                                         معرفی دکتر حسینی
                                     </div>
                                 </div>
-                                <p id={videoDescriptionId} className="mt-4 text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">
-                                    در این ویدیو روند همراهی تحصیلی، نحوه برنامه‌ریزی دقیق و فضای کلاس‌های حضوری معرفی می‌شود تا پیش از تماس، با شیوه کار دکتر حسینی آشنا شوید.
-                                </p>
                             </div>
                         </div>
                     </div>

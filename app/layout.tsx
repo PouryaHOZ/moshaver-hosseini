@@ -6,6 +6,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import CanonicalUrl from "./ui/canonical-url";
 import Schema from "./ui/schema";
 import {Header, Footer } from "./ui/header-footer";
+import CTAFloat from "./ui/cta";
 
 export const metadata: Metadata = {
   title: {
@@ -136,6 +137,7 @@ export default function RootLayout({
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
         <Header/>
+        <CTAFloat/>
         {children}
         <Footer/>
         <SpeedInsights/>
