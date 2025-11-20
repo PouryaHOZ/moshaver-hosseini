@@ -88,7 +88,7 @@ export function Footer(){
             </div>
 
             {/* Copyright Section - Enhanced for readability */}
-            <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 pb-24 md:pb-28 relative">
+            <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 relative">
                 {/* Enhanced background for better contrast */}
                 <div className="absolute inset-0 bg-gradient-to-b from-amber-200/90 to-amber-300/90 backdrop-blur-sm"></div>
                 
