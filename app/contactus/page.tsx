@@ -53,7 +53,7 @@ export default function ContactUs(){
                     {/* Header */}
                     <FadeIn>
                         <div className="text-center mb-12">
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">تماس با مشاور کنکور در قم</h1>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">تماس با دکتر حسینی</h1>
                             <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
                             <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">ما اینجا هستیم تا به شما کمک کنیم</p>
                         </div>
