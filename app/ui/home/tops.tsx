@@ -1,7 +1,5 @@
 import { UserCircleIcon } from "@heroicons/react/24/outline"
-import { TrophyIcon } from "@heroicons/react/24/solid"
 import { ForwardRefExoticComponent, RefAttributes, SVGProps } from "react"
-import Image from "next/image"
 export default function Tops(){
     const topsList=[
         {
@@ -33,12 +31,14 @@ export default function Tops(){
             <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">دانشجویان موفق ما در دانشگاه‌های برتر - مشاوره کنکور در قم</p>
         </div>
         <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center max-w-6xl mx-auto px-4">
-            {topsList.map((e,i)=>{return <TopElement key={`tops-element-${i}`} data={e} index={i}/>})}
+            {topsList.map((student)=>(
+                <TopElement key={`tops-element-${student.name}`} data={student}/>
+            ))}
         </div>
     </div>)
 }
 
-function TopElement({data, index}:{data:{name:string,avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>,acceptance:string}, index:number}){
+function TopElement({data}:{data:{name:string,avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>,acceptance:string}}){
     return(
         <div className="card-modern flex w-full md:w-80 justify-between items-center p-6 group hover:scale-105 transition-transform duration-300 relative overflow-hidden">
             {/* Decorative gradient background */}

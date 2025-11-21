@@ -10,7 +10,7 @@ interface StrapiImage {
   caption: string | null;
   width: number;
   height: number;
-  formats: any;
+  formats: Record<string, unknown>;
   hash: string;
   ext: string;
   mime: string;
@@ -18,7 +18,7 @@ interface StrapiImage {
   url: string;
   previewUrl: string | null;
   provider: string;
-  provider_metadata: any | null;
+  provider_metadata: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
