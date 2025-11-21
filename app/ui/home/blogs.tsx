@@ -34,7 +34,7 @@ function BlogElement({ data }: { data: Weblog }) {
         <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-amber-100 to-emerald-100 overflow-hidden">
           {thumbnailUrl ? (
             <Image
-              src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL?.replace('/api', '')}${thumbnailUrl}`}
+              src={thumbnailUrl}
               alt={data.title}
               fill
               className="object-cover group-hover:scale-110 transition-transform duration-500"

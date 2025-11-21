@@ -8,6 +8,11 @@ const nextConfig = {
         port: '1337',
         pathname: '/uploads/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'romantic-wonder-6434ed23db.media.strapiapp.com',
+        pathname: '/**',
+      },
     ],
   },
 };
