@@ -7,6 +7,7 @@ import CanonicalUrl from "./ui/canonical-url";
 import Schema from "./ui/schema";
 import {Header, Footer } from "./ui/header-footer";
 import CTAFloat from "./ui/cta";
+import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   title: {
@@ -140,6 +141,7 @@ export default function RootLayout({
         <CTAFloat/>
         {children}
         <Footer/>
+        <Analytics />
         <SpeedInsights/>
       </body>
     </html>
