@@ -10,9 +10,8 @@ interface Section {
 
 const sections: Section[] = [
   { id: 'introduction', label: 'معرفی' },
-  { id: 'services', label: 'خدمات' },
+  { id: 'decision-section', label: 'انتخاب مشاوره' },
   { id: 'success-stories', label: 'قبولی‌ها' },
-  { id: 'contact-cta', label: 'تماس با ما' },
   { id: 'blog-posts', label: 'مقالات' },
   { id: 'faq', label: 'سوالات متداول' },
 ];
