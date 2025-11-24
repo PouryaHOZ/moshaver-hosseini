@@ -1,9 +1,12 @@
+import dynamic from 'next/dynamic';
+
 import Introduction from './ui/home/introduction';
 import PageSectionsNav from './ui/page-sections-nav';
-import DecisionSection from './ui/home/decision-section';
-import Tops from './ui/home/tops';
-import Blogs from './ui/home/blogs';
-import FAQ from './ui/home/faq';
+
+const DecisionSection = dynamic(() => import('./ui/home/decision-section'), { ssr: false });
+const Tops = dynamic(() => import('./ui/home/tops'), { ssr: false });
+const Blogs = dynamic(() => import('./ui/home/blogs'), { ssr: false });
+const FAQ = dynamic(() => import('./ui/home/faq'), { ssr: false });
 
 export const metadata = {
   title: 'مشاور کنکور دکتر حسینی | مشاوره حضوری در قم و تلفنی سراسر کشور',

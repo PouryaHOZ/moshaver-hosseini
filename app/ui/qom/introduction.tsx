@@ -77,6 +77,13 @@ export default function Introduction({ id }: { id: string }) {
                                     poster="/img/introduction-image.jpg"
                                     aria-label="ویدیو معرفی دکتر حسینی - مشاور حضوری کنکور در قم"
                                 >
+                                    <track
+                                        kind="captions"
+                                        src="/videos/introduction-video-fa.vtt"
+                                        srcLang="fa"
+                                        label="فارسی"
+                                        default
+                                    />
                                 </video>
                                 {/* Badge - also needs pointer-events-none except for the badge itself */}
                                 <div className="absolute top-4 right-4 z-20 pointer-events-none">

@@ -21,20 +21,20 @@ export default function Introduction({ id }: { id: string }) {
                                 <Image src={wavingHandIcon} alt="دکتر حسینی - مشاور کنکور" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
                                     سلام! من <span className="text-gradient">حسینی</span> هستم
-                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">بهترین مشاور کنکور تجربی و ریاضی (حضوری در قم و تلفنی در سراسر کشور)</span>
+                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-900">بهترین مشاور کنکور تجربی و ریاضی (حضوری در قم و تلفنی در سراسر کشور)</span>
                                 </h1>
                             </div>
 
                             <div className="space-y-4 md:space-y-5">
-                                <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>دانشجوی پزشکی</span>
+                                <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>دانشجوی پزشکی</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور موفق کنکور با برنامه ریزی شخصی (حضوری و تلفنی)</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور موفق کنکور با برنامه ریزی شخصی (حضوری و تلفنی)</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
+                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-900 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
                                 </div>
 
-                                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
+                                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
                                     <span>با بیش از</span>
                                     <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                                         {experienceYears}
@@ -49,15 +49,15 @@ export default function Introduction({ id }: { id: string }) {
                             <div className="flex flex-wrap gap-2 md:gap-3 mt-6">
                                 <div className="trust-badge">
                                     <AcademicCapIcon className="size-4 md:size-5 text-amber-600"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">دبیر رسمی آموزش و پرورش</span>
+                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">دبیر رسمی آموزش و پرورش</span>
                                 </div>
                                 <div className="trust-badge">
                                     <TrophyIcon className="size-4 md:size-5 text-emerald-600"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">مشاور موفق</span>
+                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مشاور موفق</span>
                                 </div>
                                 <div className="trust-badge">
                                     <StarIcon className="size-4 md:size-5 text-amber-500"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">مدرس تیزهوشان</span>
+                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مدرس تیزهوشان</span>
                                 </div>
                             </div>
                             <Link href="/" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 shadow-lg transition-all duration-300">
@@ -77,6 +77,13 @@ export default function Introduction({ id }: { id: string }) {
                                     poster="/img/introduction-image.jpg"
                                     aria-label="ویدیو معرفی دکتر حسینی - مشاور کنکور"
                                 >
+                                    <track
+                                        kind="captions"
+                                        src="/videos/introduction-video-fa.vtt"
+                                        srcLang="fa"
+                                        label="فارسی"
+                                        default
+                                    />
                                 </video>
                                 {/* Badge - also needs pointer-events-none except for the badge itself */}
                                 <div className="absolute top-4 right-4 z-20 pointer-events-none">

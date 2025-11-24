@@ -46,7 +46,7 @@ export async function fetchStrapiData<T>(path: string): Promise<T> {
 export async function getWeblogs(): Promise<Weblog[]> {
   try {
     const response = await fetchStrapiData<{ data: Weblog[] }>(
-      '/weblogs?populate=*'
+      '/weblogs?populate[thumbnail][fields][0]=url&fields[0]=title&fields[1]=slug&fields[2]=content&fields[3]=publishedAt&sort[0]=publishedAt:desc'
     );
     return response.data || [];
   } catch {

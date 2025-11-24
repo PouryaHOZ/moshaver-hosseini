@@ -56,7 +56,7 @@ export default function FAQ({ id }: { id: string }) {
                         </div>
                     </FadeIn>
 
-                    <div className="mt-10 max-w-3xl mx-auto divide-y divide-gray-200">
+                    <dl className="mt-10 max-w-3xl mx-auto divide-y divide-gray-200">
                         {faqs.map((faq, index) => (
                             <Disclosure as="div" key={index} className="py-6">
                                 {({ open }) => (
@@ -80,7 +80,7 @@ export default function FAQ({ id }: { id: string }) {
                                 )}
                             </Disclosure>
                         ))}
-                    </div>
+                    </dl>
                 </div>
             </section>
             <script
