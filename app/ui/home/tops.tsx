@@ -38,7 +38,7 @@ export default function Tops({ id }: { id: string }){
     </div>)
 }
 
-function TopElement({data}:{data:{name:string,avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>,acceptance:string}}){
+function TopElement({data}:{data:{name:string,avatar:any,acceptance:string}}){
     return(
         <div className="card-modern flex w-full md:w-80 justify-between items-center p-6 group hover:scale-105 transition-transform duration-300 relative overflow-hidden">
             {/* Decorative gradient background */}
