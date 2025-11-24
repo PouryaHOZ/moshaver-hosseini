@@ -1,6 +1,5 @@
 'use client';
 
-
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
@@ -8,7 +7,7 @@ import usePrefersReducedMotion from './hooks/use-prefers-reduced-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function ZoomIn({children}:{children: React.ReactNode}){
+export function ZoomIn({ children }:{children: React.ReactNode}) {
     const sectionRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -42,10 +41,10 @@ export function ZoomIn({children}:{children: React.ReactNode}){
 
         return () => ctx.revert();
     }, [prefersReducedMotion]);
-    return(<div ref={sectionRef}>{children}</div>)
+    return (<div ref={sectionRef}>{children}</div>);
 }
 
-export function FadeIn({children}:{children: React.ReactNode}){
+export function FadeIn({ children }:{children: React.ReactNode}) {
     const sectionRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -79,5 +78,5 @@ export function FadeIn({children}:{children: React.ReactNode}){
 
         return () => ctx.revert();
     }, [prefersReducedMotion]);
-    return(<div ref={sectionRef}>{children}</div>)
+    return (<div ref={sectionRef}>{children}</div>);
 }

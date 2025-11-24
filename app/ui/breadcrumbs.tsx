@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { ChevronLeftIcon } from '@heroicons/react/24/outline'
+import Link from 'next/link';
+import { ChevronLeftIcon } from '@heroicons/react/24/outline';
 
 interface BreadcrumbItem {
   label: string
@@ -18,7 +18,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
           <li key={index} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
             {index > 0 && <ChevronLeftIcon className="size-4 text-gray-400" />}
             {item.href ? (
-              <Link 
+              <Link
                 href={item.href}
                 itemProp="item"
                 className="hover:text-amber-600 transition-colors"
@@ -33,6 +33,5 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         ))}
       </ol>
     </nav>
-  )
+  );
 }
-

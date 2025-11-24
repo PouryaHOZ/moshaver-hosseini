@@ -1,16 +1,16 @@
-'use client'
-import {PhoneIcon} from '@heroicons/react/24/solid'
-import eitaaIcon from "@/public/icons/eitaa-colorful.svg"
-import Image from 'next/image'
-import { useState, useEffect } from 'react'
-import usePrefersReducedMotion from './hooks/use-prefers-reduced-motion'
+'use client';
+import { PhoneIcon } from '@heroicons/react/24/solid';
+import eitaaIcon from '@/public/icons/eitaa-colorful.svg';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import usePrefersReducedMotion from './hooks/use-prefers-reduced-motion';
 
-export default function CTA(){
+export default function CTA() {
     const [isExpanded, setIsExpanded] = useState(true);
     const [isNearFooter, setIsNearFooter] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
     const prefersReducedMotion = usePrefersReducedMotion();
-    
+
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {
           window.gtag('event', 'click_phone', {
@@ -19,7 +19,7 @@ export default function CTA(){
           });
         }
     };
-    
+
     // Detect when user is near footer
     useEffect(() => {
         const handleScroll = () => {
@@ -27,23 +27,23 @@ export default function CTA(){
             const documentHeight = document.documentElement.scrollHeight;
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const scrollBottom = scrollTop + windowHeight;
-            
+
             // If within 200px of bottom, consider it "near footer"
             const distanceFromBottom = documentHeight - scrollBottom;
             setIsNearFooter(distanceFromBottom < 200);
         };
-        
+
         window.addEventListener('scroll', handleScroll);
         handleScroll(); // Check on mount
-        
+
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-    
+
     if (!isVisible) return null;
 
-    return(
+    return (
         <div>
-            <div 
+            <div
                 className={`
                     fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
                     transition-all duration-300
@@ -73,9 +73,9 @@ export default function CTA(){
                         ×
                     </button>
                     {/* Phone Button - Primary Action */}
-                    <a 
-                        onClick={handleClick} 
-                        href="tel:09931434970" 
+                    <a
+                        onClick={handleClick}
+                        href="tel:09931434970"
                         className={`
                             relative rounded-full p-3 md:p-4
                             bg-gradient-to-br from-amber-500 to-amber-600
@@ -93,7 +93,7 @@ export default function CTA(){
                             <span className='absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40'></span>
                         )}
                     </a>
-                    
+
                     {/* Text Content - Expandable */}
                     <div className={`
                         overflow-hidden transition-all duration-300
@@ -104,9 +104,9 @@ export default function CTA(){
                                 <span className="hidden sm:inline">مشاوره کنکور یا تدریس خصوصی نیاز دارید؟</span>
                                 <span className="inline sm:hidden">مشاوره یا تدریس؟</span>
                             </p>
-                            <a 
-                                onClick={handleClick} 
-                                href="tel:09931434970" 
+                            <a
+                                onClick={handleClick}
+                                href="tel:09931434970"
                                 className='text-xs md:text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline block'
                             >
                                 <span className="hidden sm:inline">همین الان برای مشاوره کنکور رایگان تماس بگیرید!</span>
@@ -115,13 +115,13 @@ export default function CTA(){
                         </div>
                     </div>
                 </div>
-                
+
                 {/* Secondary Action - Eitaa */}
-                <a 
-                    rel="noopener" 
-                    title="کانال ایتا" 
-                    target="_blank" 
-                    href="https://web.eitaa.com/#@rah_sefid" 
+                <a
+                    rel="noopener"
+                    title="کانال ایتا"
+                    target="_blank"
+                    href="https://web.eitaa.com/#@rah_sefid"
                     className='
                         rounded-full p-3 md:p-4
                         backdrop-blur-lg bg-white/70 md:bg-white/80
@@ -137,5 +137,5 @@ export default function CTA(){
                 </a>
             </div>
         </div>
-    )
+    );
 }

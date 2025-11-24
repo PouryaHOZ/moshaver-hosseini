@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { FadeIn, ZoomIn } from "../scroll-effector";
+import Link from 'next/link';
+import { FadeIn, ZoomIn } from '../scroll-effector';
 
 export default function DecisionSection() {
     return (

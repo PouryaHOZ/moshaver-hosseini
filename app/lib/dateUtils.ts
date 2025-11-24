@@ -26,26 +26,26 @@ void import('jalaali-js')
 export function formatPersianDate(dateString: string): string {
   try {
     const date = new Date(dateString);
-    
+
     if (toJalaali) {
       const jalaali = toJalaali(
         date.getFullYear(),
         date.getMonth() + 1,
         date.getDate()
       );
-      
+
       const monthNames = [
         'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
         'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
       ];
-      
+
       const day = jalaali.jd;
       const month = monthNames[jalaali.jm - 1];
       const year = jalaali.jy;
-      
+
       const hours = date.getHours().toString().padStart(2, '0');
       const minutes = date.getMinutes().toString().padStart(2, '0');
-      
+
       return `${day} ${month} ${year} - ${hours}:${minutes}`;
     } else {
       // Fallback: format in Persian locale if library not available
@@ -65,4 +65,3 @@ export function formatPersianDate(dateString: string): string {
     return date.toLocaleDateString('fa-IR');
   }
 }
-

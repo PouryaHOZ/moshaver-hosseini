@@ -114,8 +114,8 @@ export default function PageSectionsNav() {
           className={`
               flex items-center justify-start p-2 rounded-md
               transition-colors duration-200 text-sm font-medium overflow-hidden
-              ${activeSection === section.id 
-                  ? 'bg-white/80 backdrop-blur-sm text-emerald-700 shadow-xl rounded-lg scale-105 transition-all duration-300' 
+              ${activeSection === section.id
+                  ? 'bg-white/80 backdrop-blur-sm text-emerald-700 shadow-xl rounded-lg scale-105 transition-all duration-300'
                   : `${isNavHovered || (isTouchDevice && clickedSection === section.id) ? 'text-gray-600 hover:bg-gray-50' : 'text-gray-600 hover:bg-gray-50 opacity-60'}`
               }
           `}

@@ -1,24 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 
 export default function usePrefersReducedMotion() {
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
     useEffect(() => {
         if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-            return
+            return;
         }
 
-        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
         const handleChange = () => {
-            setPrefersReducedMotion(mediaQuery.matches)
-        }
+            setPrefersReducedMotion(mediaQuery.matches);
+        };
 
-        handleChange()
-        mediaQuery.addEventListener('change', handleChange)
+        handleChange();
+        mediaQuery.addEventListener('change', handleChange);
 
-        return () => mediaQuery.removeEventListener('change', handleChange)
-    }, [])
+        return () => mediaQuery.removeEventListener('change', handleChange);
+    }, []);
 
-    return prefersReducedMotion
+    return prefersReducedMotion;
 }
-

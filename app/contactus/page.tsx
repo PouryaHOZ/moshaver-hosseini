@@ -1,11 +1,11 @@
-import { PhoneIcon, AcademicCapIcon, TrophyIcon, StarIcon } from "@heroicons/react/24/solid";
-import Image from 'next/image'
-import eitaaIcon from '@/public/icons/eitaa.svg'
-import profile from "@/public/img/profile.jpg"
-import divarIcon from "@/public/icons/divar.svg"
-import { FadeIn, ZoomIn } from '../ui/scroll-effector'
-import type { Metadata } from "next";
-import Link from "next/link";
+import { PhoneIcon, AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
+import Image from 'next/image';
+import eitaaIcon from '@/public/icons/eitaa.svg';
+import profile from '@/public/img/profile.jpg';
+import divarIcon from '@/public/icons/divar.svg';
+import { FadeIn, ZoomIn } from '../ui/scroll-effector';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'تماس با دکتر حسینی - مشاور کنکور در قم | برنامه ریزی و تدریس خصوصی',
@@ -30,16 +30,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/contactus',
   },
-}
+};
 
-export default function ContactUs(){
-    return(
+export default function ContactUs() {
+    return (
         <ZoomIn>
             <div className="min-h-screen pt-24 md:pt-28 pb-12 relative overflow-hidden">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.1),transparent_70%)]"></div>
-                
+
                 <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-8">
                     {/* Breadcrumbs */}
                     <div className="pt-4">
@@ -53,7 +53,7 @@ export default function ContactUs(){
                             </ol>
                         </nav>
                     </div>
-                    
+
                     {/* Header */}
                     <FadeIn>
                         <div className="text-center mb-12">
@@ -69,9 +69,9 @@ export default function ContactUs(){
                             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
                                 <div className="relative">
                                     <div className="absolute inset-0 bg-gradient-to-br from-amber-400 to-emerald-500 rounded-2xl blur-xl opacity-50"></div>
-                                    <Image 
-                                        alt="دکتر محمدمهدی حسینی" 
-                                        className="relative z-10 rounded-2xl shadow-2xl w-64 md:w-80 h-auto object-cover border-4 border-white" 
+                                    <Image
+                                        alt="دکتر محمدمهدی حسینی"
+                                        className="relative z-10 rounded-2xl shadow-2xl w-64 md:w-80 h-auto object-cover border-4 border-white"
                                         src={profile}
                                         width={320}
                                         height={240}
@@ -113,8 +113,8 @@ export default function ContactUs(){
                         {/* Phone */}
                         <FadeIn>
                             <div className="w-full flex justify-center">
-                                <a 
-                                    href="tel:09931434970" 
+                                <a
+                                    href="tel:09931434970"
                                     className="group card-modern p-6 md:p-8 w-full max-w-md hover:scale-105 transition-transform block"
                                 >
                                     <div className="flex flex-col md:flex-row items-center gap-4">
@@ -133,10 +133,10 @@ export default function ContactUs(){
                         {/* Social Links */}
                         <FadeIn>
                             <div className="flex gap-6 justify-center">
-                                <a 
-                                    rel="noopener" 
-                                    title="کانال ایتا" 
-                                    target="_blank" 
+                                <a
+                                    rel="noopener"
+                                    title="کانال ایتا"
+                                    target="_blank"
                                     href="https://web.eitaa.com/#@rah_sefid"
                                     className="group card-modern p-6 hover:scale-110 transition-transform"
                                 >
@@ -147,10 +147,10 @@ export default function ContactUs(){
                                         <span className="text-sm font-semibold text-gray-700">کانال ایتا</span>
                                     </div>
                                 </a>
-                                <a 
-                                    rel="noopener" 
-                                    title="لینک دیوار" 
-                                    target="_blank" 
+                                <a
+                                    rel="noopener"
+                                    title="لینک دیوار"
+                                    target="_blank"
                                     href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"
                                       className="group card-modern p-6 hover:scale-110 transition-transform"
                                   >
@@ -167,5 +167,5 @@ export default function ContactUs(){
                   </div>
               </div>
           </ZoomIn>
-      )
+      );
   }

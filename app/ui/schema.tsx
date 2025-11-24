@@ -1,5 +1,4 @@
 
-
 const externalHtmlStringA = `{
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -39,7 +38,7 @@ const externalHtmlStringA = `{
     "bestRating": "5",
     "worstRating": "1"
   }
-}`
+}`;
 
 const externalHtmlStringB = `{
   "@context": "https://schema.org",
@@ -73,7 +72,7 @@ const externalHtmlStringB = `{
   "sameAs": [
     "https://web.eitaa.com/#@rah_sefid"
   ]
-}`
+}`;
 
 const breadcrumbSchema = `{
   "@context": "https://schema.org",
@@ -86,7 +85,7 @@ const breadcrumbSchema = `{
       "item": "https://moshaverhosseini.ir/"
     }
   ]
-}`
+}`;
 
 const faqSchema = `{
   "@context": "https://schema.org",
@@ -125,10 +124,10 @@ const faqSchema = `{
       }
     }
   ]
-}`
+}`;
 
-export default function YektanetScript(){
-    return(<>
+export default function YektanetScript() {
+    return (<>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: externalHtmlStringA }}
       />
@@ -141,5 +140,5 @@ export default function YektanetScript(){
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: faqSchema }}
       />
-    </>)
+    </>);
 }

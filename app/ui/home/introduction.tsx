@@ -1,19 +1,19 @@
-import wavingHandIcon from '@/public/icons/waving-hand.svg'
-import { FadeIn, ZoomIn } from '../scroll-effector'
-import Image from 'next/image'
-import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid'
-import Link from 'next/link'
+import wavingHandIcon from '@/public/icons/waving-hand.svg';
+import { FadeIn, ZoomIn } from '../scroll-effector';
+import Image from 'next/image';
+import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
+import Link from 'next/link';
 
-export default function Introduction({ id }: { id: string }){
+export default function Introduction({ id }: { id: string }) {
     const experienceYears = new Date().getFullYear() - 2018;
-    return(
+    return (
         <ZoomIn>
             <FadeIn>
                 <div id={id} className="pt-24 md:pt-28 relative overflow-hidden border-b-4 border-emerald-200">
                     {/* Gradient Background */}
                     <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50 opacity-80"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.1),transparent_50%)]"></div>
-                    
+
                     <div className="relative z-10 md:flex items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
                         {/* Text Content */}
                         <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
@@ -24,7 +24,7 @@ export default function Introduction({ id }: { id: string }){
                                     <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">بهترین مشاور کنکور تجربی و ریاضی (حضوری در قم و تلفنی در سراسر کشور)</span>
                                 </h1>
                             </div>
-                            
+
                             <div className="space-y-4 md:space-y-5">
                                 <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
                                     <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>دانشجوی پزشکی</span>
@@ -33,7 +33,7 @@ export default function Introduction({ id }: { id: string }){
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
                                     <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
                                 </div>
-                                
+
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
                                     <span>با بیش از</span>
                                     <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
@@ -70,8 +70,8 @@ export default function Introduction({ id }: { id: string }){
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                                 {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
-                                <video 
-                                    controls 
+                                <video
+                                    controls
                                     className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
                                     src="/videos/introduction-video.mp4"
                                     poster="/img/introduction-image.jpg"
@@ -90,5 +90,5 @@ export default function Introduction({ id }: { id: string }){
                 </div>
             </FadeIn>
         </ZoomIn>
-    )
+    );
 }

@@ -1,30 +1,30 @@
-import { UserCircleIcon } from "@heroicons/react/24/outline"
-import { ForwardRefExoticComponent, RefAttributes, SVGProps } from "react"
-export default function Tops({ id }: { id: string }){
-    const topsList=[
+import { UserCircleIcon } from '@heroicons/react/24/outline';
+import { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
+export default function Tops({ id }: { id: string }) {
+    const topsList = [
         {
-            name:"آرمان رفیعی",
-            avatar:UserCircleIcon,
-            acceptance:"پزشکی دانشگاه اراک"
-        },{
-            name:"دینا شیرازی",
-            avatar:UserCircleIcon,
-            acceptance:"هوشبری دانشگاه شهید بهشتی",
-        },{
-            name:"محمد جمشیدی",
-            avatar:UserCircleIcon,
-            acceptance:"پزشکی دانشگاه اراک",
-        },{
-            name:"ساجده ملاحسینی",
-            avatar:UserCircleIcon,
-            acceptance:"مهندسی شیمی دانشگاه"
-        },{
-            name:"محمدجواد بزرگیان",
-            avatar:UserCircleIcon,
-            acceptance:"مهندسی برق دانشگاه تهران",
+            name: 'آرمان رفیعی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی دانشگاه اراک'
+        }, {
+            name: 'دینا شیرازی',
+            avatar: UserCircleIcon,
+            acceptance: 'هوشبری دانشگاه شهید بهشتی',
+        }, {
+            name: 'محمد جمشیدی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی دانشگاه اراک',
+        }, {
+            name: 'ساجده ملاحسینی',
+            avatar: UserCircleIcon,
+            acceptance: 'مهندسی شیمی دانشگاه'
+        }, {
+            name: 'محمدجواد بزرگیان',
+            avatar: UserCircleIcon,
+            acceptance: 'مهندسی برق دانشگاه تهران',
         }
-    ]
-    return(<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-tr from-white to-emerald-50 py-16 md:py-20 shadow-2xl bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] border-b-4 border-blue-200">
+    ];
+    return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-tr from-white to-emerald-50 py-16 md:py-20 shadow-2xl bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] border-b-4 border-blue-200">
         <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">برترین قبولی‌های مشاوره کنکور در سراسر کشور - 1404</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
@@ -35,11 +35,11 @@ export default function Tops({ id }: { id: string }){
                 <TopElement key={`tops-element-${student.name}`} data={student}/>
             ))}
         </div>
-    </div>)
+    </div>);
 }
 
-function TopElement({data}:{data:{name:string,avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref"> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>,acceptance:string}}){
-    return(
+function TopElement({ data }:{data:{name:string, avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>, acceptance:string}}) {
+    return (
         <div className="card-modern flex w-full md:w-80 justify-between items-center p-6 group hover:scale-105 transition-transform duration-300 relative overflow-hidden">
             {/* Decorative gradient background */}
             <div className="absolute inset-0 bg-gradient-to-br from-amber-50 to-emerald-50 opacity-0 group-hover:opacity-100 active:opacity-100 transition-opacity duration-300"></div>
@@ -55,5 +55,5 @@ function TopElement({data}:{data:{name:string,avatar:ForwardRefExoticComponent<O
                 </div>
             </div>
         </div>
-    )
+    );
 }

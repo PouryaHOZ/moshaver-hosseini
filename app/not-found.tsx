@@ -1,9 +1,9 @@
-import profile from"@/public/img/profile.jpg"
-import eitaaIcon from "@/public/icons/eitaa.svg"
-import { PhoneIcon } from "@heroicons/react/24/solid"
-import Image from "next/image"
-import Link from "next/link"
-export default function NotFound(){
+import profile from '@/public/img/profile.jpg';
+import eitaaIcon from '@/public/icons/eitaa.svg';
+import { PhoneIcon } from '@heroicons/react/24/solid';
+import Image from 'next/image';
+import Link from 'next/link';
+export default function NotFound() {
 	return (
     <div className="flex items-center h-screen justify-center bg-slate-50 flex-col gap-2">
         <Image className="size-32 border-4 border-slate-400 rounded-full" alt="عکس پروفایل دکتر حسینی" src={profile}/>
@@ -14,5 +14,5 @@ export default function NotFound(){
             <a rel="noopener" title="آدرس ایتا" target="_blank" href="https://web.eitaa.com/#@rah_sefid"><Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-10 outline-solid outline-2 outline-slate-600 -outline-offset-2 rounded-full"/></a>
         </div>
     </div>
-    )
+    );
 }

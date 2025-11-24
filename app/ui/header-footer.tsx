@@ -1,12 +1,12 @@
-import Image from "next/image"
-import profile from "@/public/img/profile.jpg"
-import eitaaIcon from "@/public/icons/eitaa.svg"
-import divarIcon from "@/public/icons/divar.svg"
-import { PhoneIcon } from "@heroicons/react/24/solid"
-import pouryaHOZ from '@/public/img/pourya-hoz.jpg'
-import Link from "next/link"
-export function Header(){
-    return(<header className="flex flex-wrap z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
+import Image from 'next/image';
+import profile from '@/public/img/profile.jpg';
+import eitaaIcon from '@/public/icons/eitaa.svg';
+import divarIcon from '@/public/icons/divar.svg';
+import { PhoneIcon } from '@heroicons/react/24/solid';
+import pouryaHOZ from '@/public/img/pourya-hoz.jpg';
+import Link from 'next/link';
+export function Header() {
+    return (<header className="flex flex-wrap z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
         <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent">مشاور حسینی</h1>
             <div className="relative">
@@ -17,11 +17,11 @@ export function Header(){
             <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold" href="/blog">وبلاگ</Link>
             <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold" href="/contactus">تماس با ما</Link>
         </nav>
-    </header>)
+    </header>);
 }
 
-export function Footer(){
-    return(
+export function Footer() {
+    return (
         <footer className="bg-gradient-to-b from-gray-100 to-gray-200 border-t-4 border-amber-300">
             <div className="flex pt-8 md:pt-12 pb-8 flex-col md:flex-row md:flex-wrap justify-evenly gap-8 md:gap-12 px-4 md:px-8 max-w-7xl mx-auto">
                 {/* Site Navigation */}
@@ -38,9 +38,9 @@ export function Footer(){
                 <div className="flex flex-col gap-4">
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">راه های ارتباطی</h2>
                     <div className="flex flex-col gap-4">
-                        <Link 
-                            title="تلفن" 
-                            className="flex w-fit gap-3 text-xl md:text-2xl text-gray-700 items-center hover:text-amber-600 transition-colors group" 
+                        <Link
+                            title="تلفن"
+                            className="flex w-fit gap-3 text-xl md:text-2xl text-gray-700 items-center hover:text-amber-600 transition-colors group"
                             href="tel:09931434970"
                         >
                             <div className="p-2 bg-white rounded-full shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all">
@@ -49,19 +49,19 @@ export function Footer(){
                             <span className="font-semibold text-base sm:text-lg md:text-xl lg:text-2xl">09931434970</span>
                         </Link>
                         <div className="flex gap-4">
-                            <Link 
-                                rel="noopener" 
-                                title="لینک ایتا" 
-                                target="_blank" 
+                            <Link
+                                rel="noopener"
+                                title="لینک ایتا"
+                                target="_blank"
                                 href="https://web.eitaa.com/#@rah_sefid"
                                 className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
                             >
                                 <Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-6 md:size-8"/>
                             </Link>
-                            <Link 
-                                rel="noopener" 
-                                title="لینک دیوار" 
-                                target="_blank" 
+                            <Link
+                                rel="noopener"
+                                title="لینک دیوار"
+                                target="_blank"
                                 href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"
                                 className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
                             >
@@ -91,7 +91,7 @@ export function Footer(){
             <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 relative">
                 {/* Enhanced background for better contrast */}
                 <div className="absolute inset-0 bg-gradient-to-b from-amber-200/90 to-amber-300/90 backdrop-blur-sm"></div>
-                
+
                 <div className="relative z-10 space-y-4">
                     {/* Copyright Card - More prominent */}
                     <div className="py-3 px-6 bg-white/95 backdrop-blur-md rounded-2xl w-fit mx-auto border-2 border-amber-500/50 shadow-xl">
@@ -99,7 +99,7 @@ export function Footer(){
                             حقوق این سایت برای <span className="font-bold text-amber-700 text-base md:text-lg">دکتر محمدمهدی حسینی</span> محفوظ است
                         </p>
                     </div>
-                    
+
                     {/* Developer Credit - Enhanced design */}
                     <div className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4">
                         <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md rounded-full px-4 py-2 shadow-lg border border-amber-300/50">
@@ -108,15 +108,15 @@ export function Footer(){
                             </p>
                             <span className="font-bold text-amber-700 text-base md:text-lg">پوریا حبیب اله زاده</span>
                         </div>
-                        <Image 
-                            quality={75} 
-                            src={pouryaHOZ} 
-                            className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl bg-white p-1" 
+                        <Image
+                            quality={75}
+                            src={pouryaHOZ}
+                            className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl bg-white p-1"
                             alt="پوریا حبیب اله زاده"
                         />
                     </div>
                 </div>
             </div>
         </footer>
-    )
+    );
 }

@@ -1,9 +1,9 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://moshaverhosseini.ir';
   const currentDate = new Date();
-  
+
   return [
     {
       url: baseUrl,
@@ -17,5 +17,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-  ]
+  ];
 }

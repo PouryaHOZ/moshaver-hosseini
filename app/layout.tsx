@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { GoogleAnalytics } from "@next/third-parties/google";
-import CanonicalUrl from "./ui/canonical-url";
-import Schema from "./ui/schema";
-import {Header, Footer } from "./ui/header-footer";
-import CTAFloat from "./ui/cta";
-import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import './globals.css';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import CanonicalUrl from './ui/canonical-url';
+import Schema from './ui/schema';
+import { Header, Footer } from './ui/header-footer';
+import CTAFloat from './ui/cta';
+import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: {
@@ -113,19 +113,19 @@ export const metadata: Metadata = {
   verification: {
     google: 'kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0',
   },
-}
+};
 const iranSans = localFont({
-  src: "./fonts/IRANSansXV.woff",
-  variable: "--font-iransans"
-})
+  src: './fonts/IRANSansXV.woff',
+  variable: '--font-iransans'
+});
 const Morvarid = localFont({
-  src: "./fonts/far-morvarid.woff",
-  variable: "--font-morvarid"
-})
+  src: './fonts/far-morvarid.woff',
+  variable: '--font-morvarid'
+});
 const Elham = localFont({
-  src: "./fonts/far-elham.woff",
-  variable: "--font-elham"
-})
+  src: './fonts/far-elham.woff',
+  variable: '--font-elham'
+});
 export default function RootLayout({
   children,
 }: {
@@ -149,5 +149,5 @@ export default function RootLayout({
         <SpeedInsights/>
       </body>
     </html>
-  )
+  );
 }

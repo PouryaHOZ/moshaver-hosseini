@@ -1,13 +1,13 @@
-import { FadeIn, ZoomIn } from "../scroll-effector";
-import Image from 'next/image'
-import stepUpMaleIcon from '@/public/icons/step-up-male.svg'
-import bookGiftIcon from '@/public/icons/book-gift.svg'
-import testExamIcon from '@/public/icons/test-exam.svg'
-import fireRunIcon from '@/public/icons/fire-run.svg'
-import manToConsultIcon from '@/public/icons/man-to-consult.svg'
+import { FadeIn, ZoomIn } from '../scroll-effector';
+import Image from 'next/image';
+import stepUpMaleIcon from '@/public/icons/step-up-male.svg';
+import bookGiftIcon from '@/public/icons/book-gift.svg';
+import testExamIcon from '@/public/icons/test-exam.svg';
+import fireRunIcon from '@/public/icons/fire-run.svg';
+import manToConsultIcon from '@/public/icons/man-to-consult.svg';
 
-export default function WhatDoWeDo({ id }: { id: string }){
-    return(<ZoomIn><div id={id} className="relative flex px-2 flex-col leading-loose gap-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-200 via-red-200 to-yellow-100 py-16 md:py-24 shadow-2xl overflow-hidden border-b-4 border-amber-200">
+export default function WhatDoWeDo({ id }: { id: string }) {
+    return (<ZoomIn><div id={id} className="relative flex px-2 flex-col leading-loose gap-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-200 via-red-200 to-yellow-100 py-16 md:py-24 shadow-2xl overflow-hidden border-b-4 border-amber-200">
         {/* Abstract shapes for visual interest */}
         <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
@@ -86,7 +86,7 @@ export default function WhatDoWeDo({ id }: { id: string }){
                 </div>
             </FadeIn>
         </div>
-        
+
         </div>
         <div className="flex flex-col gap-12 flex-wrap justify-evenly w-full">
             <FadeIn>
@@ -104,5 +104,5 @@ export default function WhatDoWeDo({ id }: { id: string }){
                 </div>
             </FadeIn>
         </div>
-    </div></ZoomIn>)
+    </div></ZoomIn>);
 }

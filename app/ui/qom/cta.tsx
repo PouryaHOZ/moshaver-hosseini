@@ -1,6 +1,6 @@
-'use client'
-import { FadeIn, ZoomIn } from "../scroll-effector";
-export default function CTA({ id }: { id: string }){
+'use client';
+import { FadeIn, ZoomIn } from '../scroll-effector';
+export default function CTA({ id }: { id: string }) {
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {
           window.gtag('event', 'click_phone', {
@@ -16,7 +16,7 @@ export default function CTA({ id }: { id: string }){
                     {/* Animated gradient background */}
                     <div className="absolute inset-0 bg-gradient-to-br from-amber-100 via-amber-50 to-emerald-100"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.2),transparent_70%)] animate-pulse"></div>
-                    
+
                     <div className='relative z-10 flex flex-col border-y-4 border-amber-300 py-16 md:py-24 gap-12 md:gap-16 px-4 md:px-8'>
 
                         {/* CTA Section */}
@@ -30,9 +30,9 @@ export default function CTA({ id }: { id: string }){
                                     اولین جلسه مشاوره حضوری شما <span className="text-emerald-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">رایگان</span> است!
                                 </p>
                             </div>
-                            
-                            <a 
-                                onClick={handleClick} 
+
+                            <a
+                                onClick={handleClick}
                                 href="tel:09931434970"
                                 className="btn-primary text-base sm:text-lg md:text-xl lg:text-2xl px-6 sm:px-8 py-3 sm:py-4 mt-4 animate-[pulse-glow_2s_ease-in-out_infinite]"
                             >
@@ -50,5 +50,5 @@ export default function CTA({ id }: { id: string }){
                 </div>
             </FadeIn>
         </ZoomIn>
-    )
+    );
 }

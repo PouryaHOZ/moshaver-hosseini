@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { useEffect, useRef } from 'react';
 import videojs from 'video.js';
 import 'video.js/dist/video-js.css';
@@ -11,7 +11,7 @@ const VideoPlayer = ({ options, onReady, className }:{ options: object, onReady?
 
   useEffect(() => {
     // Initialize Video.js player when the component mounts
-    if(videoRef.current) playerRef.current = videojs(videoRef.current, options, () => {
+    if (videoRef.current) playerRef.current = videojs(videoRef.current, options, () => {
       if (onReady && playerRef.current) {
         onReady(playerRef.current);
       }
@@ -27,7 +27,7 @@ const VideoPlayer = ({ options, onReady, className }:{ options: object, onReady?
 
   return (
     <div data-vjs-player>
-      <video ref={videoRef} className={"video-js vjs-default-skin "+className} />
+      <video ref={videoRef} className={'video-js vjs-default-skin ' + className} />
     </div>
   );
 };

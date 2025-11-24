@@ -49,8 +49,8 @@ export async function getWeblogs(): Promise<Weblog[]> {
       '/weblogs?populate=*'
     );
     return response.data || [];
-  } catch (error) {
-    console.error("Error fetching weblogs:", error);
+  } catch {
+    // console.error('Error fetching weblogs:', error);
     return [];
   }
 }
@@ -61,8 +61,8 @@ export async function getWeblog(slug: string): Promise<Weblog | null> {
       `/weblogs?filters[slug][$eq]=${slug}&populate=*`
     );
     return response.data.length > 0 ? response.data[0] : null;
-  } catch (error) {
-    console.error(`Error fetching weblog with slug ${slug}:`, error);
+  } catch {
+    // console.error(`Error fetching weblog with slug ${slug}:`, error);
     return null;
   }
 }

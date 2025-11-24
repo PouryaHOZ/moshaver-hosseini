@@ -10,13 +10,13 @@ export const metadata = {
   description: 'دکتر حسینی - بهترین مشاور کنکور تجربی و ریاضی، ارائه دهنده مشاوره حضوری در قم و مشاوره تلفنی در سراسر کشور. با برنامه‌ریزی شخصی و تدریس خصوصی فیزیک و شیمی. همین حالا رزرو کنید!',
 };
 
-export default function Main(){
-    return(<> 
+export default function Main() {
+    return (<>
         <PageSectionsNav/>
         <Introduction id="introduction"/>
         <DecisionSection />
         <Tops id="success-stories"/>
         <Blogs id="blog-posts"/>
         <FAQ id="faq"/>
-    </>)
+    </>);
 }

@@ -9,4 +9,3 @@ declare module 'jalaali-js' {
     jd: number;
   };
 }
-
