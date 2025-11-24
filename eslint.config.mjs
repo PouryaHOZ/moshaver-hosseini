@@ -9,7 +9,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 export default [
   // Global ignores
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'public/**', 'videos/**', 'img/**', 'strapi-backend/**', 'dist/**']
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'public/**', 'videos/**', 'img/**', 'strapi-backend/**', 'dist/**', 'tailwind.config.js']
   },
 
   // JavaScript recommended rules

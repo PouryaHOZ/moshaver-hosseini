@@ -124,7 +124,9 @@ const Morvarid = localFont({
 });
 const Elham = localFont({
   src: './fonts/far-elham.woff',
-  variable: '--font-elham'
+  variable: '--font-elham',
+  preload: true,
+  display: 'swap'
 });
 export default function RootLayout({
   children,

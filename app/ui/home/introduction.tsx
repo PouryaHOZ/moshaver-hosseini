@@ -74,17 +74,17 @@ export default function Introduction({ id }: { id: string }) {
                                     controls
                                     className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
                                     src="/videos/introduction-video.mp4"
-                                    poster="/img/introduction-image.jpg"
+                                    poster="/img/introduction-image.webp"
                                     aria-label="ویدیو معرفی دکتر حسینی - مشاور کنکور"
                                     preload="none"
                                 >
-                                    <track
+                                    {/* <track
                                         kind="captions"
                                         src="/videos/introduction-video-fa.vtt"
                                         srcLang="fa"
                                         label="فارسی"
                                         default
-                                    />
+                                    /> */}
                                 </video>
                                 {/* Badge - also needs pointer-events-none except for the badge itself */}
                                 <div className="absolute top-4 right-4 z-20 pointer-events-none">

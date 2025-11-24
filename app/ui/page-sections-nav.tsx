@@ -98,8 +98,8 @@ export default function PageSectionsNav() {
     <div
       className={`
         fixed right-4 top-1/2 -translate-y-1/2 z-40 p-2
-        flex flex-col gap-2
-        ${isNavHovered || (isTouchDevice && clickedSection) ? 'bg-white/60 backdrop-blur-xl rounded-xl shadow-xl transition-all duration-300' : ''}
+        flex flex-col gap-2 rounded-xl
+        ${isNavHovered || (isTouchDevice && clickedSection) ? 'bg-white/60 backdrop-blur-xl shadow-lg transition-all duration-300' : ''}
     `}
       onMouseEnter={() => setIsNavHovered(true)}
       onMouseLeave={() => setIsNavHovered(false)}
@@ -122,8 +122,8 @@ export default function PageSectionsNav() {
           aria-label={section.label}
         >
           <span className={`rounded-full transition-all duration-200 ease-out ${activeSection === section.id ? 'w-3 h-3 bg-emerald-500 ring-2 ring-emerald-500/50' : 'w-1.5 h-1.5 bg-gray-400'}`}></span>
-          <span className={`transition-all duration-200 ease-out 
-              ${(hoveredSection === section.id || momentarilyVisibleSection === section.id || isNavHovered || (isTouchDevice && clickedSection === section.id)) ? 'w-auto opacity-100 ps-2' : 'w-0 opacity-0 ps-0'}
+          <span className={`transition-all duration-200 ease-out flex-shrink-0 
+              ${(hoveredSection === section.id || momentarilyVisibleSection === section.id || isNavHovered || (isTouchDevice && clickedSection === section.id)) ? 'opacity-100 ps-2 max-w-xs' : 'opacity-0 ps-0 w-0'}
               ${activeSection === section.id ? 'font-bold text-lg' : ''}`}>
               {section.label}
           </span>

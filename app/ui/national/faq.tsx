@@ -42,7 +42,7 @@ export default function FAQ({ id }: { id: string }) {
 
     return (
         <ZoomIn>
-            <section id={id} className="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-gray-200 shadow-2xl bg-[url('https://www.transparenttextures.com/patterns/crosshatch.png')]">
+            <section id={id} className="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-gray-200 shadow-2xl">
                 <div className="max-w-7xl mx-auto px-4 md:px-8">
                     <FadeIn>
                         <div className="text-center mb-12">

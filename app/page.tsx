@@ -1,5 +1,3 @@
-import Introduction from './ui/home/introduction';
-import PageSectionsNav from './ui/page-sections-nav';
 import HomeBlogsSection from './ui/home/home-blogs-section'; // Direct import of Server Component
 import HomeClientComponents from './ui/home/home-client-components';
 

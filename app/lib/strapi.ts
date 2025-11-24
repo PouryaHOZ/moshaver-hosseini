@@ -2,28 +2,6 @@ import 'server-only';
 
 const STRAPI_API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
-interface StrapiImage {
-  id: number;
-  documentId: string;
-  name: string;
-  alternativeText: string | null;
-  caption: string | null;
-  width: number;
-  height: number;
-  formats: Record<string, unknown>;
-  hash: string;
-  ext: string;
-  mime: string;
-  size: number;
-  url: string;
-  previewUrl: string | null;
-  provider: string;
-  provider_metadata: Record<string, unknown> | null;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-}
-
 export interface Weblog {
   id: number;
   documentId: string;
@@ -34,6 +12,7 @@ export interface Weblog {
   updatedAt: string;
   publishedAt: string;
   thumbnail?: { url: string } | null;
+  persianDate?: string;
 }
 
 export async function fetchStrapiData<T>(path: string): Promise<T> {

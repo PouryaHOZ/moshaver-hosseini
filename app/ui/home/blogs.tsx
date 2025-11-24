@@ -3,13 +3,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { PhotoIcon, CalendarIcon } from '@heroicons/react/24/outline';
-import { formatPersianDate } from '@/app/lib/dateUtils';
 import { Weblog } from '@/app/lib/strapi';
 
 export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlogs: Weblog[] }) {
     return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-r from-sky-50 to-indigo-100 py-16 md:py-20 shadow-2xl animated-gradient border-b-4 border-purple-200">
         <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">جدیدترین مقالات مشاوره کنکور، برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">جدیدترین مقالات مشاوره کنکور, برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
             <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">جامع ترین مطالب آموزشی و نکات کلیدی برای موفقیت در کنکور | مشاور کنکور تجربی و ریاضی</p>
         </div>
@@ -20,11 +19,9 @@ export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlo
         </div>
     </div>);
 }
-function BlogElement({ data }: { data: Weblog }) {
+export function BlogElement({ data }: { data: Weblog }) {
   const thumbnailUrl = data.thumbnail?.url || null;
   const summary = data.content.substring(0, 150) + '...';
-  const dateToFormat = data.publishedAt || data.createdAt;
-  const persianDate = dateToFormat ? formatPersianDate(dateToFormat) : 'تاریخ نامشخص';
 
   return (
     <div className="group w-full md:w-80">
@@ -36,6 +33,7 @@ function BlogElement({ data }: { data: Weblog }) {
               src={thumbnailUrl}
               alt={data.title}
               fill
+              sizes="(max-width: 768px) 100vw, 320px"
               className="object-cover group-hover:scale-110 active:scale-110 transition-transform duration-500"
             />
           ) : (
@@ -53,7 +51,7 @@ function BlogElement({ data }: { data: Weblog }) {
         <div className="px-4 pt-3 pb-2">
           <div className="flex items-center gap-2 text-xs text-gray-600">
             <CalendarIcon className="w-4 h-4 text-amber-600 flex-shrink-0" />
-            <span className="font-medium">{persianDate}</span>
+            <span className="font-medium">{data.persianDate || 'تاریخ نامشخص'}</span>
           </div>
         </div>
 
