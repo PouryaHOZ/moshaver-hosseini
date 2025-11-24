@@ -1,8 +1,5 @@
 'use client'
-import Link from "next/link";
-import Image from "next/image";
 import { FadeIn, ZoomIn } from "../scroll-effector";
-import eitaaImage from '@/public/icons/eitaa-colorful.svg';
 export default function CTA({ id }: { id: string }){
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {

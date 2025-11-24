@@ -4,7 +4,7 @@ import Introduction from '../ui/national/introduction'
 import Tops from '../ui/national/tops'
 import Blogs from '../ui/home/blogs'
 import FAQ from '../ui/national/faq'
-import PageSectionsNav from '../ui/page-sections-nav'
+import PageSectionsNav from '../ui/national/page-sections-nav'
 
 export const metadata = {
   title: 'مشاور کنکور | بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور',

@@ -4,7 +4,7 @@ import Introduction from '../ui/qom/introduction'
 import Tops from '../ui/qom/tops'
 import Blogs from '../ui/home/blogs'
 import FAQ from '../ui/qom/faq'
-import PageSectionsNav from '../ui/page-sections-nav'
+import PageSectionsNav from '../ui/qom/page-sections-nav'
 
 export const metadata = {
   title: 'مشاور کنکور در قم | مشاوره تحصیلی و تدریس خصوصی فیزیک و شیمی در قم',
