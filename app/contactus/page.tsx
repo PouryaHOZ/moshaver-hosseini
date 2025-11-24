@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'تماس با ما | مشاور کنکور در قم | دکتر حسینی',
-  description: 'تماس با دکتر محمدمهدی حسینی - مشاور کنکور در قم | تلفن: 09931434970 | مشاوره کنکور تجربی و ریاضی | تدریس فیزیک و شیمی در قم | دانشجوی پزشکی قم',
+  title: 'تماس با دکتر حسینی - مشاور کنکور در قم | برنامه ریزی و تدریس خصوصی',
+  description: 'برای تماس با دکتر محمدمهدی حسینی، مشاور کنکور در قم، برنامه ریزی درسی، مشاوره تحصیلی آنلاین و تدریس خصوصی فیزیک و شیمی با شماره 09931434970 تماس بگیرید. دانشجوی پزشکی قم و دبیر رسمی آموزش و پرورش.',
   keywords: [
     'تماس با مشاور کنکور قم',
     'شماره تماس مشاور کنکور قم',
@@ -17,10 +17,14 @@ export const metadata: Metadata = {
     'مشاور کنکور قم تماس',
     'دکتر حسینی تماس',
     'مشاور کنکور قم تلفن',
+    'مشاوره کنکور آنلاین قم',
+    'تدریس خصوصی فیزیک و شیمی در قم',
+    'برنامه ریزی کنکور قم',
+    'دکتر محمدمهدی حسینی تلفن',
   ],
   openGraph: {
     title: 'تماس با ما | مشاور کنکور در قم | دکتر حسینی',
-    description: 'تماس با دکتر محمدمهدی حسینی - مشاور کنکور در قم | تلفن: 09931434970',
+    description: 'برای تماس با دکتر محمدمهدی حسینی، مشاور کنکور در قم، برنامه ریزی درسی، مشاوره تحصیلی آنلاین و تدریس خصوصی فیزیک و شیمی با شماره 09931434970 تماس بگیرید.',
     url: 'https://moshaverhosseini.ir/contactus',
   },
   alternates: {
@@ -53,9 +57,9 @@ export default function ContactUs(){
                     {/* Header */}
                     <FadeIn>
                         <div className="text-center mb-12">
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">تماس با دکتر حسینی</h1>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">تماس با دکتر حسینی - بهترین مشاور و مدرس کنکور در قم</h1>
                             <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
-                            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">ما اینجا هستیم تا به شما کمک کنیم</p>
+                            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">برای مشاوره کنکور، برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی با ما تماس بگیرید.</p>
                         </div>
                     </FadeIn>
 
@@ -148,20 +152,20 @@ export default function ContactUs(){
                                     title="لینک دیوار" 
                                     target="_blank" 
                                     href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"
-                                    className="group card-modern p-6 hover:scale-110 transition-transform"
-                                >
-                                    <div className="flex flex-col items-center gap-2">
-                                        <div className="p-3 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full shadow-lg group-hover:shadow-xl transition-all">
-                                            <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-8"/>
-                                        </div>
-                                        <span className="text-sm font-semibold text-gray-700">دیوار</span>
-                                    </div>
-                                </a>
-                            </div>
-                        </FadeIn>
-                    </div>
-                </div>
-            </div>
-        </ZoomIn>
-    )
-}
+                                      className="group card-modern p-6 hover:scale-110 transition-transform"
+                                  >
+                                      <div className="flex flex-col items-center gap-2">
+                                          <div className="p-3 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full shadow-lg group-hover:shadow-xl transition-all">
+                                              <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-8"/>
+                                          </div>
+                                          <span className="text-sm font-semibold text-gray-700">دیوار</span>
+                                      </div>
+                                  </a>
+                              </div>
+                          </FadeIn>
+                      </div>
+                  </div>
+              </div>
+          </ZoomIn>
+      )
+  }

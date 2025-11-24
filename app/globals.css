@@ -145,6 +145,33 @@ html {
 	scroll-behavior: smooth;
 }
 
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
 /* Custom scrollbar for TOC */
 .custom-scrollbar::-webkit-scrollbar {
 	width: 6px;
@@ -164,13 +191,27 @@ html {
 	background: #d97706;
 }
 
-/* Enhanced card styles */
-.card-modern {
-	@apply bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100;
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.card-modern:hover {
+.animated-gradient {
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+
+/* Enhanced card styles */
+.card-modern {
+	@apply bg-white rounded-2xl shadow-lg active:shadow-2xl hover:shadow-2xl transition-all duration-300 border border-gray-100;
+}
+
+.card-modern.group:hover {
 	transform: translateY(-5px);
+}
+.card-modern.group:active {
+	transform: translateY(-5px) scale(1.02);
 }
 
 /* Gradient backgrounds */

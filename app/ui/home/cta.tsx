@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FadeIn, ZoomIn } from "../scroll-effector";
 import eitaaImage from '@/public/icons/eitaa-colorful.svg';
-export default function CTA(){
+export default function CTA({ id }: { id: string }){
     const handleClick = () => {
         if (typeof window !== 'undefined' && window.gtag) {
           window.gtag('event', 'click_phone', {
@@ -15,7 +15,7 @@ export default function CTA(){
     return (
         <ZoomIn>
             <FadeIn>
-                <div className='relative overflow-hidden'>
+                <div className='relative overflow-hidden' id={id}>
                     {/* Animated gradient background */}
                     <div className="absolute inset-0 bg-gradient-to-br from-amber-100 via-amber-50 to-emerald-100"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.2),transparent_70%)] animate-pulse"></div>

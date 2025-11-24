@@ -42,96 +42,98 @@ export default function CTA(){
     if (!isVisible) return null;
 
     return(
-        <div 
-            className={`
-                fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
-                transition-all duration-300
-                ${isNearFooter ? 'opacity-80' : 'opacity-100'}
-            `}
-            style={{ bottom: isNearFooter ? '9rem' : undefined }}
-            onMouseEnter={() => setIsExpanded(true)}
-            onMouseLeave={() => setIsExpanded(false)}
-            role="region"
-            aria-label="تماس سریع با دکتر حسینی"
-        >
-            {/* Main CTA Container - Glassmorphism Design */}
-            <div className={`
-                relative flex items-center gap-3 rounded-full
-                backdrop-blur-md bg-white/80 md:bg-white/90
-                border border-white/50 shadow-2xl
-                px-3 md:px-4 py-2 md:py-3
-                transition-all duration-300
-                ${isExpanded ? 'px-4 md:px-6' : 'px-3 md:px-4'}
-            `}>
-                <button
-                    type="button"
-                    aria-label="بستن ابزارک تماس"
-                    className="absolute -top-2 -left-2 size-6 rounded-full bg-white/90 text-gray-500 hover:text-gray-700 shadow-md border border-gray-200 flex items-center justify-center text-sm"
-                    onClick={() => setIsVisible(false)}
-                >
-                    ×
-                </button>
-                {/* Phone Button - Primary Action */}
-                <a 
-                    onClick={handleClick} 
-                    href="tel:09931434970" 
-                    className={`
-                        relative rounded-full p-3 md:p-4
-                        bg-gradient-to-br from-amber-500 to-amber-600
-                        shadow-lg hover:shadow-xl
-                        hover:scale-110 active:scale-95
-                        transition-all duration-300
-                        ${prefersReducedMotion ? '' : 'animate-[pulse-glow_2s_ease-in-out_infinite]'}
-                        group
-                    `}
-                    aria-label="تماس با دکتر حسینی"
-                >
-                    <PhoneIcon className='size-5 md:size-6 text-white'/>
-                    {/* Pulse ring effect */}
-                    {!prefersReducedMotion && (
-                        <span className='absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40'></span>
-                    )}
-                </a>
-                
-                {/* Text Content - Expandable */}
+        <div>
+            <div 
+                className={`
+                    fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
+                    transition-all duration-300
+                    ${isNearFooter ? 'opacity-80' : 'opacity-100'}
+                `}
+                style={{ bottom: isNearFooter ? '9rem' : undefined }}
+                onMouseEnter={() => setIsExpanded(true)}
+                onMouseLeave={() => setIsExpanded(false)}
+                role="region"
+                aria-label="تماس سریع با مشاور کنکور در قم، دکتر حسینی"
+            >
+                {/* Main CTA Container - Glassmorphism Design */}
                 <div className={`
-                    overflow-hidden transition-all duration-300
-                    ${isExpanded ? 'max-w-xs opacity-100' : 'max-w-0 opacity-0 md:max-w-xs md:opacity-100'}
+                    relative flex items-center gap-3 rounded-full
+                    backdrop-blur-md bg-white/80 md:bg-white/90
+                    border border-white/50 shadow-2xl
+                    px-3 md:px-4 py-2 md:py-3
+                    transition-all duration-300
+                    ${isExpanded ? 'px-4 md:px-6' : 'px-3 md:px-4'}
                 `}>
-                    <div className='whitespace-nowrap'>
-                        <p className='text-xs md:text-sm font-bold text-gray-800 mb-0.5'>
-                            مشاوره نیاز دارید؟
-                        </p>
-                        <a 
-                            onClick={handleClick} 
-                            href="tel:09931434970" 
-                            className='text-xs md:text-sm font-semibold text-amber-600 hover:text-amber-700 hover:underline block'
-                        >
-                            همین الان تماس بگیرید!
-                        </a>
+                    <button
+                        type="button"
+                        aria-label="بستن ابزارک تماس"
+                        className="absolute -top-2 -left-2 size-6 rounded-full bg-white/90 text-gray-500 hover:text-gray-700 shadow-md border border-gray-200 flex items-center justify-center text-sm"
+                        onClick={() => setIsVisible(false)}
+                    >
+                        ×
+                    </button>
+                    {/* Phone Button - Primary Action */}
+                    <a 
+                        onClick={handleClick} 
+                        href="tel:09931434970" 
+                        className={`
+                            relative rounded-full p-3 md:p-4
+                            bg-gradient-to-br from-amber-500 to-amber-600
+                            shadow-lg hover:shadow-xl
+                            hover:scale-110 active:scale-95
+                            transition-all duration-300
+                            ${prefersReducedMotion ? '' : 'animate-[pulse-glow_2s_ease-in-out_infinite]'}
+                            group
+                        `}
+                        aria-label="تماس با مشاور کنکور دکتر حسینی برای مشاوره رایگان"
+                    >
+                        <PhoneIcon className='size-5 md:size-6 text-white'/>
+                        {/* Pulse ring effect */}
+                        {!prefersReducedMotion && (
+                            <span className='absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40'></span>
+                        )}
+                    </a>
+                    
+                    {/* Text Content - Expandable */}
+                    <div className={`
+                        overflow-hidden transition-all duration-300
+                        ${isExpanded ? 'max-w-xs opacity-100' : 'max-w-0 opacity-0 md:max-w-xs md:opacity-100'}
+                    `}>
+                        <div className='whitespace-nowrap'>
+                            <p className='text-xs md:text-sm font-bold text-gray-800 mb-0.5'>
+                                مشاوره کنکور یا تدریس خصوصی نیاز دارید؟
+                            </p>
+                            <a 
+                                onClick={handleClick} 
+                                href="tel:09931434970" 
+                                className='text-xs md:text-sm font-semibold text-amber-600 hover:text-amber-700 hover:underline block'
+                            >
+                                همین الان برای مشاوره کنکور رایگان تماس بگیرید!
+                            </a>
+                        </div>
                     </div>
                 </div>
+                
+                {/* Secondary Action - Eitaa */}
+                <a 
+                    rel="noopener" 
+                    title="کانال ایتا" 
+                    target="_blank" 
+                    href="https://web.eitaa.com/#@rah_sefid" 
+                    className='
+                        rounded-full p-3 md:p-4
+                        backdrop-blur-md bg-white/80 md:bg-white/90
+                        border border-white/50 shadow-xl
+                        hover:scale-110 active:scale-95
+                        transition-all duration-300
+                        hover:bg-emerald-50/50
+                        w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
+                    '
+                    aria-label="کانال ایتا دکتر حسینی - مشاوره و برنامه ریزی کنکور"
+                >
+                    <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-5 md:size-6'/>
+                </a>
             </div>
-            
-            {/* Secondary Action - Eitaa */}
-            <a 
-                rel="noopener" 
-                title="کانال ایتا" 
-                target="_blank" 
-                href="https://web.eitaa.com/#@rah_sefid" 
-                className='
-                    rounded-full p-3 md:p-4
-                    backdrop-blur-md bg-white/80 md:bg-white/90
-                    border border-white/50 shadow-xl
-                    hover:scale-110 active:scale-95
-                    transition-all duration-300
-                    hover:bg-emerald-50/50
-                    w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
-                '
-                aria-label="کانال ایتای دکتر حسینی"
-            >
-                <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-5 md:size-6'/>
-            </a>
         </div>
     )
 }
