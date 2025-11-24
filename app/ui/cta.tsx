@@ -58,8 +58,8 @@ export default function CTA(){
                 {/* Main CTA Container - Glassmorphism Design */}
                 <div className={`
                     relative flex items-center gap-3 rounded-full
-                    backdrop-blur-md bg-white/80 md:bg-white/90
-                    border border-white/50 shadow-2xl
+                    backdrop-blur-lg bg-white/70 md:bg-white/80
+                    border border-white/70 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-105
                     px-3 md:px-4 py-2 md:py-3
                     transition-all duration-300
                     ${isExpanded ? 'px-4 md:px-6' : 'px-3 md:px-4'}
@@ -97,18 +97,20 @@ export default function CTA(){
                     {/* Text Content - Expandable */}
                     <div className={`
                         overflow-hidden transition-all duration-300
-                        ${isExpanded ? 'max-w-xs opacity-100' : 'max-w-0 opacity-0 md:max-w-xs md:opacity-100'}
+                        max-w-xs opacity-100
                     `}>
                         <div className='whitespace-nowrap'>
-                            <p className='text-xs md:text-sm font-bold text-gray-800 mb-0.5'>
-                                مشاوره کنکور یا تدریس خصوصی نیاز دارید؟
+                            <p className='text-xs md:text-sm font-bold text-gray-700 mb-0.5'>
+                                <span className="hidden sm:inline">مشاوره کنکور یا تدریس خصوصی نیاز دارید؟</span>
+                                <span className="inline sm:hidden">مشاوره یا تدریس؟</span>
                             </p>
                             <a 
                                 onClick={handleClick} 
                                 href="tel:09931434970" 
-                                className='text-xs md:text-sm font-semibold text-amber-600 hover:text-amber-700 hover:underline block'
+                                className='text-xs md:text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline block'
                             >
-                                همین الان برای مشاوره کنکور رایگان تماس بگیرید!
+                                <span className="hidden sm:inline">همین الان برای مشاوره کنکور رایگان تماس بگیرید!</span>
+                                <span className="inline sm:hidden">تماس برای مشاوره رایگان!</span>
                             </a>
                         </div>
                     </div>
@@ -122,8 +124,8 @@ export default function CTA(){
                     href="https://web.eitaa.com/#@rah_sefid" 
                     className='
                         rounded-full p-3 md:p-4
-                        backdrop-blur-md bg-white/80 md:bg-white/90
-                        border border-white/50 shadow-xl
+                        backdrop-blur-lg bg-white/70 md:bg-white/80
+                        border border-white/70 shadow-xl hover:shadow-2xl
                         hover:scale-110 active:scale-95
                         transition-all duration-300
                         hover:bg-emerald-50/50
