@@ -7,7 +7,7 @@ import FAQ from '../ui/national/faq';
 import PageSectionsNav from '../ui/national/page-sections-nav';
 
 export const metadata = {
-  title: 'مشاور کنکور | بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور',
+  title: 'مشاور کنکور دکتر حسینی | بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور',
   description: 'مشاور کنکور تجربی و ریاضی، مشاوره تحصیلی و انتخاب رشته با بهترین برنامه‌ریزی شخصی برای قبولی در کنکور سراسری. رزرو جلسه رایگان.',
 };
 
