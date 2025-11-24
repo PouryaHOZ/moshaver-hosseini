@@ -60,7 +60,7 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مدرس تیزهوشان</span>
                                 </div>
                             </div>
-                            <Link href="/" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 shadow-lg transition-all duration-300">
+                            <Link href="/" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-700 hover:bg-amber-800 shadow-lg transition-all duration-300">
                                 انتخاب نوع مشاوره (حضوری در قم یا تلفنی سراسر کشور)
                             </Link>
                         </div>
@@ -68,12 +68,15 @@ export default function Introduction({ id }: { id: string }) {
                         {/* Video Container */}
                         <div className="flex-1 relative">
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                                {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
                                 <video
                                     controls
                                     className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
                                     src="/videos/introduction-video.mp4"
                                     poster="/img/introduction-image.jpg"
                                     aria-label="ویدیو معرفی دکتر حسینی - مشاور کنکور"
+                                    preload="none"
                                 >
                                     <track
                                         kind="captions"
@@ -83,6 +86,12 @@ export default function Introduction({ id }: { id: string }) {
                                         default
                                     />
                                 </video>
+                                {/* Badge - also needs pointer-events-none except for the badge itself */}
+                                <div className="absolute top-4 right-4 z-20 pointer-events-none">
+                                    <div className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-sm font-semibold text-gray-800 pointer-events-auto">
+                                        معرفی دکتر حسینی
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

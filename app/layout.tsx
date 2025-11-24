@@ -134,6 +134,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
+        <link rel="preconnect" href="https://www.transparenttextures.com"/>
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
