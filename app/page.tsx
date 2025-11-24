@@ -1,12 +1,7 @@
-import dynamic from 'next/dynamic';
-
 import Introduction from './ui/home/introduction';
 import PageSectionsNav from './ui/page-sections-nav';
-
-const DecisionSection = dynamic(() => import('./ui/home/decision-section'), { ssr: false });
-const Tops = dynamic(() => import('./ui/home/tops'), { ssr: false });
-const Blogs = dynamic(() => import('./ui/home/blogs'), { ssr: false });
-const FAQ = dynamic(() => import('./ui/home/faq'), { ssr: false });
+import HomeBlogsSection from './ui/home/home-blogs-section'; // Direct import of Server Component
+import HomeClientComponents from './ui/home/home-client-components';
 
 export const metadata = {
   title: 'مشاور کنکور دکتر حسینی | مشاوره حضوری در قم و تلفنی سراسر کشور',
@@ -14,12 +9,12 @@ export const metadata = {
 };
 
 export default function Main() {
-    return (<>
-        <PageSectionsNav/>
-        <Introduction id="introduction"/>
-        <DecisionSection />
-        <Tops id="success-stories"/>
-        <Blogs id="blog-posts"/>
-        <FAQ id="faq"/>
-    </>);
+    return (
+        <HomeClientComponents
+            introductionId="introduction"
+            successStoriesId="success-stories"
+            faqId="faq"
+            blogPosts={<HomeBlogsSection id="blog-posts"/>}
+        />
+    );
 }

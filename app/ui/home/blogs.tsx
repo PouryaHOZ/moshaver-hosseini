@@ -1,13 +1,12 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { PhotoIcon, CalendarIcon } from '@heroicons/react/24/outline';
-import { getWeblogs, Weblog } from '@/app/lib/strapi';
 import { formatPersianDate } from '@/app/lib/dateUtils';
+import { Weblog } from '@/app/lib/strapi';
 
-export default async function Blogs({ id }: { id: string }) {
-    const weblogs = await getWeblogs();
-    const lastThreeBlogs = weblogs.slice(0, 3);
-
+export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlogs: Weblog[] }) {
     return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-r from-sky-50 to-indigo-100 py-16 md:py-20 shadow-2xl animated-gradient border-b-4 border-purple-200">
         <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">جدیدترین مقالات مشاوره کنکور، برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی</h2>
@@ -68,7 +67,7 @@ function BlogElement({ data }: { data: Weblog }) {
           </p>
           <div className="flex items-center gap-2 mt-2 text-amber-600 font-semibold group-hover:gap-4 active:gap-4 transition-all duration-200">
             <span>مطالعه بیشتر</span>
-            <span className="text-xl">→</span>
+            <span>→</span>
           </div>
         </div>
       </Link>

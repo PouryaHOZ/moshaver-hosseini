@@ -33,7 +33,7 @@ export interface Weblog {
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
-  thumbnail?: StrapiImage | null;
+  thumbnail?: { url: string } | null;
 }
 
 export async function fetchStrapiData<T>(path: string): Promise<T> {
