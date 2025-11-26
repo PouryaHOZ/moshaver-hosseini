@@ -489,7 +489,7 @@ async function WeblogContent({ slug }: { slug: string }) {
   );
 }
 
-export default function WeblogPage({ params }: WeblogPageProps) {
+export default function WeblogPage({ params }: { params: { slug: string } }) {
   return (
     <Suspense fallback={<WeblogPageSkeleton />}>
       <WeblogContent slug={params.slug} />
