@@ -7,7 +7,7 @@ import QomBlogsSection from '../ui/qom/qom-blogs-section';
 import FAQ from '../ui/qom/faq';
 
 export const metadata = {
-  title: 'مشاور کنکور در قم - دکتر حسینی | تدریس فیزیک و شیمی در قم',
+  title: 'بهترین مشاور کنکور در قم | دکتر حسینی | تدریس فیزیک و شیمی در قم',
   description: 'بهترین مشاور کنکور تجربی و ریاضی در قم، با برنامه‌ریزی شخصی، مشاوره حضوری و انتخاب رشته، تدریس خصوصی فیزیک و شیمی در قم. رزرو جلسه رایگان.',
 
   alternates: {
