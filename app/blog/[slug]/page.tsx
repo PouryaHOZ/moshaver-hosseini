@@ -29,8 +29,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const weblog = await getWeblog(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const weblog = await getWeblog(slug);
 
   if (!weblog) {
     return {};
@@ -492,10 +493,11 @@ async function WeblogContent({ slug }: { slug: string }) {
   );
 }
 
-export default function WeblogPage({ params }: { params: { slug: string } }) {
+export default async function WeblogPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   return (
     <Suspense fallback={<WeblogPageSkeleton />}>
-      <WeblogContent slug={params.slug} />
+      <WeblogContent slug={slug} />
     </Suspense>
   );
 }
