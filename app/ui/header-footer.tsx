@@ -76,7 +76,13 @@ export function Footer() {
                     <div className="flex items-center gap-4 mb-2">
                         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">مشاور حسینی</h2>
                         <div className="relative">
-                            <Image src={profile} alt="عکس مشاور حسینی" className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg" width={80} height={80} sizes="(max-width: 768px) 64px, 80px" priority={true}/>
+                            <Image
+                                src={profile}
+                                alt="عکس مشاور حسینی"
+                                className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg"
+                                width={80} height={80}
+                                sizes="(max-width: 768px) 64px, 80px"
+                                priority={true}/>
                         </div>
                     </div>
                     <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xs">
@@ -107,13 +113,15 @@ export function Footer() {
                             </p>
                             <span className="font-bold text-amber-700 text-base md:text-lg">پوریا حبیب اله زاده</span>
                         </div>
-                        <Image
-                            quality={75}
-                            src={pouryaHOZ}
-                            className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl bg-white p-1"
-                            alt="پوریا حبیب اله زاده"
-                            width={56} height={56} sizes="(max-width: 768px) 48px, 56px"
-                        />
+                        <div className='relative'>
+                            <Image
+                                quality={75}
+                                src={pouryaHOZ}
+                                className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl object-cover"
+                                alt="پوریا حبیب اله زاده"
+                                width={56} height={56} sizes="(max-width: 768px) 48px, 56px"
+                            />
+                        </div>
                     </div>
             </div>
 
