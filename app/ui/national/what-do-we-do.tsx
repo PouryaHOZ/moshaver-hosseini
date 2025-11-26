@@ -26,7 +26,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-amber-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={manToConsultIcon} alt="عکس مشاوره"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={manToConsultIcon} alt="عکس مشاوره" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-amber-600 active:text-amber-600 transition-colors">مشاوره جامع کنکور و هدایت تحصیلی در سراسر کشور (ریاضی و تجربی)</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
@@ -42,7 +42,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-emerald-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={stepUpMaleIcon} alt="نماد ترقی"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={stepUpMaleIcon} alt="نماد ترقی" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-emerald-600 active:text-emerald-600 transition-colors">برنامه ریزی هفتگی شخصی سازی شده و گزارش کار مستمر</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
@@ -59,7 +59,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-red-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={testExamIcon} alt="آموزش روش های تستی"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={testExamIcon} alt="آموزش روش های تستی" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-red-600 active:text-red-600 transition-colors">آموزش جامع روش های تستی و تشریحی کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
@@ -76,7 +76,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-yellow-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={bookGiftIcon} alt="معرفی منابع"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={bookGiftIcon} alt="معرفی منابع" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-yellow-600 active:text-yellow-600 transition-colors">معرفی بهترین منابع تستی و تشریحی کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
@@ -94,7 +94,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-purple-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={fireRunIcon} alt="آموزش تمرکز و انگیزه"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={fireRunIcon} alt="آموزش تمرکز و انگیزه" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-purple-600 active:text-purple-600 transition-colors">آموزش روش های تمرکز، افزایش انگیزه و مدیریت استرس کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">

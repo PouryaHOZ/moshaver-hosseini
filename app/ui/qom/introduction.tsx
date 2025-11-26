@@ -18,7 +18,7 @@ export default function Introduction({ id }: { id: string }) {
                         {/* Text Content */}
                         <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
                             <div className="flex items-center gap-3 mb-2">
-                                <Image src={wavingHandIcon} alt="دکتر حسینی - بهترین مشاور کنکور در قم" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]"/>
+                                <Image src={wavingHandIcon} alt="دکتر حسینی - بهترین مشاور کنکور در قم" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
                                     سلام! من <span className="text-gradient">حسینی</span> هستم
                                     <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با افتخار: بهترین مشاور کنکور تجربی و ریاضی در قم</span>

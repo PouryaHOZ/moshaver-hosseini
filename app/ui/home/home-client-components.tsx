@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import Introduction from './introduction';
 import PageSectionsNav from '../page-sections-nav';
+import { ZoomIn } from '../scroll-effector';
 
 const DecisionSection = dynamic(() => import('./decision-section'), { ssr: false });
 const Tops = dynamic(() => import('./tops'), { ssr: false });
@@ -24,7 +25,7 @@ export default function HomeClientComponents({
             <PageSectionsNav/>
             <Introduction id={introductionId}/>
             <DecisionSection />
-            <Tops id={successStoriesId}/>
+            <ZoomIn><Tops id={successStoriesId}/></ZoomIn>
             {blogPosts}
             <FAQ id={faqId}/>
         </>

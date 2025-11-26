@@ -34,7 +34,7 @@ export default function CTA({ id }: { id: string }) {
                                 href="https://web.eitaa.com/#@rah_sefid"
                             >
                                 <div className="absolute inset-0 bg-gradient-to-br from-amber-400 to-amber-500 opacity-0 group-hover:opacity-20 transition-opacity"></div>
-                                <Image alt="لینک ایتای دکتر حسینی" src={eitaaImage} className="p-2"/>
+                                <Image alt="لینک ایتای دکتر حسینی" src={eitaaImage} className="p-2" width={96} height={96} sizes="(max-width: 768px) 80px, 96px"/>
                             </Link>
                         </div>
 

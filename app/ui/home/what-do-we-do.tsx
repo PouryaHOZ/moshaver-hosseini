@@ -27,7 +27,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-amber-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
-                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={manToConsultIcon} alt="عکس مشاوره"/>
+                            <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={manToConsultIcon} alt="عکس مشاوره" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-amber-600 active:text-amber-600 transition-colors">مشاوره جامع کنکور و هدایت تحصیلی در قم (ریاضی و تجربی)</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">

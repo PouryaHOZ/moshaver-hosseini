@@ -107,17 +107,6 @@
 	}
 }
 
-@keyframes fade-in-up {
-	from {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
 /* Smooth scrolling */
 html {
 	scroll-behavior: smooth;
@@ -295,4 +284,45 @@ html {
 
 .prose hr {
 	@apply my-8 border-t-2 border-gray-200;
+}
+
+/*
+ * Custom animations for scroll effects.
+ * These replace GSAP animations for better performance.
+ */
+
+.zoom-in-effect {
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.zoom-in-initial {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.zoom-in-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.fade-in-effect {
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in-initial {
+    opacity: 0;
+    transform: translateY(80px);
+}
+
+.fade-in-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-in-initial, .fade-in-initial {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

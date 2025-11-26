@@ -7,7 +7,7 @@ import savingsIcon from '@/public/icons/savings.svg';
 
 function WhyUsElement({ info }:{info:{icon:string, alt:string, title:string, description:string, className?:string, classNameImage?:string}}) {
     return (<FadeIn><div className={'flex items-center ' + info.className}>
-        <div className="w-32"><Image src={info.icon} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={'size-32 w-fit mx-auto ' + info.classNameImage} alt={info.alt}/></div>
+        <div className="w-32"><Image src={info.icon} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={'size-32 w-fit mx-auto ' + info.classNameImage} alt={info.alt} width={128} height={128}/></div>
         <div className="flex-1 flex-col items-center">
             <h1 className="text-2xl text-indigo-700 font-bold">
                 {info.title}

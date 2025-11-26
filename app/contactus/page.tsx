@@ -75,6 +75,7 @@ export default function ContactUs() {
                                         src={profile}
                                         width={320}
                                         height={240}
+                                        sizes="(max-width: 768px) 256px, 320px" priority={true}
                                     />
                                 </div>
                                 <div className="flex flex-col gap-4 flex-1 text-center md:text-right">
@@ -142,7 +143,7 @@ export default function ContactUs() {
                                 >
                                     <div className="flex flex-col items-center gap-2">
                                         <div className="p-3 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-full shadow-lg group-hover:shadow-xl transition-all">
-                                            <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-8'/>
+                                            <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-8' width={32} height={32} sizes="32px"/>
                                         </div>
                                         <span className="text-sm font-semibold text-gray-700">کانال ایتا</span>
                                     </div>
@@ -156,7 +157,7 @@ export default function ContactUs() {
                                   >
                                       <div className="flex flex-col items-center gap-2">
                                           <div className="p-3 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full shadow-lg group-hover:shadow-xl transition-all">
-                                              <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-8"/>
+                                              <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-8" width={32} height={32} sizes="32px"/>
                                           </div>
                                           <span className="text-sm font-semibold text-gray-700">دیوار</span>
                                       </div>

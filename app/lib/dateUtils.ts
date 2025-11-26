@@ -27,7 +27,7 @@ export function formatPersianDate(dateString: string): string {
 
     return `${day} ${month} ${year} - ${hours}:${minutes}`;
 
-  } catch (_error) {
+  } catch {
     // Fallback: format in Persian locale if an error occurs (e.g., invalid date string)
     const dateObj = new Date(dateString);
     const options: Intl.DateTimeFormatOptions = {

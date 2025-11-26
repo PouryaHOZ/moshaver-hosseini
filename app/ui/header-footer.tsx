@@ -10,7 +10,7 @@ export function Header() {
         <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent">مشاور حسینی</h1>
             <div className="relative">
-                <Image src={profile} alt="عکس مشاور حسینی" className="size-14 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300"/>
+                <Image src={profile} alt="عکس مشاور حسینی" className="size-14 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300" width={64} height={64} sizes="(max-width: 768px) 56px, 64px" priority={true}/>
             </div>
         </div>
         <nav className="flex justify-center md:justify-end flex-1 gap-4">
@@ -56,7 +56,7 @@ export function Footer() {
                                 href="https://web.eitaa.com/#@rah_sefid"
                                 className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
                             >
-                                <Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-6 md:size-8"/>
+                                <Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-6 md:size-8" width={32} height={32} sizes="(max-width: 768px) 24px, 32px"/>
                             </Link>
                             <Link
                                 rel="noopener"
@@ -65,7 +65,7 @@ export function Footer() {
                                 href="https://divar.ir/v/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AA%D8%AF%D8%B1%DB%8C%D8%B3-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D8%B4%DB%8C%D9%85%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/AayFbVEb"
                                 className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
                             >
-                                <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-6 md:size-8"/>
+                                <Image src={divarIcon} alt="دیوار دکتر حسینی" className="size-6 md:size-8" width={32} height={32} sizes="(max-width: 768px) 24px, 32px"/>
                             </Link>
                         </div>
                     </div>
@@ -76,7 +76,7 @@ export function Footer() {
                     <div className="flex items-center gap-4 mb-2">
                         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">مشاور حسینی</h2>
                         <div className="relative">
-                            <Image src={profile} alt="عکس مشاور حسینی" className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg"/>
+                            <Image src={profile} alt="عکس مشاور حسینی" className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg" width={80} height={80} sizes="(max-width: 768px) 64px, 80px" priority={true}/>
                         </div>
                     </div>
                     <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xs">
@@ -88,11 +88,10 @@ export function Footer() {
             </div>
 
             {/* Copyright Section - Enhanced for readability */}
-            <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 relative">
+            <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 relative space-y-4">
                 {/* Enhanced background for better contrast */}
                 <div className="absolute inset-0 bg-gradient-to-b from-amber-200/90 to-amber-300/90 backdrop-blur-sm"></div>
 
-                <div className="relative z-10 space-y-4">
                     {/* Copyright Card - More prominent */}
                     <div className="py-3 px-6 bg-white/95 backdrop-blur-md rounded-2xl w-fit mx-auto border-2 border-amber-500/50 shadow-xl">
                         <p className="text-gray-800 font-semibold">
@@ -113,10 +112,11 @@ export function Footer() {
                             src={pouryaHOZ}
                             className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl bg-white p-1"
                             alt="پوریا حبیب اله زاده"
+                            width={56} height={56} sizes="(max-width: 768px) 48px, 56px"
                         />
                     </div>
-                </div>
             </div>
+
         </footer>
     );
 }

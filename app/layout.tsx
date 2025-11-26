@@ -6,7 +6,7 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import CanonicalUrl from './ui/canonical-url';
 import Schema from './ui/schema';
 import { Header, Footer } from './ui/header-footer';
-import CTAFloat from './ui/cta';
+import ClientCtaWrapper from './ui/client-cta-wrapper';
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'دکتر حسینی - بهترین مشاور کنکور در قم (تجربی، ریاضی) | برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی',
-    description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور در قم با تخصص در رشته‌های تجربی و ریاضی. ارائه خدمات جامع مشاوره تحصیلی، برنامه ریزی درسی، انتخاب رشته و تدریس خصوصی فیزیک و شیمی. مشاوره حضوری و آنلاین برای موفقیت تضمینی در کنکور. با بیش از 6 سال تجربه و سابقه درخشان در تیزهوشان تهران و قم.',
+    description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور در قم با تخصص در رشته‌های تجربی و ریاضی. ارائه خدمات جامع مشاوره تحصیلی, برنامه ریزی درسی, انتخاب رشته و تدریس خصوصی فیزیک و شیمی. مشاوره حضوری و آنلاین برای موفقیت تضمینی در کنکور. با بیش از 6 سال تجربه و سابقه درخشان در تیزهوشان تهران و قم.',
     images: ['https://moshaverhosseini.ir/img/profile.jpg'],
   },
   robots: {
@@ -116,11 +116,13 @@ export const metadata: Metadata = {
 };
 const iranSans = localFont({
   src: './fonts/IRANSansXV.woff',
-  variable: '--font-iransans'
+  variable: '--font-iransans',
+  display: 'swap', // Ensure font-display is swap
 });
 const Morvarid = localFont({
   src: './fonts/far-morvarid.woff',
-  variable: '--font-morvarid'
+  variable: '--font-morvarid',
+  display: 'swap', // Ensure font-display is swap
 });
 const Elham = localFont({
   src: './fonts/far-elham.woff',
@@ -139,15 +141,17 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.transparenttextures.com"/>
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
+        {/* Google Analytics is automatically deferred by @next/third-parties/google */}
         <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
         <CanonicalUrl/>
         <Schema/>
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
         <Header/>
-        <CTAFloat/>
+        <ClientCtaWrapper/>
         {children}
         <Footer/>
+        {/* Vercel Analytics and Speed Insights are optimized by Vercel */}
         <Analytics />
         <SpeedInsights/>
       </body>

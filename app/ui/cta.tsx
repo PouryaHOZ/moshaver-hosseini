@@ -22,21 +22,34 @@ export default function CTA() {
 
     // Detect when user is near footer
     useEffect(() => {
-        const handleScroll = () => {
-            const windowHeight = window.innerHeight;
-            const documentHeight = document.documentElement.scrollHeight;
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
-            const scrollBottom = scrollTop + windowHeight;
+        let throttleTimeout: NodeJS.Timeout | null = null;
+        const throttleTime = 100; // milliseconds
 
-            // If within 200px of bottom, consider it "near footer"
-            const distanceFromBottom = documentHeight - scrollBottom;
-            setIsNearFooter(distanceFromBottom < 200);
+        const handleScroll = () => {
+            if (throttleTimeout) return;
+
+            throttleTimeout = setTimeout(() => {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const scrollBottom = scrollTop + windowHeight;
+
+                // If within 200px of bottom, consider it "near footer"
+                const distanceFromBottom = documentHeight - scrollBottom;
+                setIsNearFooter(distanceFromBottom < 200);
+                throttleTimeout = null;
+            }, throttleTime);
         };
 
         window.addEventListener('scroll', handleScroll);
         handleScroll(); // Check on mount
 
-        return () => window.removeEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (throttleTimeout) {
+                clearTimeout(throttleTimeout);
+            }
+        };
     }, []);
 
     if (!isVisible) return null;
@@ -133,7 +146,7 @@ export default function CTA() {
                     '
                     aria-label="کانال ایتا دکتر حسینی - مشاوره و برنامه ریزی کنکور"
                 >
-                    <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-5 md:size-6'/>
+                    <Image alt='کانال ایتای دکتر حسینی' src={eitaaIcon} className='size-5 md:size-6' width={24} height={24} sizes="(max-width: 768px) 20px, 24px"/>
                 </a>
             </div>
         </div>
