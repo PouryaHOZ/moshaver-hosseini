@@ -22,6 +22,13 @@ import CommentSectionClient from '@/app/ui/blog/CommentSectionClient';
 import { Suspense } from 'react';
 import { WeblogPageSkeleton } from '@/app/ui/skeletons';
 
+export async function generateStaticParams() {
+  const weblogs = await getWeblogs();
+  return weblogs.map((weblog: { slug: string }) => ({
+    slug: weblog.slug,
+  }));
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const weblog = await getWeblog(params.slug);
 
