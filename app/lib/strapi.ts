@@ -1,6 +1,6 @@
 import 'server-only';
 
-const STRAPI_API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
+export const STRAPI_API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
 export interface Weblog {
   id: number;
@@ -13,6 +13,23 @@ export interface Weblog {
   publishedAt: string;
   thumbnail?: { url: string } | null;
   persianDate?: string;
+  // Add comments to Weblog interface
+  comments?: Comment[];
+}
+
+// New Comment Interface
+export interface Comment {
+  id: number;
+  authorName: string;
+  email?: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string;
+  isApproved?: boolean; // Added isApproved field
+  weblog?: { id: number; slug: string }; // Relation to Weblog
+  parentComment?: { id: number }; // For nested comments
+  replies?: Comment[]; // For nested comments
 }
 
 export async function fetchStrapiData<T>(path: string): Promise<T> {

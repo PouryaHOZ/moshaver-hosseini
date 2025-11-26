@@ -13,6 +13,11 @@ const nextConfig = {
         hostname: 'romantic-wonder-6434ed23db.media.strapiapp.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'romantic-wonder-6434ed23db.strapiapp.com',
+        pathname: '/**',
+      },
     ],
   },
 };

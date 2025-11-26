@@ -30,7 +30,7 @@ export function BlogElement({ data }: { data: Weblog }) {
         <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-amber-100 to-emerald-100 overflow-hidden">
           {thumbnailUrl ? (
             <Image
-              src={thumbnailUrl}
+              src={thumbnailUrl.startsWith('http') ? thumbnailUrl : `${process.env.NEXT_PUBLIC_STRAPI_API_URL?.replace('/api', '')}${thumbnailUrl}`}
               alt={data.title}
               fill
               sizes="(max-width: 768px) 100vw, 320px"
