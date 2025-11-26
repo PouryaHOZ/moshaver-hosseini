@@ -48,7 +48,7 @@ export default function CommentSectionClient({ weblogId }: CommentSectionClientP
   return (
     <section className="bg-white rounded-xl shadow-lg p-6 md:p-8 border border-gray-200">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">نظرات</h2>
-      <CommentList comments={comments} isLoading={isLoading} error={error} fetchComments={fetchComments} />
+      <CommentList comments={comments} isLoading={isLoading} error={error} fetchComments={fetchComments} weblogId={weblogId} />
       <div className="mt-8">
         <CommentForm weblogId={weblogId} onCommentPosted={fetchComments} />
       </div>

@@ -167,7 +167,7 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
                     <BlogCard
                       key={blog.id}
                       blog={blog}
-                      index={index}
+                      _index={index} // Changed 'index' to '_index'
                       featured={index === 0 && currentPage === 1 && !searchQuery && !selectedTag}
                     />
                   ))}
@@ -262,7 +262,7 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                               {blogsInTag.slice(0, 3).map(blog => (
-                                <BlogCard key={blog.id} blog={blog} index={-1} />
+                                <BlogCard key={blog.id} blog={blog} _index={-1} />
                               ))}
                             </div>
                             {blogsInTag.length > 3 && (
