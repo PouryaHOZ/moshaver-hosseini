@@ -16,7 +16,7 @@ import { FadeIn } from '@/app/ui/scroll-effector';
 
 interface BlogCardProps {
   blog: Weblog & { plainTextContent: string; summary: string; readingTime: number; persianDate: string; tags: string[] };
-  index: number;
+  _index: number; // Add _index to the interface
   featured?: boolean;
 }
 
