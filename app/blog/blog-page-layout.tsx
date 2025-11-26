@@ -36,9 +36,9 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
 
     const blogsWithProcessedContent = allBlogs.map(blog => {
       const plainText = blog.content
-        .replace(/[#*`()\[\]]/g, '') // Removed unnecessary escapes for [ and ]
-        .replace(/!\[(.*?)\]\((.*?)\)/g, '') // Corrected regex for markdown images
-        .replace(/\[(.*?)\]\((.*?)\)/g, '') // Corrected regex for markdown links
+        .replace(/[#*`()[]]/g, '') // Removed unnecessary escapes for [ and ]
+        .replace(/![(.*?)]((.*?))/g, '') // Corrected regex for markdown images
+        .replace(/[(.*?)]((.*?))/g, '') // Corrected regex for markdown links
         .replace(/\n/g, ' ')
         .trim();
 

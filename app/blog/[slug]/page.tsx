@@ -191,40 +191,40 @@ async function WeblogContent({ slug }: { slug: string }) {
             <section className="prose prose-lg max-w-none mb-12">
               {/* Introductory Content */}
               <Markdown components={{
-                h1: ({ children, ...props }) => {
-                  const text = String(children);
+                h1: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h1 id={id} className="text-gray-900 mt-10 mb-6 pb-3 border-b-2 border-amber-200 scroll-mt-20" {...props}>{children}</h1>;
+                  return <h1 id={id} className="text-gray-900 mt-10 mb-6 pb-3 border-b-2 border-amber-200 scroll-mt-20" {...props}>{_children}</h1>;
                 },
-                h2: ({ children, ...props }) => {
-                  const text = String(children);
+                h2: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
                   // Assign a specific ID to the first h2 for the scroll button trigger
                   const h2Id = id === firstH2ElementId ? firstH2ElementId : id;
-                  return <h2 id={h2Id} className="text-gray-800 mt-8 mb-4 text-2xl font-bold scroll-mt-20" {...props}>{children}</h2>;
+                  return <h2 id={h2Id} className="text-gray-800 mt-8 mb-4 text-2xl font-bold scroll-mt-20" {...props}>{_children}</h2>;
                 },
-                h3: ({ children, ...props }) => {
-                  const text = String(children);
+                h3: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h3 id={id} className="text-gray-800 mt-6 mb-3 text-xl font-semibold scroll-mt-20" {...props}>{children}</h3>;
+                  return <h3 id={id} className="text-gray-800 mt-6 mb-3 text-xl font-semibold scroll-mt-20" {...props}>{_children}</h3>;
                 },
-                h4: ({ children, ...props }) => {
-                  const text = String(children);
+                h4: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h4 id={id} className="text-gray-800 mt-5 mb-2 text-lg font-semibold scroll-mt-20" {...props}>{children}</h4>;
+                  return <h4 id={id} className="text-gray-800 mt-5 mb-2 text-lg font-semibold scroll-mt-20" {...props}>{_children}</h4>;
                 },
-                h5: ({ children, ...props }) => {
-                  const text = String(children);
+                h5: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h5 id={id} className="text-gray-800 mt-4 mb-2 text-base font-semibold scroll-mt-20" {...props}>{children}</h5>;
+                  return <h5 id={id} className="text-gray-800 mt-4 mb-2 text-base font-semibold scroll-mt-20" {...props}>{_children}</h5>;
                 },
-                h6: ({ children, ...props }) => {
-                  const text = String(children);
+                h6: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h6 id={id} className="text-gray-800 mt-4 mb-2 text-sm font-semibold scroll-mt-20" {...props}>{children}</h6>;
+                  return <h6 id={id} className="text-gray-800 mt-4 mb-2 text-sm font-semibold scroll-mt-20" {...props}>{_children}</h6>;
                 },
-                p: ({ children, ...props }) => <p className="mb-6 leading-8 text-base md:text-lg text-gray-700" {...props}>{children}</p>,
-                img: ({ children, ...props }) => {
+                p: ({ children: _children, ...props }) => <p className="mb-6 leading-8 text-base md:text-lg text-gray-700" {...props}>{_children}</p>,
+                img: ({ children: _children, ...props }) => {
                   const imgSrc = props.src as string || '';
                   if (!imgSrc) return null;
                   const imgAlt = props.alt as string || '';
@@ -233,29 +233,29 @@ async function WeblogContent({ slug }: { slug: string }) {
 
                   return (
                     <div className="my-8 rounded-xl shadow-xl overflow-hidden">
-                      <Image 
-                        {...props} 
-                        src={imgSrc} 
-                        alt={imgAlt} 
-                        width={imgWidth} 
-                        height={imgHeight} 
-                        className="w-full h-auto object-cover" 
+                      <Image
+                        {...props}
+                        src={imgSrc}
+                        alt={imgAlt}
+                        width={imgWidth}
+                        height={imgHeight}
+                        className="w-full h-auto object-cover"
                       />
                     </div>
                   );
                 },
-                a: ({ children, ...props }) => <a className="text-amber-600 hover:text-amber-800 underline font-medium transition-colors" {...props}>{children}</a>,
-                ul: ({ children, ...props }) => <ul className="list-disc list-inside mb-6 mr-6 space-y-3" {...props}>{children}</ul>,
-                ol: ({ children, ...props }) => <ol className="list-decimal list-inside mb-6 mr-6 space-y-3" {...props}>{children}</ol>,
-                li: ({ children, ...props }) => <li className="leading-7 text-gray-700" {...props}>{children}</li>,
-                blockquote: ({ children, ...props }) => (
-                  <blockquote className="border-r-4 border-amber-400 pr-6 my-8 italic text-gray-700 bg-amber-50 p-4 rounded-lg" {...props}>{children}</blockquote>
+                a: ({ children: _children, ...props }) => <a className="text-amber-600 hover:text-amber-800 underline font-medium transition-colors" {...props}>{_children}</a>,
+                ul: ({ children: _children, ...props }) => <ul className="list-disc list-inside mb-6 mr-6 space-y-3" {...props}>{_children}</ul>,
+                ol: ({ children: _children, ...props }) => <ol className="list-decimal list-inside mb-6 mr-6 space-y-3" {...props}>{_children}</ol>,
+                li: ({ children: _children, ...props }) => <li className="leading-7 text-gray-700" {...props}>{_children}</li>,
+                blockquote: ({ children: _children, ...props }) => (
+                  <blockquote className="border-r-4 border-amber-400 pr-6 my-8 italic text-gray-700 bg-amber-50 p-4 rounded-lg" {...props}>{_children}</blockquote>
                 ),
-                code: ({ children, ...props }) => (
-                  <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-amber-700" {...props}>{children}</code>
+                code: ({ children: _children, ...props }) => (
+                  <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-amber-700" {...props}>{_children}</code>
                 ),
-                pre: ({ children, ...props }) => (
-                  <pre className="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto my-8" {...props}>{children}</pre>
+                pre: ({ children: _children, ...props }) => (
+                  <pre className="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto my-8" {...props}>{_children}</pre>
                 ),
               }}>
                 {introContent}
@@ -274,8 +274,8 @@ async function WeblogContent({ slug }: { slug: string }) {
                         key={index}
                         href={`#${item.id}`}
                         className={`flex items-start gap-2 text-sm text-gray-700 hover:text-amber-600 hover:bg-white/60 transition-all rounded-lg py-2 px-3 ${
-                          item.level === 1 ? 'font-bold md:col-span-2 border-r-4 border-amber-500' : 
-                          item.level === 2 ? 'font-semibold' : 
+                          item.level === 1 ? 'font-bold md:col-span-2 border-r-4 border-amber-500' :
+                          item.level === 2 ? 'font-semibold' :
                           item.level === 3 ? 'pr-4 text-xs' :
                           'pr-8 text-xs'
                         }`}
@@ -290,40 +290,40 @@ async function WeblogContent({ slug }: { slug: string }) {
 
               {/* Remaining Content */}
               <Markdown components={{
-                h1: ({ children, ...props }) => {
-                  const text = String(children);
+                h1: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h1 id={id} className="text-gray-900 mt-10 mb-6 pb-3 border-b-2 border-amber-200 scroll-mt-20" {...props}>{children}</h1>;
+                  return <h1 id={id} className="text-gray-900 mt-10 mb-6 pb-3 border-b-2 border-amber-200 scroll-mt-20" {...props}>{_children}</h1>;
                 },
-                h2: ({ children, ...props }) => {
-                  const text = String(children);
+                h2: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
                   // Assign a specific ID to the first h2 for the scroll button trigger
                   const h2Id = id === firstH2ElementId ? firstH2ElementId : id;
-                  return <h2 id={h2Id} className="text-gray-800 mt-8 mb-4 text-2xl font-bold scroll-mt-20" {...props}>{children}</h2>;
+                  return <h2 id={h2Id} className="text-gray-800 mt-8 mb-4 text-2xl font-bold scroll-mt-20" {...props}>{_children}</h2>;
                 },
-                h3: ({ children, ...props }) => {
-                  const text = String(children);
+                h3: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h3 id={id} className="text-gray-800 mt-6 mb-3 text-xl font-semibold scroll-mt-20" {...props}>{children}</h3>;
+                  return <h3 id={id} className="text-gray-800 mt-6 mb-3 text-xl font-semibold scroll-mt-20" {...props}>{_children}</h3>;
                 },
-                h4: ({ children, ...props }) => {
-                  const text = String(children);
+                h4: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h4 id={id} className="text-gray-800 mt-5 mb-2 text-lg font-semibold scroll-mt-20" {...props}>{children}</h4>;
+                  return <h4 id={id} className="text-gray-800 mt-5 mb-2 text-lg font-semibold scroll-mt-20" {...props}>{_children}</h4>;
                 },
-                h5: ({ children, ...props }) => {
-                  const text = String(children);
+                h5: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h5 id={id} className="text-gray-800 mt-4 mb-2 text-base font-semibold scroll-mt-20" {...props}>{children}</h5>;
+                  return <h5 id={id} className="text-gray-800 mt-4 mb-2 text-base font-semibold scroll-mt-20" {...props}>{_children}</h5>;
                 },
-                h6: ({ children, ...props }) => {
-                  const text = String(children);
+                h6: ({ children: _children, ...props }) => {
+                  const text = String(_children);
                   const id = generateHeadingId(text);
-                  return <h6 id={id} className="text-gray-800 mt-4 mb-2 text-sm font-semibold scroll-mt-20" {...props}>{children}</h6>;
+                  return <h6 id={id} className="text-gray-800 mt-4 mb-2 text-sm font-semibold scroll-mt-20" {...props}>{_children}</h6>;
                 },
-                p: ({ children, ...props }) => <p className="mb-6 leading-8 text-base md:text-lg text-gray-700" {...props}>{children}</p>,
-                img: ({ children, ...props }) => {
+                p: ({ children: _children, ...props }) => <p className="mb-6 leading-8 text-base md:text-lg text-gray-700" {...props}>{_children}</p>,
+                img: ({ children: _children, ...props }) => {
                   const imgSrc = props.src as string || '';
                   if (!imgSrc) return null;
                   const imgAlt = props.alt as string || '';
@@ -332,29 +332,29 @@ async function WeblogContent({ slug }: { slug: string }) {
 
                   return (
                     <div className="my-8 rounded-xl shadow-xl overflow-hidden">
-                      <Image 
-                        {...props} 
-                        src={imgSrc} 
-                        alt={imgAlt} 
-                        width={imgWidth} 
-                        height={imgHeight} 
-                        className="w-full h-auto object-cover" 
+                      <Image
+                        {...props}
+                        src={imgSrc}
+                        alt={imgAlt}
+                        width={imgWidth}
+                        height={imgHeight}
+                        className="w-full h-auto object-cover"
                       />
                     </div>
                   );
                 },
-                a: ({ children, ...props }) => <a className="text-amber-600 hover:text-amber-800 underline font-medium transition-colors" {...props}>{children}</a>,
-                ul: ({ children, ...props }) => <ul className="list-disc list-inside mb-6 mr-6 space-y-3" {...props}>{children}</ul>,
-                ol: ({ children, ...props }) => <ol className="list-decimal list-inside mb-6 mr-6 space-y-3" {...props}>{children}</ol>,
-                li: ({ children, ...props }) => <li className="leading-7 text-gray-700" {...props}>{children}</li>,
-                blockquote: ({ children, ...props }) => (
-                  <blockquote className="border-r-4 border-amber-400 pr-6 my-8 italic text-gray-700 bg-amber-50 p-4 rounded-lg" {...props}>{children}</blockquote>
+                a: ({ children: _children, ...props }) => <a className="text-amber-600 hover:text-amber-800 underline font-medium transition-colors" {...props}>{_children}</a>,
+                ul: ({ children: _children, ...props }) => <ul className="list-disc list-inside mb-6 mr-6 space-y-3" {...props}>{_children}</ul>,
+                ol: ({ children: _children, ...props }) => <ol className="list-decimal list-inside mb-6 mr-6 space-y-3" {...props}>{_children}</ol>,
+                li: ({ children: _children, ...props }) => <li className="leading-7 text-gray-700" {...props}>{_children}</li>,
+                blockquote: ({ children: _children, ...props }) => (
+                  <blockquote className="border-r-4 border-amber-400 pr-6 my-8 italic text-gray-700 bg-amber-50 p-4 rounded-lg" {...props}>{_children}</blockquote>
                 ),
-                code: ({ children, ...props }) => (
-                  <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-amber-700" {...props}>{children}</code>
+                code: ({ children: _children, ...props }) => (
+                  <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-amber-700" {...props}>{_children}</code>
                 ),
-                pre: ({ children, ...props }) => (
-                  <pre className="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto my-8" {...props}>{children}</pre>
+                pre: ({ children: _children, ...props }) => (
+                  <pre className="bg-gray-900 text-gray-100 p-6 rounded-xl overflow-x-auto my-8" {...props}>{_children}</pre>
                 ),
               }}>
                 {mainContentAfterIntro}
