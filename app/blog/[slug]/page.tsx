@@ -22,10 +22,6 @@ import CommentSectionClient from '@/app/ui/blog/CommentSectionClient';
 import { Suspense } from 'react';
 import { WeblogPageSkeleton } from '@/app/ui/skeletons';
 
-interface WeblogPageProps {
-  params: { slug: string };
-}
-
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const weblog = await getWeblog(params.slug);
 
