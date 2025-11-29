@@ -27,7 +27,7 @@ export default function HomeClientComponents({
             <DecisionSection />
             <ZoomIn><Tops id={successStoriesId}/></ZoomIn>
             {blogPosts}
-            <FAQ id={faqId}/>
+            {/* <FAQ id={faqId}/> */}
         </>
     );
 }
