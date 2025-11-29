@@ -4,7 +4,7 @@ import Introduction from '../ui/qom/introduction';
 import Tops from '../ui/qom/tops';
 import PageSectionsNav from '../ui/qom/page-sections-nav';
 import QomBlogsSection from '../ui/qom/qom-blogs-section';
-import FAQ from '../ui/qom/faq';
+import QomFAQ from '../ui/qom/faq';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور در قم | دکتر حسینی | تدریس فیزیک و شیمی در قم',
@@ -24,6 +24,6 @@ export default function Main() {
         {/*<WhyUs/>*/}
         <CTA id="contact-cta"/>
         <QomBlogsSection id="blog-posts"/>
-        <FAQ id="faq"/>
+        <QomFAQ id="faq"/>
        </>);
 }

@@ -2,9 +2,9 @@ import CTA from '../ui/national/cta';
 import WhatDoWeDo from '../ui/national/what-do-we-do';
 import Introduction from '../ui/national/introduction';
 import Tops from '../ui/national/tops';
-import FAQ from '../ui/national/faq';
 import PageSectionsNav from '../ui/national/page-sections-nav';
 import NationalBlogsSection from '../ui/national/national-blogs-section';
+import NationalFAQ from '../ui/national/faq';
 
 export const metadata = {
   title: 'مشاور کنکور دکتر حسینی | بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور',
@@ -23,6 +23,6 @@ export default function Main() {
         {/*<WhyUs/>*/}
         <CTA id="contact-cta"/>
         <NationalBlogsSection id="blog-posts"/>
-        <FAQ id="faq"/>
+        <NationalFAQ id="faq"/>
         </>);
 }

@@ -30,7 +30,7 @@ const faqs = [
     }
 ];
 
-export default function FAQ({ id }: { id: string }) {
+export default function QomFAQ({ id }: { id: string }) {
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
