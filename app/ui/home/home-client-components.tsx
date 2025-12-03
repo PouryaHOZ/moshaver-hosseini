@@ -7,18 +7,15 @@ import { ZoomIn } from '../scroll-effector';
 
 const DecisionSection = dynamic(() => import('./decision-section'), { ssr: false });
 const Tops = dynamic(() => import('./tops'), { ssr: false });
-const FAQ = dynamic(() => import('./faq'), { ssr: false });
 
 export default function HomeClientComponents({
     blogPosts,
     introductionId,
     successStoriesId,
-    faqId,
 }: {
     blogPosts: React.ReactNode;
     introductionId: string;
     successStoriesId: string;
-    faqId: string;
 }) {
     return (
         <>
@@ -27,7 +24,6 @@ export default function HomeClientComponents({
             <DecisionSection />
             <ZoomIn><Tops id={successStoriesId}/></ZoomIn>
             {blogPosts}
-            {/* <FAQ id={faqId}/> */}
         </>
     );
 }

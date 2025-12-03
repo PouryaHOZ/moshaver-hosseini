@@ -29,7 +29,7 @@ export default function Introduction({ id }: { id: string }) {
                                 <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
                                     <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>دانشجوی پزشکی</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور موفق کنکور با برنامه ریزی شخصی (حضوری و تلفنی)</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>بهترین مشاور کنکور با برنامه ریزی شخصی (حضوری و تلفنی)</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
                                     <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-900 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
                                 </div>
@@ -39,9 +39,13 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                                         {experienceYears}
                                     </span>
-                                    <span>سال تجربه تدریس و مشاوره کنکور در</span>
-                                    <span className='inline-block px-3 py-1.5 bg-amber-500 text-white rounded-lg font-semibold shadow-md text-sm sm:text-base md:text-lg'>تیزهوشان - نمونه دولتی و موسسات معتبر</span>
-                                    <span className='text-emerald-600 font-semibold text-sm sm:text-base md:text-lg'>سراسر ایران (حضوری و تلفنی)</span> <span className='text-gray-500 text-sm sm:text-base'>و</span> <span className='text-amber-600 font-bold text-sm sm:text-base md:text-lg'>ارائه مشاوره و تدریس تخصصی</span>
+                                    <span>سال تجربه تدریس و مشاوره کنکور در:</span>
+                                    <span className='inline-block px-3 py-1.5 bg-amber-500 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg'>تیزهوشان و نمونه دولتی <b>تهران</b> و قم</span>
+                                    <span className='inline-block px-3 py-1.5 bg-green-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسات معتبر کنکوری <b>تهران</b></span>
+                                    <span className='inline-block px-3 py-1.5 bg-blue-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>مدرسه ماندگار امام صادق قم و موسسات کنکوری قم</span>
+                                    <span className='inline-block px-3 py-1.5 bg-purple-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسه مشاوره کنکور راه سفید</span>
+                                    <span className='text-gray-500 text-sm sm:text-base'>و</span>
+                                    <span className='text-amber-600 font-bold text-sm sm:text-base md:text-lg'>ارائه بهترین مشاوره تخصصی کنکور با سوابق درخشان</span>
                                 </p>
                             </div>
 
@@ -60,8 +64,8 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مدرس تیزهوشان</span>
                                 </div>
                             </div>
-                            <Link href="/" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-700 hover:bg-amber-800 shadow-lg transition-all duration-300">
-                                انتخاب نوع مشاوره (حضوری در قم یا تلفنی سراسر کشور)
+                            <Link href="#contact-cta" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-700 hover:bg-amber-800 shadow-lg transition-all duration-300">
+                                همین حالا برای مشاوره رایگان تماس بگیرید!
                             </Link>
                         </div>
 

@@ -28,9 +28,9 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                             <div className="absolute inset-0 bg-amber-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
                             <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={manToConsultIcon} alt="عکس مشاوره" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
-                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-amber-600 active:text-amber-600 transition-colors">مشاوره جامع کنکور و هدایت تحصیلی در سراسر کشور (ریاضی و تجربی)</h3>
+                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-amber-600 active:text-amber-600 transition-colors">مشاوره جامع کنکور و هدایت تحصیلی (تجربی و ریاضی)</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                        با <span className="text-emerald-600 font-semibold">تجربه فراوان و دقت بالا</span> - توسط مشاور <span className="bg-amber-400 px-2 py-0.5 rounded text-white font-semibold">مجرب</span> دکتر حسینی - به صورت <span className="border-b-2 border-emerald-500 font-semibold">کاملا حرفه ای</span> شما را برای رسیدن به اهدافتان راهنمایی می کنیم و بهترین <span className="font-bold text-sky-600">مسیر شغلی</span> را نشان میدهیم.
+                        با <span className="text-emerald-600 font-semibold">تجربه و دقت بالا</span>، دکتر حسینی شما را به صورت <span className="border-b-2 border-emerald-500 font-semibold">کاملا حرفه ای و تخصصی</span> مشاوره و راهنمایی می‌کند تا <span className="font-bold text-sky-600">بهترین عملکرد را داشته و به بهترین رتبه ممکن در کنکور</span> برسید.
                         </p>
                     </div>
                 </div>
@@ -44,9 +44,9 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                             <div className="absolute inset-0 bg-emerald-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
                             <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={stepUpMaleIcon} alt="نماد ترقی" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
-                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-emerald-600 active:text-emerald-600 transition-colors">برنامه ریزی هفتگی شخصی سازی شده و گزارش کار مستمر</h3>
+                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-emerald-600 active:text-emerald-600 transition-colors">برنامه ریزی کنکور و گزارش کار مستمر</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                        برای شما <span className="text-amber-600 font-semibold">برنامه ریزی هفتگی</span> انجام می دهیم و <span className="text-emerald-600 font-semibold">گزارش کار</span> به صورت <span className="border-b-2 border-dashed border-amber-500 font-semibold">منظم</span> میگیریم تا به طور <span className="bg-amber-400 px-2 py-0.5 rounded text-white font-semibold">دقیق</span> روندتان را بررسی کنیم. اینگونه با <span className="text-sky-600 font-semibold">اطمینان خاطر</span> و با <span className="text-emerald-600 font-semibold">روندی منظم</span> به سوی <span className="text-xl text-red-500 font-bold">موفقیت</span> قدم بر میدارید!
+                        برای <span className="text-amber-600 font-semibold">برنامه ریزی هفتگی</span> و <span className="text-emerald-600 font-semibold">گزارش کار منظم</span>، روندتان را <span className="bg-amber-400 px-2 py-0.5 rounded text-white font-semibold">دقیق</span> بررسی می‌کنیم تا با <span className="text-sky-600 font-semibold">اطمینان</span> به سوی <span className="text-xl text-red-500 font-bold">موفقیت</span> گام بردارید!
                         </p>
                     </div>
                 </div>
@@ -63,7 +63,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-red-600 active:text-red-600 transition-colors">آموزش جامع روش های تستی و تشریحی کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                        به شما راه و روش <span className="text-amber-600 text-lg sm:text-xl md:text-2xl font-bold">20 نهایی</span> و <span className="text-red-500 text-lg sm:text-xl md:text-2xl font-bold">100 کنکور</span> را می آموزیم تا موفقیتتان را تضمین کنیم!
+                        راه رسیدن به <span className="text-amber-600 text-lg sm:text-xl md:text-2xl font-bold">نمره 20 نهایی</span> و <span className="text-red-500 text-lg sm:text-xl md:text-2xl font-bold">درصد 100 کنکور</span> را می‌آموزیم تا موفقیتتان تضمین شود!
                         </p>
                     </div>
                 </div>
@@ -80,7 +80,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-yellow-600 active:text-yellow-600 transition-colors">معرفی بهترین منابع تستی و تشریحی کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                        <span className="text-yellow-600 font-semibold">بهترین و مناسب ترین</span> منابع تستی - تشریحی را به شما معرفی می کنیم تا بتوانید متناسب با سطحتان <span className="text-emerald-600 font-semibold">بهترین عملکرد</span> را در سال کنکورتان داشته باشید!
+                        <span className="text-yellow-600 font-semibold">بهترین و مناسب ترین</span> منابع را معرفی می‌کنیم تا متناسب با سطحتان <span className="text-emerald-600 font-semibold">بهترین عملکرد</span> را در کنکور داشته باشید!
                         </p>
                     </div>
                 </div>
@@ -98,7 +98,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
                         </div>
                         <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-purple-600 active:text-purple-600 transition-colors">آموزش روش های تمرکز، افزایش انگیزه و مدیریت استرس کنکور</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                        تکنیک های مقابله با <span className="text-red-500 text-base sm:text-lg md:text-xl font-semibold">استرس و اضطراب</span> و <span className="text-emerald-600 text-base sm:text-lg md:text-xl font-semibold">افزایش تمرکز</span> به شما می آموزیم و مشاوره های <span className="text-sky-600 text-base sm:text-lg md:text-xl font-semibold">انگیزشی</span> میدهیم تا بازده را به <span className="text-emerald-600 text-lg sm:text-xl md:text-2xl font-bold">حداکثر</span> برسانیم!
+                        تکنیک های مقابله با <span className="text-red-500 text-base sm:text-lg md:text-xl font-semibold">استرس و اضطراب</span> و <span className="text-emerald-600 text-base sm:text-lg md:text-xl font-semibold">افزایش تمرکز</span> را می‌آموزیم و با مشاوره‌های <span className="text-sky-600 text-base sm:text-lg md:text-xl font-semibold">انگیزشی</span>، بازدهی شما را <span className="text-emerald-600 text-lg sm:text-xl md:text-2xl font-bold">حداکثر</span> می‌کنیم!
                         </p>
                     </div>
                 </div>

@@ -7,8 +7,8 @@ import NationalBlogsSection from '../ui/national/national-blogs-section';
 import NationalFAQ from '../ui/national/faq';
 
 export const metadata = {
-  title: 'مشاور کنکور دکتر حسینی | بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور',
-  description: 'مشاور کنکور تجربی و ریاضی، مشاوره تحصیلی و انتخاب رشته با بهترین برنامه‌ریزی شخصی برای قبولی در کنکور سراسری. رزرو جلسه رایگان.',
+  title: 'مشاور کنکور | بهترین مشاور کنکور تجربی و ریاضی | مشاوره تحصیلی و برنامه ریزی کنکور | سراسر کشور',
+  description: 'بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور. ارائه مشاوره تحصیلی، برنامه ریزی دقیق کنکور، و مشاوره خصوصی کنکور برای قبولی تضمینی. رزرو جلسه رایگان.',
   alternates: {
     canonical: 'https://moshaverhosseini.ir/national',
   },

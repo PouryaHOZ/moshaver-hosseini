@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 
 const externalHtmlStringA = `{
   "@context": "https://schema.org",
@@ -5,10 +8,19 @@ const externalHtmlStringA = `{
   "@id": "https://moshaverhosseini.ir/#localbusiness",
   "name": "مشاور کنکور دکتر حسینی",
   "alternateName": "مشاور کنکور در قم",
+  "slogan": "راه روشن آینده تو، مشاوره و برنامه ریزی با دکتر حسینی",
+  "foundingDate": "2018",
   "image": "https://moshaverhosseini.ir/img/profile.jpg",
   "description": "مشاوره کنکور تجربی و ریاضی در قم | مدرس فیزیک و شیمی | دبیر رسمی آموزش و پرورش | دانشجوی پزشکی قم | بهترین مشاور کنکور در قم",
   "url": "https://moshaverhosseini.ir",
   "telephone": "+989931434970",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+989931434970",
+    "contactType": "customer service",
+    "areaServed": "IR",
+    "availableLanguage": ["Persian"]
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "قم",
@@ -37,66 +49,139 @@ const externalHtmlStringA = `{
     "reviewCount": "50",
     "bestRating": "5",
     "worstRating": "1"
-  }
-}`;
-
-const externalHtmlStringB = `{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://moshaverhosseini.ir/#drhosseini",
-  "name": "دکتر محمدمهدی حسینی",
-  "alternateName": "مشاور کنکور دکتر حسینی",
-  "jobTitle": "مشاور کنکور و مدرس فیزیک و شیمی",
-  "affiliation": {
-    "@type": "EducationalOrganization",
-    "name": "آموزش و پرورش قم"
   },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "دانشگاه علوم پزشکی قم"
-  },
-  "description": "مشاور کنکور تجربی و ریاضی در قم | دبیر رسمی آموزش و پرورش | مدرس فیزیک و شیمی تیزهوشان تهران و قم",
-  "url": "https://moshaverhosseini.ir",
-  "image": "https://moshaverhosseini.ir/img/profile.jpg",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "مرکز مشاوره کنکور دکتر حسینی",
-    "url": "https://moshaverhosseini.ir"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "قم",
-    "addressRegion": "Qom",
-    "addressCountry": "IR"
-  },
-  "sameAs": [
-    "https://web.eitaa.com/#@rah_sefid"
-  ]
-}`;
-
-const breadcrumbSchema = `{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "review": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "صفحه اصلی",
-      "item": "https://moshaverhosseini.ir/"
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "رضا محمدی"
+      },
+      "reviewBody": "با کمک دکتر حسینی تونستم به رتبه دلخواهم برسم. مشاوره هاشون عالی و برنامه ریزیشون فوق العاده بود."
+    },
+    {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "فاطمه کریمی"
+      },
+      "reviewBody": "تدریس فیزیک و شیمی دکتر حسینی بی نظیره. خیلی روان و قابل فهم توضیح میدن."
     }
   ]
 }`;
 
-export default function YektanetScript() {
+const serviceSchema = `{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "مشاوره کنکور",
+  "name": "مشاوره تخصصی کنکور تجربی و ریاضی",
+  "description": "ارائه برنامه ریزی درسی، مشاوره تحصیلی و انگیزشی، انتخاب رشته و راهکارهای موفقیت در کنکور توسط دکتر محمدمهدی حسینی.",
+  "provider": {
+    "@type": "Person",
+    "name": "دکتر محمدمهدی حسینی",
+    "url": "https://moshaverhosseini.ir"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "قم"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "خدمات مشاوره کنکور",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "مشاوره تحصیلی",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "مشاوره حضوری"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "مشاوره آنلاین"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "برنامه ریزی درسی"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "تدریس خصوصی فیزیک"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "تدریس خصوصی شیمی"
+        }
+      }
+    ]
+  }
+}`;
+
+const breadcrumbSchema = (pathname: string) => {
+  const pathSegments = pathname.split('/').filter(segment => segment !== '');
+  const itemListElement = [
+    {
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'صفحه اصلی',
+      'item': 'https://moshaverhosseini.ir/'
+    }
+  ];
+
+  let currentPath = 'https://moshaverhosseini.ir';
+  pathSegments.forEach((segment, index) => {
+    currentPath += `/${segment}`;
+    itemListElement.push({
+      '@type': 'ListItem',
+      'position': index + 2,
+      'name': decodeURIComponent(segment),
+      'item': currentPath
+    });
+  });
+
+  return `{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": ${JSON.stringify(itemListElement)}
+  }`;
+};
+
+export default function Schema() {
+  const pathname = usePathname();
     return (<>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: externalHtmlStringA }}
       />
       <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: externalHtmlStringB }}
+        dangerouslySetInnerHTML={{ __html: serviceSchema }}
       />
       <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: breadcrumbSchema }}
+        dangerouslySetInnerHTML={{ __html: breadcrumbSchema(pathname) }}
       />
       {/* Removed global FAQ schema as it's now handled by individual pages */}
     </>);

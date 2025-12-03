@@ -141,6 +141,22 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.transparenttextures.com"/>
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              const hostname = window.location.hostname;
+              const isDebugMode = hostname === 'localhost' || hostname.endsWith('.vercel.app') || hostname.endsWith('.netlify.com');
+
+              gtag('config', 'G-LL8NF2QGS5', {
+                'debug_mode': isDebugMode
+              });
+            `,
+          }}
+        />
         {/* Google Analytics is automatically deferred by @next/third-parties/google */}
         <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
         <CanonicalUrl/>
