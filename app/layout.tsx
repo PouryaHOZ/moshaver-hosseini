@@ -149,7 +149,7 @@ export default function RootLayout({
               gtag('js', new Date());
 
               const hostname = window.location.hostname;
-              const isDebugMode = hostname === 'localhost' || hostname.endsWith('.vercel.app') || hostname.endsWith('.netlify.com');
+              const isDebugMode = hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.vercel.app') || hostname.endsWith('.netlify.com');
 
               gtag('config', 'G-LL8NF2QGS5', {
                 'debug_mode': isDebugMode
