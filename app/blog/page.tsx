@@ -6,7 +6,7 @@ import BlogPageLayout from './blog-page-layout';
 import Breadcrumbs from '@/app/ui/breadcrumbs'; // Import Breadcrumbs
 
 export const metadata = {
-  title: 'مقالات مشاوره کنکور',
+  title: 'وبلاگ | بهترین مشاور کنکور سراسر کشور - دکتر حسینی',
   description: 'جدیدترین مقالات و نکات مشاوره کنکور، برنامه ریزی درسی، تدریس خصوصی فیزیک و شیمی برای موفقیت در کنکور سراسری.',
 };
 
