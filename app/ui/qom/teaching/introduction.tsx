@@ -59,4 +59,3 @@ export default function Introduction({ id }: { id: string }) {
     </ZoomIn>
   );
 }
-

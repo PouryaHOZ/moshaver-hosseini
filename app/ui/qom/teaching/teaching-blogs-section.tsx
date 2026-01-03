@@ -7,4 +7,3 @@ export default async function TeachingBlogsSection({ id }: { id: string }) {
   // اولویت: اگر امکان فیلتر وجود داشت، مقالات فیزیک و شیمی اول باشند
   return <Blogs id={id} lastThreeBlogs={lastThreeBlogs} />;
 }
-

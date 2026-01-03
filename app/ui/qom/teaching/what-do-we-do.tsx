@@ -45,4 +45,3 @@ export default function WhatDoWeDo({ id }: { id: string }) {
     </ZoomIn>
   );
 }
-

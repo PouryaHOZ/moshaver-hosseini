@@ -81,4 +81,3 @@ export default function FAQ({ id }: { id: string }) {
     </ZoomIn>
   );
 }
-

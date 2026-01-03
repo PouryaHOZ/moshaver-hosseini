@@ -78,4 +78,3 @@ function TopElement({ data }: {
     </div>
   );
 }
-
