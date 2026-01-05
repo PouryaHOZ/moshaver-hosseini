@@ -107,9 +107,14 @@ export function Footer() {
                         </p>
                     </div>
 
-                    {/* Developer Credit - Enhanced design */}
-                    <div className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4">
-                        <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md rounded-full px-4 py-2 shadow-lg border border-amber-300/50">
+                    {/* Developer Credit - Enhanced design with Link */}
+                    <Link 
+                        href="https://www.linkedin.com/in/pourya-hoz/" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4 hover:scale-105 transition-transform duration-300 group z-20"
+                    >
+                        <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md rounded-full px-4 py-2 shadow-lg border border-amber-300/50 group-hover:border-amber-500 transition-colors">
                             <p className="text-gray-800 font-medium">
                                 طراحی و توسعه و بهینه‌سازی
                             </p>
@@ -119,12 +124,12 @@ export function Footer() {
                             <Image
                                 quality={75}
                                 src={pouryaHOZ}
-                                className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl object-cover"
+                                className="size-12 md:size-14 rounded-full border-3 border-white shadow-xl object-cover group-hover:border-amber-400 transition-colors"
                                 alt="پوریا حبیب اله زاده"
                                 width={56} height={56} sizes="(max-width: 768px) 48px, 56px"
                             />
                         </div>
-                    </div>
+                    </Link>
             </div>
 
         </footer>
