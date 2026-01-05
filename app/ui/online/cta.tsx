@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { FadeIn, ZoomIn } from '@/app/ui/scroll-effector';
 import eitaaImage from '@/public/icons/eitaa-colorful.svg';
 
-export default function NationalCTA({ id }: { id: string }) {
+export default function OnlineCTA({ id }: { id: string }) {
     const handleClick = () => {
         if (typeof window !== 'undefined' && (window as any).gtag) {
             (window as any).gtag('event', 'click_phone', {

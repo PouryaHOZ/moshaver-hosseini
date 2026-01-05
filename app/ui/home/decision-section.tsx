@@ -41,7 +41,7 @@ export default function DecisionSection() {
                                 </span>
                             </Link>
 
-                            <Link href="/national" className="decision-card group flex-1">
+                            <Link href="/online" className="decision-card group flex-1">
                                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 group-hover:text-emerald-600 transition-colors mb-4">
                                     مشاوره تلفنی و آنلاین
                                 </h3>

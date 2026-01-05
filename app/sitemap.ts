@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/national`,
+      url: `${baseUrl}/online`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 1,

@@ -26,7 +26,7 @@ const faqs = [
     }
 ];
 
-export default function NationalFAQ({ id }: { id: string }) {
+export default function OnlineFAQ({ id }: { id: string }) {
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',

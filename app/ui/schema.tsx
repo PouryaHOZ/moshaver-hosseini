@@ -195,7 +195,7 @@ const breadcrumbSchema = (pathname: string) => {
   let currentPath = 'https://moshaverhosseini.ir';
   const segmentNames: { [key: string]: string } = {
     'qom': 'مشاور کنکور قم',
-    'national': 'مشاور کنکور تجربی و ریاضی',
+    'online': 'مشاور کنکور تجربی و ریاضی',
     'teaching': 'تدریس فیزیک و شیمی قم',
     'blog': 'وبلاگ',
     'contactus': 'تماس با ما'
