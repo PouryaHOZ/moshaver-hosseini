@@ -46,7 +46,7 @@ const externalHtmlStringA = `{
     "description": "دانشجوی پزشکی دانشگاه علوم پزشکی قم و مشاور برتر کنکور با سابقه درخشان در تربیت رتبه‌های برتر.",
     "affiliation": [
       {
-        "@type": "University",
+        "@type": "EducationalOrganization",
         "name": "دانشگاه علوم پزشکی قم"
       },
       {
@@ -96,6 +96,14 @@ const externalHtmlStringA = `{
       "reviewRating": { "@type": "Rating", "ratingValue": "5" }
     }
   ]
+}`;
+
+const websiteSchema = `{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "مشاور حسینی",
+  "alternateName": ["دکتر حسینی", "مشاور کنکور دکتر حسینی"],
+  "url": "https://moshaverhosseini.ir/"
 }`;
 
 const serviceSchema = `{
@@ -207,6 +215,9 @@ export default function Schema() {
     return (<>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: externalHtmlStringA }}
+      />
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: websiteSchema }}
       />
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serviceSchema }}
