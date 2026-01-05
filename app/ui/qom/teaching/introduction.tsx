@@ -16,17 +16,17 @@ export default function Introduction({ id }: { id: string }) {
             {/* Text Content */}
             <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
               <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
-                تدریس حرفه ای فیزیک و شیمی در قم
-                <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با دکتر حسینی، مدرس رسمی آموزش و پرورش</span>
+                تدریس حرفه ای <strong>فیزیک و شیمی در قم</strong>
+                <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با <strong>دکتر حسینی</strong>، مدرس رسمی آموزش و پرورش</span>
               </h1>
 
               <div className="space-y-4 md:space-y-5">
                 <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
-                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مدرس رسمی آموزش و پرورش</span>
+                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>مدرس رسمی آموزش و پرورش</strong></span>
                   <span className="text-gray-500 text-sm sm:text-base">|</span>
-                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>تدریس در مدرسه ماندگار امام صادق قم</span>
+                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>تدریس در مدرسه ماندگار <strong>امام صادق قم</strong></span>
                   <span className="text-gray-500 text-sm sm:text-base">|</span>
-                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>تدریس در تیزهوشان تهران و قم</span>
+                  <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>تدریس در <strong>تیزهوشان تهران و قم</strong></span>
                   <span className="text-gray-500 text-sm sm:text-base">|</span>
                   <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-green-100 text-green-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>تدریس در مدارس نمونه تهران و قم</span>
                 </div>
@@ -36,7 +36,7 @@ export default function Introduction({ id }: { id: string }) {
                   <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-blue-500 to-emerald-500 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                     {experienceYears}
                   </span>
-                  <span>سال سابقه موفق تدریس فیزیک و شیمی کنکور</span>
+                  <span>سال سابقه موفق <strong>تدریس فیزیک و شیمی کنکور</strong></span>
                 </p>
               </div>
 

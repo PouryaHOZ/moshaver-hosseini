@@ -27,7 +27,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
           <div className="text-center mb-12 relative z-10">
             <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات تدریس فیزیک و شیمی در قم (خصوصی و گروهی)</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-amber-500 mx-auto rounded-full"></div>
-            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">آموزش حرفه‌ای و مفهومی دروس اختصاصی برای امتحانات نهایی و کنکور در شهر قم</p>
+            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">آموزش حرفه‌ای و مفهومی <strong>دروس اختصاصی برای امتحانات نهایی و کنکور</strong> در شهر قم</p>
           </div>
         </FadeIn>
         <div className="flex gap-8 flex-wrap items-center justify-center max-w-6xl mx-auto px-4">

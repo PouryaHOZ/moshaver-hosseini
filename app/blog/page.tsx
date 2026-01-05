@@ -6,8 +6,8 @@ import BlogPageLayout from './blog-page-layout';
 import Breadcrumbs from '@/app/ui/breadcrumbs'; // Import Breadcrumbs
 
 export const metadata = {
-  title: 'وبلاگ | بهترین مشاور کنکور سراسر کشور - دکتر حسینی',
-  description: 'جدیدترین مقالات و نکات مشاوره کنکور، برنامه ریزی درسی، تدریس خصوصی فیزیک و شیمی برای موفقیت در کنکور سراسری.',
+  title: 'وبلاگ دکتر حسینی | مقالات تخصصی مشاوره کنکور و تدریس فیزیک و شیمی',
+  description: 'جدیدترین مقالات آموزشی، بودجه‌بندی کنکور و روش‌های مطالعه دروس فیزیک و شیمی توسط دکتر محمدمهدی حسینی. راهنمای گام‌به‌گام برای قبولی در رشته‌های تاپ تجربی و ریاضی.',
 };
 
 async function BlogListContent() {

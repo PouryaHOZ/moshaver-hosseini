@@ -20,19 +20,19 @@ export default function Introduction({ id }: { id: string }) {
                             <div className="flex items-center gap-3 mb-2">
                                 <Image src={wavingHandIcon} alt="دکتر حسینی - بهترین مشاور کنکور در قم" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
-                                    سلام! من <span className="text-gradient">حسینی</span> هستم
-                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با افتخار: بهترین مشاور کنکور تجربی و ریاضی در قم</span>
+                                    سلام! من <span className="text-gradient">دکتر حسینی</span> هستم
+                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با افتخار: <strong>بهترین مشاور کنکور تجربی و ریاضی در قم</strong></span>
                                 </h1>
                             </div>
 
                             <div className="space-y-4 md:space-y-5">
                                 <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>دانشجوی پزشکی قم و مشاور فعال حضوری</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>دانشجوی پزشکی قم</strong> و مشاور فعال حضوری</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور موفق کنکور در قم (برنامه ریزی شخصی و جلسات حضوری)</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>مشاور موفق کنکور در قم</strong> (برنامه‌ریزی شخصی)</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
                                     <Link href="/qom/teaching" className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-blue-200 hover:scale-105 transition-all duration-300 border border-blue-200 shadow-sm">
-                                        مدرس فیزیک و شیمی
+                                        <strong>مدرس فیزیک و شیمی</strong>
                                     </Link>
                                 </div>
 
@@ -41,13 +41,10 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                                         {experienceYears}
                                     </span>
-                                    <span>سال تجربه تدریس و مشاوره کنکور در:</span>
-                                    <span className='inline-block px-3 py-1.5 bg-amber-500 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg'>تیزهوشان و نمونه دولتی <b>تهران</b> و قم</span>
-                                    <span className='inline-block px-3 py-1.5 bg-green-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسات معتبر کنکوری <b>تهران</b></span>
-                                    <span className='inline-block px-3 py-1.5 bg-blue-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>مدرسه ماندگار امام صادق قم و موسسات کنکوری قم</span>
-                                    <span className='inline-block px-3 py-1.5 bg-purple-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسه مشاوره کنکور راه سفید در قم</span>
-                                    <span className='text-gray-500 text-sm sm:text-base'>و</span>
-                                    <span className='text-amber-600 font-bold text-sm sm:text-base md:text-lg'>ارائه بهترین مشاوره تخصصی کنکور با سوابق درخشان در قم</span>
+                                    <span>سال تجربه تدریس و <strong>مشاوره تخصصی کنکور</strong> در:</span>
+                                    <span className='inline-block px-3 py-1.5 bg-amber-500 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>تیزهوشان و نمونه دولتی تهران</strong> و قم</span>
+                                    <span className='inline-block px-3 py-1.5 bg-blue-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>مدرسه ماندگار <strong>امام صادق قم</strong></span>
+                                    <span className='inline-block px-3 py-1.5 bg-purple-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسه مشاوره کنکور <strong>راه سفید در قم</strong></span>
                                 </p>
                             </div>
 
