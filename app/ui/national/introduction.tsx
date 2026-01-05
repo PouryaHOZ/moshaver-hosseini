@@ -18,20 +18,20 @@ export default function Introduction({ id }: { id: string }) {
                         {/* Text Content */}
                         <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
                             <div className="flex items-center gap-3 mb-2">
-                                <Image src={wavingHandIcon} alt="دکتر حسینی - بهترین مشاور کنکور" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
+                                <Image src={wavingHandIcon} alt="دکتر حسینی - مشاور کنکور کشوری" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
-                                    سلام! من <span className="text-gradient">حسینی</span> هستم
-                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور</span>
+                                    سلام! من <span className="text-gradient">دکتر حسینی</span> هستم
+                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700 font-extrabold">بهترین مشاور کنکور در سراسر کشور (تلفنی و آنلاین)</span>
                                 </h1>
                             </div>
 
                             <div className="space-y-4 md:space-y-5">
-                                <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور تحصیلی و برنامه ریزی کنکور</span>
-                                    <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور خصوصی کنکور با برنامه ریزی شخصی</span>
-                                    <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
+                                <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3 justify-center'>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاوره تلفنی کنکور از تمام ایران</span>
+                                    <span className="text-gray-500 text-sm sm:text-base">|</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>برنامه‌ریزی شخصی آنلاین در ایتا و تلگرام</span>
+                                    <span className="text-gray-500 text-sm sm:text-base">|</span>
+                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">دسترسی به رتبه برترها بدون محدودیت مکان</span>
                                 </div>
 
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">

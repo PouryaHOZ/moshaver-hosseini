@@ -34,11 +34,11 @@ export default function Tops({ id }: { id: string }) {
     <div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-tr from-white to-blue-50 py-16 md:py-20 shadow-2xl border-b-4 border-emerald-200">
       <div className="text-center">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">
-          قبولی‌های پرتلاش در فیزیک و شیمی
+          نتایج درخشان کلاس‌های فیزیک و شیمی دکتر حسینی
         </h2>
         <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-amber-500 mx-auto rounded-full"></div>
         <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">
-          برخی دانش‌آموزان پرتلاش کلاس‌های فیزیک و شیمی که به نتایج عالی رسیدند
+          برخی از دانش‌آموزان موفق که با شرکت در کلاس‌های تدریس فیزیک و شیمی به اهداف خود رسیدند
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center max-w-6xl mx-auto px-4">

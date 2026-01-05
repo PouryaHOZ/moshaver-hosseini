@@ -14,9 +14,11 @@ export default function WhatDoWeDo({ id }: { id: string }) {
         <div className="absolute bottom-0 left-1/2 w-64 h-64 bg-sky-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000"></div>
         <FadeIn>
             <div className="text-center mb-12 relative z-10">
-                <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات ما</h2>
+                <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات مشاوره کنکور برای سراسر کشور</h2>
                 <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
-                <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">با کیفیت ترین خدمات مشاوره و تدریس برای موفقیت شما</p>
+                <p className="text-gray-700 font-medium text-base sm:text-lg md:text-xl mt-4 leading-relaxed max-w-3xl mx-auto">
+                    ارائه حرفه‌ای‌ترین خدمات برنامه‌ریزی شخصی و مشاوره تحصیلی آنلاین و تلفنی برای تمام دانش‌آموزان ایران که به دنبال رتبه‌های برتر هستند.
+                </p>
             </div>
         </FadeIn>
         <div className="flex gap-6 flex-wrap items-center justify-center max-w-7xl mx-auto">

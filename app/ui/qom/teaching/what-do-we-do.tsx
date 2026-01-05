@@ -25,9 +25,9 @@ export default function WhatDoWeDo({ id }: { id: string }) {
       <div id={id} className="relative flex px-2 flex-col leading-loose gap-16 bg-gradient-to-br from-blue-100 via-emerald-50 to-amber-100 py-16 md:py-24 shadow-2xl overflow-hidden border-b-4 border-amber-200">
         <FadeIn>
           <div className="text-center mb-12 relative z-10">
-            <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات تدریس</h2>
+            <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات تدریس فیزیک و شیمی در قم (خصوصی و گروهی)</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-amber-500 mx-auto rounded-full"></div>
-            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">آموزش تخصصی فیزیک و شیمی کنکور با بهترین کیفیت و متد روز دنیا</p>
+            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">آموزش حرفه‌ای و مفهومی دروس اختصاصی برای امتحانات نهایی و کنکور در شهر قم</p>
           </div>
         </FadeIn>
         <div className="flex gap-8 flex-wrap items-center justify-center max-w-6xl mx-auto px-4">

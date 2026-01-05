@@ -25,10 +25,12 @@ export default function Tops({ id }: { id: string }) {
         }
     ];
     return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-tr from-white to-emerald-50 py-16 md:py-20 shadow-2xl bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] border-b-4 border-blue-200">
-        <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">مشاور خصوصی کنکور: تعدادی از قبولی‌های سراسر کشور - 1404</h2>
+        <div className="text-center px-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">نتایج درخشان دانش‌آموزان دکتر حسینی</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
-            <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">دانشجویان ممتاز از سراسر کشور و قبولی‌های درخشان با بهترین مشاور کنکور</p>
+            <p className="text-gray-700 font-medium text-base sm:text-lg md:text-xl mt-4 max-w-3xl mx-auto leading-relaxed">
+                دانشجویان ممتاز پزشکی و مهندسی در سراسر کشور که با استفاده از سیستم برنامه‌ریزی هوشمند و مشاوره تلفنی دکتر حسینی به موفقیت رسیدند.
+            </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center max-w-6xl mx-auto px-4">
             {topsList.map((student)=>(
