@@ -6,7 +6,7 @@ import WhatDoWeDo from '@/app/ui/qom/teaching/what-do-we-do';
 import Tops from '@/app/ui/qom/teaching/tops';
 import TeachingBlogsSection from '@/app/ui/qom/teaching/teaching-blogs-section';
 import FAQ from '@/app/ui/qom/teaching/faq';
-import CTA from '@/app/ui/national/cta';
+import CTA from '@/app/ui/qom/teaching/cta';
 import { BlogCardSkeleton } from '@/app/ui/skeletons';
 import { Suspense } from 'react';
 

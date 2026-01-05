@@ -31,7 +31,9 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
                                     <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>مشاور موفق کنکور در قم (برنامه ریزی شخصی و جلسات حضوری)</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
+                                    <Link href="/qom/teaching" className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-blue-200 hover:scale-105 transition-all duration-300 border border-blue-200 shadow-sm">
+                                        مدرس فیزیک و شیمی
+                                    </Link>
                                 </div>
 
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">

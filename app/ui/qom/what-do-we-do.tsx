@@ -6,9 +6,10 @@ import testExamIcon from '@/public/icons/test-exam.svg';
 import fireRunIcon from '@/public/icons/fire-run.svg';
 import manToConsultIcon from '@/public/icons/man-to-consult.svg';
 import teachingIcon from '@/public/icons/teacher-male-giving-a-lesson.svg';
+import Link from 'next/link';
 
 export default function WhatDoWeDo({ id }: { id: string }) {
-    return (<ZoomIn><div id={id} className="relative flex px-2 flex-col leading-loose gap-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-200 via-red-200 to-yellow-100 py-16 md:py-24 shadow-2xl overflow-hidden border-b-4 border-amber-200">
+    return (<ZoomIn><div id={id} className="relative flex px-2 flex-col leading-loose gap-16 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-indigo-200 via-red-200 to-yellow-100 py-16 md:py-24 shadow-2xl overflow-hidden border-b-4 border-amber-200">
         {/* Abstract shapes for visual interest */}
         <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
@@ -16,7 +17,7 @@ export default function WhatDoWeDo({ id }: { id: string }) {
         <FadeIn>
             <div className="text-center mb-12 relative z-10">
                 <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">خدمات ما</h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
+                <div className="w-24 h-1 bg-linear-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
                 <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">با کیفیت ترین خدمات مشاوره و تدریس برای موفقیت شما</p>
             </div>
         </FadeIn>
@@ -89,16 +90,19 @@ export default function WhatDoWeDo({ id }: { id: string }) {
         </div>
         <div className="flex flex-col md:flex-1 gap-12 flex-wrap justify-evenly">
             <FadeIn>
-                <div className="card-modern p-6 md:p-8 group h-full">
+                <div className="card-modern p-6 md:p-8 group h-full border-2 border-blue-200 bg-blue-50/30 hover:bg-blue-50 transition-colors shadow-lg hover:shadow-2xl">
                     <div className="flex gap-5 flex-col items-center">
                         <div className="relative">
                             <div className="absolute inset-0 bg-blue-200 rounded-full blur-xl opacity-50 group-hover:opacity-75 active:opacity-75 transition-opacity"></div>
                             <Image quality={75} className="size-32 md:size-36 relative z-10 group-hover:scale-110 active:scale-110 transition-transform duration-300" src={teachingIcon} alt="تدریس فیزیک و شیمی" width={144} height={144} sizes="(max-width: 768px) 128px, 144px"/>
                         </div>
-                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-blue-600 active:text-blue-600 transition-colors">تدریس خصوصی فیزیک و شیمی حضوری در قم</h3>
+                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800 group-hover:text-blue-600 active:text-blue-600 transition-colors">تدریس تخصصی فیزیک و شیمی در قم</h3>
                         <p className="text-sm sm:text-base md:text-lg font-medium text-center text-gray-600 leading-relaxed">
-                            آموزش دروس <span className="px-2 py-1 bg-amber-400 rounded text-white font-semibold text-sm sm:text-base">فیزیک و شیمی</span> به صورت <span className="text-emerald-600 text-base sm:text-lg md:text-xl font-semibold">حضوری در قم</span> برای دختران و پسران، در موسسات کنکوری یا در منزل. <span className="text-sky-600 text-base sm:text-lg md:text-xl font-semibold">هم تستی و هم تشریحی</span>
+                            آموزش دروس <span className="px-2 py-1 bg-blue-600 rounded text-white font-semibold text-sm sm:text-base">فیزیک و شیمی</span> به صورت <span className="text-blue-700 text-base sm:text-lg md:text-xl font-bold">حضوری در قم</span> برای مقاطع دهم، یازدهم، دوازدهم و کنکوری‌ها. با متد نوین <span className="text-sky-600 text-base sm:text-lg md:text-xl font-semibold">تستی و تشریحی</span>
                         </p>
+                        <Link href="/qom/teaching" className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-full font-bold shadow-md hover:bg-blue-700 hover:scale-105 transition-all">
+                            جزئیات بیشتر و رزرو کلاس
+                        </Link>
                     </div>
                 </div>
             </FadeIn>

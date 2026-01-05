@@ -11,7 +11,7 @@ export default function Introduction({ id }: { id: string }) {
             <FadeIn>
                 <div id={id} className="pt-24 md:pt-28 relative overflow-hidden border-b-4 border-emerald-200">
                     {/* Gradient Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50 opacity-80"></div>
+                    <div className="absolute inset-0 bg-linear-to-br from-amber-50 via-emerald-50 to-blue-50 opacity-80"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.1),transparent_50%)]"></div>
 
                     <div className="relative z-10 md:flex items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
@@ -31,12 +31,14 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
                                     <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'>بهترین مشاور کنکور با برنامه ریزی شخصی (حضوری و تلفنی)</span>
                                     <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-900 rounded-full font-semibold text-sm sm:text-base md:text-lg">مدرس فیزیک و شیمی</span>
+                                    <Link href="/qom/teaching" className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-900 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-blue-200 hover:scale-105 transition-all duration-300 border border-blue-200 shadow-sm">
+                                        مدرس فیزیک و شیمی
+                                    </Link>
                                 </div>
 
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
                                     <span>با بیش از</span>
-                                    <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
+                                    <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-linear-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                                         {experienceYears}
                                     </span>
                                     <span>سال تجربه تدریس و مشاوره کنکور در:</span>
@@ -73,7 +75,7 @@ export default function Introduction({ id }: { id: string }) {
                         <div className="flex-1 relative">
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                                 {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
                                 <video
                                     controls
                                     className="w-full h-[400px] md:h-[500px] object-cover relative z-0"

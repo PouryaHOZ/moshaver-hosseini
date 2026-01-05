@@ -29,6 +29,8 @@ export function Footer() {
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">راهنمای سایت</h2>
                     <div className="flex flex-col gap-3 text-base sm:text-lg md:text-xl">
                         <Link href="/" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">صفحه اصلی</Link>
+                        <Link href="/qom" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">مشاوره در قم</Link>
+                        <Link href="/qom/teaching" className="text-blue-600 hover:text-blue-800 transition-colors font-bold w-fit">تدریس فیزیک و شیمی (قم)</Link>
                         <Link href="/blog" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">وبلاگ</Link>
                         <Link href="/contactus" className="text-gray-600 hover:text-amber-600 transition-colors font-medium w-fit">تماس با ما</Link>
                     </div>

@@ -1,4 +1,4 @@
-import CTA from '../ui/national/cta';
+import CTA from '../ui/qom/cta';
 import WhatDoWeDo from '../ui/qom/what-do-we-do';
 import Introduction from '../ui/qom/introduction';
 import Tops from '../ui/qom/tops';
