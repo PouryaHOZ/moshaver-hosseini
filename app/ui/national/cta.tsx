@@ -8,9 +8,9 @@ export default function NationalCTA({ id }: { id: string }) {
     const handleClick = () => {
         if (typeof window !== 'undefined' && (window as any).gtag) {
             (window as any).gtag('event', 'click_phone', {
-                event_category: 'contact',
+            event_category: 'contact',
                 event_label: 'تماس برای مشاوره تلفنی کشوری - دکتر حسینی',
-            });
+          });
         }
     };
 

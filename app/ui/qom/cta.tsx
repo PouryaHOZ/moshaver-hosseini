@@ -49,7 +49,7 @@ export default function QomCTA({ id }: { id: string }) {
                                 </p>
                                 <p className="text-gray-700 text-base sm:text-lg md:text-xl bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200">
                                     رزرو اولین جلسه <span className="text-emerald-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">رایگان</span> است! (ظرفیت محدود)
-                                </p>
+                                    </p>
                             </div>
 
                             <a

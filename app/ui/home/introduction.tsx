@@ -21,51 +21,43 @@ export default function Introduction({ id }: { id: string }) {
                                 <Image src={wavingHandIcon} alt="دکتر حسینی - مشاور کنکور" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
                                     سلام! من <span className="text-gradient">دکتر حسینی</span> هستم
-                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-900"><strong>بهترین مشاور کنکور تجربی و ریاضی</strong> (حضوری در قم و تلفنی در سراسر کشور)</span>
+                                    <span className="block text-xl sm:text-2xl md:text-3xl mt-2">
+                                        <strong className="text-emerald-600">دانشجوی رتبه برتر پزشکی</strong> <span className="text-gray-400 font-normal">و</span> <strong className="text-amber-600">مشاور تخصصی کنکور</strong>
+                                    </span>
                                 </h1>
                             </div>
 
                             <div className="space-y-4 md:space-y-5">
-                                <div className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3'>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>دانشجوی پزشکی</strong></span>
-                                    <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>مشاور برتر کنکور</strong> با برنامه‌ریزی شخصی</span>
-                                    <span className="text-gray-500 text-sm sm:text-base">و</span>
-                                    <Link href="/qom/teaching" className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-900 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-blue-200 hover:scale-105 transition-all duration-300 border border-blue-200 shadow-sm">
-                                        <strong>مدرس فیزیک و شیمی</strong>
-                                    </Link>
-                                </div>
-
-                                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
-                                    <span>با بیش از</span>
-                                    <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-linear-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
-                                        {experienceYears}
-                                    </span>
-                                    <span>سال تجربه تدریس و <strong>مشاوره تخصصی کنکور</strong> در:</span>
-                                    <span className='inline-block px-3 py-1.5 bg-amber-500 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg'><strong>تیزهوشان و نمونه دولتی تهران</strong> و قم</span>
-                                    <span className='inline-block px-3 py-1.5 bg-blue-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>مدرسه ماندگار <strong>امام صادق قم</strong></span>
-                                    <span className='inline-block px-3 py-1.5 bg-purple-500 text-white rounded-full font-semibold shadow-md text-sm sm:text-base md:text-lg'>موسسه مشاوره کنکور <strong>راه سفید</strong></span>
+                                <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed">
+                                    با بیش از {experienceYears} سال سابقه درخشان در تربیت رتبه‌های برتر مدارس <strong className="text-blue-600">تیزهوشان</strong>، <strong className="text-purple-600">نمونه دولتی</strong> و <strong className="text-indigo-600">ماندگار</strong>، 
+                                    در کنار شما هستم تا <strong className="text-emerald-700 decoration-emerald-200 decoration-4 underline-offset-4">کاملاً اصولی</strong> مسیر موفقیت را با هم طی کنیم.
                                 </p>
+                                <div className='text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed flex flex-wrap items-center justify-center gap-2 md:gap-3'>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full font-semibold'><strong>دانشجوی پزشکی</strong></span>
+                                    <span className="text-gray-400">•</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1 bg-amber-100 text-amber-900 rounded-full font-semibold'><strong>دبیر رسمی آموزش و پرورش</strong></span>
+                                    <span className="text-gray-400">•</span>
+                                    <span className='inline-flex items-center gap-2 px-3 py-1 bg-blue-100 text-blue-900 rounded-full font-semibold'><strong>مدرس فیزیک و شیمی</strong></span>
+                                </div>
                             </div>
 
                             {/* Trust Badges */}
-                            <div className="flex flex-wrap gap-2 md:gap-3 mt-6">
-                                <div className="trust-badge">
-                                    <AcademicCapIcon className="size-4 md:size-5 text-amber-600"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">دبیر رسمی آموزش و پرورش</span>
+                            <div className="flex flex-wrap justify-center gap-4 mt-4">
+                                <div className="flex items-center gap-2 text-gray-700">
+                                    <TrophyIcon className="size-6 text-emerald-600"/>
+                                    <span className="font-bold">صدها قبولی پزشکی و مهندسی</span>
                                 </div>
-                                <div className="trust-badge">
-                                    <TrophyIcon className="size-4 md:size-5 text-emerald-600"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مشاور موفق</span>
-                                </div>
-                                <div className="trust-badge">
-                                    <StarIcon className="size-4 md:size-5 text-amber-500"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">مدرس تیزهوشان</span>
+                                <div className="flex items-center gap-2 text-gray-700">
+                                    <AcademicCapIcon className="size-6 text-blue-600"/>
+                                    <span className="font-bold">متد برنامه‌ریزی اختصاصی</span>
                                 </div>
                             </div>
-                            <Link href="#contact-cta" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-700 hover:bg-amber-800 shadow-lg transition-all duration-300">
-                                همین حالا برای مشاوره رایگان تماس بگیرید!
-                            </Link>
+                            
+                            <div className="mt-8">
+                                <Link href="#decision-section" className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-xl text-white bg-linear-to-r from-emerald-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 shadow-xl transition-all duration-300 hover:scale-105">
+                                    مشاهده خدمات و رزرو وقت
+                                </Link>
+                            </div>
                         </div>
 
                         {/* Video Container */}

@@ -43,10 +43,10 @@ export default function DecisionSection() {
 
                             <Link href="/national" className="decision-card group flex-1">
                                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 group-hover:text-emerald-600 transition-colors mb-4">
-                                    مشاوره سراسر کشور
+                                    مشاوره تلفنی و آنلاین
                                 </h3>
                                 <p className="text-base text-gray-600 group-hover:text-gray-800 transition-colors">
-                                    مشاوره تلفنی و برنامه‌ریزی آنلاین برای تمام ایران
+                                    برنامه‌ریزی شخصی و پیگیری مداوم برای تمام دانش‌آموزان ایران
                                 </p>
                                 <span className="mt-auto pt-6 inline-block px-6 py-3 bg-emerald-500 text-white rounded-lg shadow-md group-hover:bg-emerald-600 transition-colors">
                                     جزئیات بیشتر

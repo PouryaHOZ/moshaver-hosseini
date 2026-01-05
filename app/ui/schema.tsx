@@ -193,12 +193,20 @@ const breadcrumbSchema = (pathname: string) => {
   ];
 
   let currentPath = 'https://moshaverhosseini.ir';
+  const segmentNames: { [key: string]: string } = {
+    'qom': 'مشاور کنکور قم',
+    'national': 'مشاور کنکور تجربی و ریاضی',
+    'teaching': 'تدریس فیزیک و شیمی قم',
+    'blog': 'وبلاگ',
+    'contactus': 'تماس با ما'
+  };
+
   pathSegments.forEach((segment, index) => {
     currentPath += `/${segment}`;
     itemListElement.push({
       '@type': 'ListItem',
       'position': index + 2,
-      'name': decodeURIComponent(segment),
+      'name': segmentNames[segment] || decodeURIComponent(segment),
       'item': currentPath
     });
   });
@@ -225,6 +233,44 @@ export default function Schema() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: breadcrumbSchema(pathname) }}
       />
+      {pathname === '/qom' && (
+        <script type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: `{
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "مشاور کنکور دکتر حسینی (قم)",
+            "image": "https://moshaverhosseini.ir/img/profile.jpg",
+            "@id": "https://moshaverhosseini.ir/qom#localbusiness",
+            "url": "https://moshaverhosseini.ir/qom",
+            "telephone": "+989931434970",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "بلوار عراقی، شهر پزشکان",
+              "addressLocality": "قم",
+              "addressRegion": "Qom",
+              "addressCountry": "IR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 34.6178,
+              "longitude": 50.8675
+            },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Saturday",
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday"
+              ],
+              "opens": "08:00",
+              "closes": "21:00"
+            }
+          }` }}
+        />
+      )}
       {/* Removed global FAQ schema as it's now handled by individual pages */}
     </>);
 }
