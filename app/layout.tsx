@@ -8,6 +8,9 @@ import Schema from './ui/schema';
 import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
 import { Analytics } from '@vercel/analytics/react';
+import Clarity from '@microsoft/clarity';
+
+Clarity.init('uxyf3b96z5');
 
 export const metadata: Metadata = {
   title: {
