@@ -9,14 +9,43 @@ export default function Introduction({ id }: { id: string }) {
     return (
         <ZoomIn>
             <FadeIn>
-                <div id={id} className="pt-24 md:pt-28 relative overflow-hidden border-b-4 border-emerald-200">
+                <div id={id} className="pt-8 md:pt-12 relative overflow-hidden border-b-4 border-emerald-200">
                     {/* Gradient Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50 opacity-80"></div>
+                    <div className="absolute inset-0 bg-linear-to-br from-amber-50 via-emerald-50 to-blue-50 opacity-80"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.1),transparent_50%)]"></div>
 
-                    <div className="relative z-10 md:flex items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
+                    <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
+                        {/* Video Container */}
+                        <div className="flex-1 relative">
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                                {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
+                                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
+                                <video
+                                    controls
+                                    className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
+                                    src="/videos/introduction-video.mp4"
+                                    poster="/img/introduction-image.jpg"
+                                    aria-label="ویدیو معرفی دکتر حسینی - مشاور حضوری کنکور در قم"
+                                >
+                                    <track
+                                        kind="captions"
+                                        src="/videos/introduction-video-fa.vtt"
+                                        srcLang="fa"
+                                        label="فارسی"
+                                        default
+                                    />
+                                </video>
+                                {/* Badge - also needs pointer-events-none except for the badge itself */}
+                                <div className="absolute top-4 right-4 z-20 pointer-events-none">
+                                    <div className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-sm font-semibold text-gray-800 pointer-events-auto">
+                                        معرفی دکتر حسینی
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         {/* Text Content */}
-                        <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
+                        <div className='flex flex-col gap-6 justify-center flex-1 mt-8 md:mt-0 text-center'>
                             <div className="flex items-center gap-3 mb-2">
                                 <Image src={wavingHandIcon} alt="دکتر حسینی - بهترین مشاور کنکور در قم" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
@@ -38,7 +67,7 @@ export default function Introduction({ id }: { id: string }) {
 
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
                                     <span>با بیش از</span>
-                                    <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
+                                    <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-linear-to-br from-emerald-500 to-emerald-600 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                                         {experienceYears}
                                     </span>
                                     <span>سال تجربه تدریس و <strong>مشاوره تخصصی کنکور</strong> در:</span>
@@ -66,35 +95,6 @@ export default function Introduction({ id }: { id: string }) {
                             <Link href="#services" className="mt-8 inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-amber-600 hover:bg-amber-700 shadow-lg transition-all duration-300">
                                 مشاهده خدمات مشاوره و تدریس
                             </Link>
-                        </div>
-
-                        {/* Video Container */}
-                        <div className="flex-1 relative">
-                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                                {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
-                                <video
-                                    controls
-                                    className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
-                                    src="/videos/introduction-video.mp4"
-                                    poster="/img/introduction-image.jpg"
-                                    aria-label="ویدیو معرفی دکتر حسینی - مشاور حضوری کنکور در قم"
-                                >
-                                    <track
-                                        kind="captions"
-                                        src="/videos/introduction-video-fa.vtt"
-                                        srcLang="fa"
-                                        label="فارسی"
-                                        default
-                                    />
-                                </video>
-                                {/* Badge - also needs pointer-events-none except for the badge itself */}
-                                <div className="absolute top-4 right-4 z-20 pointer-events-none">
-                                    <div className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-sm font-semibold text-gray-800 pointer-events-auto">
-                                        معرفی دکتر حسینی
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>

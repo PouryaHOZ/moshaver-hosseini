@@ -7,14 +7,19 @@ export default function Introduction({ id }: { id: string }) {
   return (
     <ZoomIn>
       <FadeIn>
-        <div id={id} className="pt-24 md:pt-28 relative overflow-hidden border-b-4 border-emerald-200">
+        <div id={id} className="pt-8 md:pt-12 relative overflow-hidden border-b-4 border-emerald-200">
           {/* Backgrounds */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-emerald-50 to-amber-50 opacity-80"></div>
+          <div className="absolute inset-0 bg-linear-to-br from-blue-50 via-emerald-50 to-amber-50 opacity-80"></div>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.08),transparent_50%)]"></div>
 
-          <div className="relative z-10 md:flex items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
+          <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
+            {/* You can add a related image here (optional) */}
+            <div className="flex-1 relative flex items-center justify-center">
+              <Image src="/img/teaching-physics-c.png" alt="مدرس فیزیک و شیمی در قم" width={400} height={400} className="rounded-2xl shadow-2xl border-4 border-white object-cover" />
+            </div>
+
             {/* Text Content */}
-            <div className='flex flex-col gap-6 justify-center flex-1 mb-8 md:mb-0 text-center'>
+            <div className='flex flex-col gap-6 justify-center flex-1 mt-8 md:mt-0 text-center'>
               <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
                 تدریس حرفه ای <strong>فیزیک و شیمی در قم</strong>
                 <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700">با <strong>دکتر حسینی</strong>، مدرس رسمی آموزش و پرورش</span>
@@ -33,7 +38,7 @@ export default function Introduction({ id }: { id: string }) {
 
                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
                   <span>بیش از</span>
-                  <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-gradient-to-br from-blue-500 to-emerald-500 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
+                  <span className="inline-flex items-center justify-center size-12 sm:size-14 md:size-16 lg:size-20 bg-linear-to-br from-blue-500 to-emerald-500 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold rounded-2xl shadow-lg">
                     {experienceYears}
                   </span>
                   <span>سال سابقه موفق <strong>تدریس فیزیک و شیمی کنکور</strong></span>
@@ -47,11 +52,6 @@ export default function Introduction({ id }: { id: string }) {
                   <span className="text-sm md:text-base font-semibold">مدرس رسمی آموزش و پرورش</span>
                 </div>
               </div>
-            </div>
-
-            {/* You can add a related image here (optional) */}
-            <div className="flex-1 relative flex items-center justify-center">
-              <Image src="/img/teaching-physics-c.png" alt="مدرس فیزیک و شیمی در قم" width={400} height={400} className="rounded-2xl shadow-2xl border-4 border-white object-cover" />
             </div>
           </div>
         </div>
