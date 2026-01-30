@@ -58,7 +58,7 @@ export default function CTA() {
         <div>
             <div
                 className={`
-                    fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 translate-x-0 flex items-center gap-2 
+                    fixed z-50 right-1/2 translate-x-1/2 bottom-4 md:bottom-6 flex items-center gap-2 
                     transition-all duration-300
                     ${isNearFooter ? 'opacity-80' : 'opacity-100'}
                 `}
@@ -91,7 +91,7 @@ export default function CTA() {
                         href="tel:09931434970"
                         className={`
                             relative rounded-full p-3 md:p-4
-                            bg-gradient-to-br from-amber-500 to-amber-600
+                            bg-linear-to-br from-amber-500 to-amber-600
                             shadow-lg hover:shadow-xl
                             hover:scale-110 active:scale-95
                             transition-all duration-300
