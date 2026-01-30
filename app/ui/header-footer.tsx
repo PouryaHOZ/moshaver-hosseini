@@ -1,16 +1,16 @@
 import Image from 'next/image';
-import profile from '@/public/img/profile.jpg';
+import profile from '@/public/img/profile.webp';
 import eitaaIcon from '@/public/icons/eitaa.svg';
 import divarIcon from '@/public/icons/divar.svg';
 import { PhoneIcon } from '@heroicons/react/24/solid';
-import pouryaHOZ from '@/public/img/pourya-hoz.jpg';
+import pouryaHOZ from '@/public/img/pourya-hoz-48.webp';
 import Link from 'next/link';
 export function Header() {
     return (<header className="flex flex-wrap z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
         <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent">مشاور حسینی</h1>
             <div className="relative">
-                <Image src={profile} alt="عکس مشاور حسینی" className="size-14 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300" width={64} height={64} sizes="(max-width: 768px) 56px, 64px" priority={true}/>
+                <Image src={profile} alt="عکس مشاور حسینی" className="size-14 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300" width={64} height={64} sizes="(max-width: 768px) 56px, 64px" priority={true} placeholder="blur"/>
             </div>
         </div>
         <nav className="flex justify-center md:justify-end flex-1 gap-4">
@@ -84,7 +84,8 @@ export function Footer() {
                                 className="size-16 md:size-20 rounded-full border-4 border-amber-300 shadow-lg"
                                 width={80} height={80}
                                 sizes="(max-width: 768px) 64px, 80px"
-                                priority={true}/>
+                                priority={true}
+                                placeholder="blur"/>
                         </div>
                     </div>
                     <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xs">
@@ -109,7 +110,7 @@ export function Footer() {
 
                     {/* Developer Credit - Enhanced design with Link */}
                     <Link 
-                        href="https://www.linkedin.com/in/pourya-hoz/" 
+                        href="https://www.linkedin.com/in/pourya-hoz-48/" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4 hover:scale-105 transition-transform duration-300 group z-20"

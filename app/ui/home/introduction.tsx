@@ -3,6 +3,7 @@ import { FadeIn, ZoomIn } from '../scroll-effector';
 import Image from 'next/image';
 import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
+import VideoIntroductionPlayer from '../video-introduction-player';
 
 export default function Introduction({ id }: { id: string }) {
     const experienceYears = new Date().getFullYear() - 2018;
@@ -19,23 +20,7 @@ export default function Introduction({ id }: { id: string }) {
                         <div className="flex-1 relative">
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                                 {/* Gradient overlay - pointer-events-none allows clicks to pass through */}
-                                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent z-10 pointer-events-none"></div>
-                                <video
-                                    controls
-                                    className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
-                                    src="/videos/introduction-video.mp4"
-                                    poster="/img/introduction-image.webp"
-                                    aria-label="ویدیو معرفی دکتر حسینی - مشاور کنکور"
-                                    preload="none"
-                                >
-                                    {/* <track
-                                        kind="captions"
-                                        src="/videos/introduction-video-fa.vtt"
-                                        srcLang="fa"
-                                        label="فارسی"
-                                        default
-                                    /> */}
-                                </video>
+                                <VideoIntroductionPlayer ariaLabel="ویدیو معرفی دکتر حسینی - مشاور کنکور" />
                                 {/* Badge - also needs pointer-events-none except for the badge itself */}
                                 <div className="absolute top-4 right-4 z-20 pointer-events-none">
                                     <div className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-sm font-semibold text-gray-800 pointer-events-auto">

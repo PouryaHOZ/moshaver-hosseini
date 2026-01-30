@@ -3,9 +3,41 @@ import { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 export default function Tops({ id }: { id: string }) {
     const topsList = [
         {
+            name: 'ریحانه محمدی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی شیراز'
+        }, {
+            name: 'سهیل سهیلی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی سنندج'
+        }, {
+            name: 'فاطمه رضایی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی اراک'
+        }, {
+            name: 'سید ارحام طباطبایی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی رشت'
+        }, {
+            name: 'زهرا مرادی',
+            avatar: UserCircleIcon,
+            acceptance: 'داروسازی آزاد تهران'
+        }, {
+            name: 'محمدطاها رازقی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی بقیه الله تهران'
+        }, {
+            name: 'ماهان بیغال',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی ساری'
+        }, {
+            name: 'علی نوروزی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی کرمان'
+        }, {
             name: 'آرمان رفیعی',
             avatar: UserCircleIcon,
-            acceptance: 'پزشکی دانشگاه اراک'
+            acceptance: 'پزشکی اراک'
         }, {
             name: 'دینا شیرازی',
             avatar: UserCircleIcon,
@@ -31,14 +63,14 @@ export default function Tops({ id }: { id: string }) {
             <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">دانشجویان ممتاز قمی و قبولی‌های درخشان با بهترین مشاور کنکور در قم</p>
         </div>
         <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center max-w-6xl mx-auto px-4">
-            {topsList.map((student)=>(
-                <TopElement key={`tops-element-${student.name}`} data={student}/>
+            {topsList.map((student) => (
+                <TopElement key={`tops-element-${student.name}`} data={student} />
             ))}
         </div>
     </div>);
 }
 
-function TopElement({ data }:{data:{name:string, avatar:ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>, acceptance:string}}) {
+function TopElement({ data }: { data: { name: string, avatar: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'> & { title?: string; titleId?: string; } & RefAttributes<SVGSVGElement>>, acceptance: string } }) {
     return (
         <div className="card-modern flex w-full md:w-80 justify-between items-center p-6 group hover:scale-105 transition-transform duration-300 relative overflow-hidden">
             {/* Decorative gradient background */}
@@ -50,7 +82,7 @@ function TopElement({ data }:{data:{name:string, avatar:ForwardRefExoticComponen
             <div className="relative z-10">
                 <div className="size-16 md:size-20 bg-gradient-to-br from-amber-400 to-emerald-500 rounded-full p-1 group-hover:scale-110 active:scale-110 transition-transform duration-300">
                     <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-                        <data.avatar className="size-12 md:size-16 text-gray-400"/>
+                        <data.avatar className="size-12 md:size-16 text-gray-400" />
                     </div>
                 </div>
             </div>

@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور در قم با تخصص در رشته‌های تجربی و ریاضی. ارائه خدمات جامع مشاوره تحصیلی، برنامه ریزی درسی، انتخاب رشته و تدریس خصوصی فیزیک و شیمی. مشاوره حضوری و آنلاین برای موفقیت تضمینی در کنکور. با بیش از 6 سال تجربه و سابقه درخشان در تیزهوشان تهران و قم.',
     images: [
       {
-        url: 'https://moshaverhosseini.ir/img/profile.jpg',
+        url: 'https://moshaverhosseini.ir/img/profile.webp',
         width: 1200,
         height: 630,
         alt: 'دکتر محمدمهدی حسینی - مشاور کنکور در قم',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'دکتر حسینی - بهترین مشاور کنکور در قم (تجربی، ریاضی) | برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی',
     description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور در قم با تخصص در رشته‌های تجربی و ریاضی. ارائه خدمات جامع مشاوره تحصیلی, برنامه ریزی درسی, انتخاب رشته و تدریس خصوصی فیزیک و شیمی. مشاوره حضوری و آنلاین برای موفقیت تضمینی در کنکور. با بیش از 6 سال تجربه و سابقه درخشان در تیزهوشان تهران و قم.',
-    images: ['https://moshaverhosseini.ir/img/profile.jpg'],
+    images: ['https://moshaverhosseini.ir/img/profile.webp'],
   },
   robots: {
     index: true,

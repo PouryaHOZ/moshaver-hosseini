@@ -3,9 +3,41 @@ import { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 export default function Tops({ id }: { id: string }) {
     const topsList = [
         {
+            name: 'ریحانه محمدی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی شیراز'
+        }, {
+            name: 'سهیل سهیلی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی سنندج'
+        }, {
+            name: 'فاطمه رضایی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی اراک'
+        }, {
+            name: 'سید ارحام طباطبایی',
+            avatar: UserCircleIcon,
+            acceptance: 'دندانپزشکی رشت'
+        }, {
+            name: 'زهرا مرادی',
+            avatar: UserCircleIcon,
+            acceptance: 'داروسازی آزاد تهران'
+        }, {
+            name: 'محمدطاها رازقی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی بقیه الله تهران'
+        }, {
+            name: 'ماهان بیغال',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی ساری'
+        }, {
+            name: 'علی نوروزی',
+            avatar: UserCircleIcon,
+            acceptance: 'پزشکی کرمان'
+        }, {
             name: 'آرمان رفیعی',
             avatar: UserCircleIcon,
-            acceptance: 'پزشکی دانشگاه اراک'
+            acceptance: 'پزشکی اراک'
         }, {
             name: 'دینا شیرازی',
             avatar: UserCircleIcon,
@@ -17,7 +49,7 @@ export default function Tops({ id }: { id: string }) {
         }, {
             name: 'ساجده ملاحسینی',
             avatar: UserCircleIcon,
-            acceptance: 'مهندسی شیمی دانشگاه قم'
+            acceptance: 'مهندسی شیمی دانشگاه قم',
         }, {
             name: 'محمدجواد بزرگیان',
             avatar: UserCircleIcon,

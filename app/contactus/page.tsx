@@ -1,7 +1,7 @@
 import { PhoneIcon, AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
 import Image from 'next/image';
 import eitaaIcon from '@/public/icons/eitaa.svg';
-import profile from '@/public/img/profile.jpg';
+import profile from '@/public/img/profile.webp';
 import divarIcon from '@/public/icons/divar.svg';
 import { FadeIn, ZoomIn } from '../ui/scroll-effector';
 import type { Metadata } from 'next';
@@ -70,8 +70,9 @@ export default function ContactUs() {
                                         className="relative z-10 rounded-2xl shadow-2xl w-64 md:w-80 h-auto object-cover border-4 border-white"
                                         src={profile}
                                         width={320}
-                                        height={240}
+                                        height={320}
                                         sizes="(max-width: 768px) 256px, 320px" priority={true}
+                                        placeholder="blur"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-4 flex-1 text-center md:text-right">

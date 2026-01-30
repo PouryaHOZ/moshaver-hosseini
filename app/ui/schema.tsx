@@ -10,7 +10,7 @@ const externalHtmlStringA = `{
   "alternateName": ["مشاور کنکور دکتر حسینی", "راه سفید"],
   "slogan": "راه روشن آینده تو، مشاوره و برنامه ریزی با دکتر حسینی",
   "foundingDate": "2018",
-  "image": "https://moshaverhosseini.ir/img/profile.jpg",
+  "image": "https://moshaverhosseini.ir/img/profile.webp",
   "description": "ارائه تخصصی‌ترین خدمات مشاوره کنکور تجربی و ریاضی در قم و سراسر کشور. تدریس خصوصی فیزیک و شیمی توسط دبیر رسمی آموزش و پرورش و دانشجوی پزشکی قم.",
   "url": "https://moshaverhosseini.ir",
   "telephone": "+989931434970",
@@ -55,7 +55,7 @@ const externalHtmlStringA = `{
       }
     ],
     "knowsAbout": ["مشاوره کنکور", "برنامه ریزی درسی", "تدریس فیزیک", "تدریس شیمی"],
-    "image": "https://moshaverhosseini.ir/img/profile.jpg"
+    "image": "https://moshaverhosseini.ir/img/profile.webp"
   },
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -239,7 +239,7 @@ export default function Schema() {
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": "مشاور کنکور دکتر حسینی (قم)",
-            "image": "https://moshaverhosseini.ir/img/profile.jpg",
+            "image": "https://moshaverhosseini.ir/img/profile.webp",
             "@id": "https://moshaverhosseini.ir/qom#localbusiness",
             "url": "https://moshaverhosseini.ir/qom",
             "telephone": "+989931434970",
