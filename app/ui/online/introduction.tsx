@@ -1,3 +1,5 @@
+'use client';
+
 import wavingHandIcon from '@/public/icons/waving-hand.svg';
 import { FadeIn, ZoomIn } from '../scroll-effector';
 import Image from 'next/image';
@@ -7,6 +9,28 @@ import VideoIntroductionPlayer from '../video-introduction-player';
 
 export default function Introduction({ id }: { id: string }) {
     const experienceYears = new Date().getFullYear() - 2018;
+
+    const handleCallClick = () => {
+        if (typeof window !== 'undefined' && window.gtag) {
+          window.gtag('event', 'click_phone', {
+            event_category: 'contact',
+            event_label: 'تماس با دکتر حسینی',
+            event_url: window.location.href,
+            event_pos: 'inline',
+          });
+        }
+    };
+    const handleSmsClick = () => {
+        if (typeof window !== 'undefined' && window.gtag) {
+          window.gtag('event', 'click_sms', {
+            event_category: 'contact',
+            event_label: 'ارسال پیامک با دکتر حسینی',
+            event_url: window.location.href,
+            event_pos: 'inline',
+          });
+        }
+    };
+
     return (
         <ZoomIn>
             <FadeIn>
@@ -33,7 +57,7 @@ export default function Introduction({ id }: { id: string }) {
                         {/* Text Content */}
                         <div className='flex flex-col gap-6 justify-center flex-1 mt-8 md:mt-0 text-center'>
                             <div className="flex items-center gap-3 mb-2">
-                                <Image src={wavingHandIcon} alt="دکتر حسینی - مشاور کنکور کشوری" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px"/>
+                                <Image src={wavingHandIcon} alt="دکتر حسینی - مشاور کنکور کشوری" className="size-10 md:size-12 animate-[float_3s_ease-in-out_infinite]" width={48} height={48} sizes="(max-width: 768px) 40px, 48px" />
                                 <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight'>
                                     سلام! من <span className="text-gradient">دکتر حسینی</span> هستم
                                     <span className="block text-xl sm:text-2xl md:text-3xl mt-2 text-gray-700 font-extrabold">بهترین مشاور کنکور در سراسر کشور (تلفنی و آنلاین)</span>
@@ -47,6 +71,16 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className='inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full font-semibold text-sm sm:text-base md:text-lg'>برنامه‌ریزی شخصی آنلاین در ایتا و تلگرام</span>
                                     <span className="text-gray-500 text-sm sm:text-base">|</span>
                                     <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full font-semibold text-sm sm:text-base md:text-lg">دسترسی به رتبه برترها بدون محدودیت مکان</span>
+                                </div>
+
+                                <div className='flex flex-col gap-2 mx-2'>
+                                    <div className='bg-amber-50 p-4 rounded-2xl border border-amber-200'>
+                                        <span className='text-xl md:text-2xl font-bold text-gray-700'>برای تماس و دریافت مشاوره بر شماره <a onClick={handleCallClick} href="tel:09931434970" dir='ltr' className="text-3xl md:text-5xl inline-block text-transparent bg-clip-text bg-linear-to-br from-amber-500 to-amber-700 font-bold">0993 143 4970</a> کلیک کنید!</span>
+                                    </div>
+                                    <div className='bg-emerald-100 p-4 rounded-2xl border border-emerald-200'>
+                                        <a onClick={handleSmsClick} href="sms:09931434970?body=نام%20و%20نام%20خانوادگی:%0A%20رشته%20تحصیلی:%0A%20پایه:%0A%20پیام%20را%20پر%20کنید%20و%20بفرستید.%20به%20زودی%20با%20شما%20تماس%20میگیریم!"
+                                            className='text-xl md:text-2xl font-bold text-gray-700 block'>یا برای <span className='text-transparent bg-clip-text bg-linear-to-br from-emerald-400 to-emerald-600'>ارسال پیامک</span> برای تماس مشاور کلیک کنید.</a>
+                                    </div>
                                 </div>
 
                                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3">
@@ -67,15 +101,15 @@ export default function Introduction({ id }: { id: string }) {
                             {/* Trust Badges */}
                             <div className="flex flex-wrap gap-2 md:gap-3 mt-6">
                                 <div className="trust-badge">
-                                    <AcademicCapIcon className="size-4 md:size-5 text-amber-600"/>
+                                    <AcademicCapIcon className="size-4 md:size-5 text-amber-600" />
                                     <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">دبیر رسمی آموزش و پرورش</span>
                                 </div>
                                 <div className="trust-badge">
-                                    <TrophyIcon className="size-4 md:size-5 text-emerald-600"/>
+                                    <TrophyIcon className="size-4 md:size-5 text-emerald-600" />
                                     <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">مشاور موفق</span>
                                 </div>
                                 <div className="trust-badge">
-                                    <StarIcon className="size-4 md:size-5 text-amber-500"/>
+                                    <StarIcon className="size-4 md:size-5 text-amber-500" />
                                     <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-700">مدرس تیزهوشان</span>
                                 </div>
                             </div>
