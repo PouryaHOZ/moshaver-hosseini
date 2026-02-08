@@ -34,7 +34,7 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
     }
 
     return (
-        <div 
+        <div
             className="relative w-full h-[400px] md:h-[500px] cursor-pointer group"
             onClick={() => setIsPlaying(true)}
         >

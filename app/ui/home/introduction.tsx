@@ -1,7 +1,7 @@
 import wavingHandIcon from '@/public/icons/waving-hand.svg';
 import { FadeIn, ZoomIn } from '../scroll-effector';
 import Image from 'next/image';
-import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
+import { AcademicCapIcon, TrophyIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
 import VideoIntroductionPlayer from '../video-introduction-player';
 
@@ -44,7 +44,7 @@ export default function Introduction({ id }: { id: string }) {
 
                             <div className="space-y-4 md:space-y-5">
                                 <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed">
-                                    با بیش از {experienceYears} سال سابقه درخشان در تربیت رتبه‌های برتر مدارس <strong className="text-blue-600">تیزهوشان</strong>، <strong className="text-purple-600">نمونه دولتی</strong> و <strong className="text-indigo-600">ماندگار</strong>، 
+                                    با بیش از {experienceYears} سال سابقه درخشان در تربیت رتبه‌های برتر مدارس <strong className="text-blue-600">تیزهوشان</strong>، <strong className="text-purple-600">نمونه دولتی</strong> و <strong className="text-indigo-600">ماندگار</strong>،
                                     در کنار شما هستم تا <strong className="text-emerald-700 decoration-emerald-200 decoration-4 underline-offset-4">کاملاً اصولی</strong> مسیر موفقیت را با هم طی کنیم.
                                 </p>
                                 <div className='text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed flex flex-wrap items-center justify-center gap-2 md:gap-3'>
@@ -67,7 +67,7 @@ export default function Introduction({ id }: { id: string }) {
                                     <span className="font-bold">متد برنامه‌ریزی اختصاصی</span>
                                 </div>
                             </div>
-                            
+
                             <div className="mt-8">
                                 <Link href="#decision-section" className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-xl text-white bg-linear-to-r from-emerald-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 shadow-xl transition-all duration-300 hover:scale-105">
                                     مشاهده خدمات و رزرو وقت

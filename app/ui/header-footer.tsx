@@ -109,9 +109,9 @@ export function Footer() {
                     </div>
 
                     {/* Developer Credit - Enhanced design with Link */}
-                    <Link 
-                        href="https://www.linkedin.com/in/pourya-hoz-48/" 
-                        target="_blank" 
+                    <Link
+                        href="https://www.linkedin.com/in/pourya-hoz-48/"
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4 hover:scale-105 transition-transform duration-300 group z-20"
                     >

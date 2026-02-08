@@ -6,8 +6,8 @@ import eitaaImage from '@/public/icons/eitaa-colorful.svg';
 
 export default function OnlineCTA({ id }: { id: string }) {
     const handleClick = () => {
-        if (typeof window !== 'undefined' && (window as any).gtag) {
-            (window as any).gtag('event', 'click_phone', {
+        if (typeof window !== 'undefined' && (window).gtag) {
+            (window).gtag('event', 'click_phone', {
             event_category: 'contact',
                 event_label: 'تماس برای مشاوره تلفنی کشوری - دکتر حسینی',
           });

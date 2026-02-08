@@ -7,7 +7,7 @@ const nextConfig = {
         destination: '/online',
         permanent: true,
       },
-    ]
+    ];
   },
   images: {
     formats: ['image/avif', 'image/webp'],

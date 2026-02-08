@@ -2,6 +2,7 @@ import { getWeblogs } from '@/app/lib/strapi';
 import Blogs from '../home/blogs'; // Assuming Blogs component is reusable
 import { BlogCardSkeleton } from '../skeletons';
 import { Suspense } from 'react';
+export const dynamic = 'force-dynamic';
 
 export default async function QomBlogsSection({ id }: { id: string }) {
   const lastThreeBlogs = await getWeblogs();

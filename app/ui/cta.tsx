@@ -62,7 +62,7 @@ export default function CTA() {
                     transition-all duration-300
                     ${isNearFooter ? 'opacity-80' : 'opacity-100'}
                 `}
-                style={{ bottom: isNearFooter ? '9rem' : undefined }}
+                style={{ bottom: isNearFooter ? '9rem' : '4rem' }}
                 onMouseEnter={() => setIsExpanded(true)}
                 onMouseLeave={() => setIsExpanded(false)}
                 role="region"
@@ -112,7 +112,9 @@ export default function CTA() {
                         overflow-hidden transition-all duration-300
                         max-w-xs opacity-100
                     `}>
-                        <div className='whitespace-nowrap'>
+                        <a className='whitespace-nowrap'
+                        onClick={handleClick}
+                        href="tel:09931434970">
                             <p className='text-xs md:text-sm font-bold text-gray-700 mb-0.5'>
                                 <span className="hidden sm:inline">مشاوره کنکور یا تدریس خصوصی نیاز دارید؟</span>
                                 <span className="inline sm:hidden">مشاوره یا تدریس؟</span>
@@ -122,10 +124,11 @@ export default function CTA() {
                                 href="tel:09931434970"
                                 className='text-xs md:text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline block'
                             >
-                                <span className="hidden sm:inline">همین الان برای مشاوره کنکور رایگان تماس بگیرید!</span>
-                                <span className="inline sm:hidden">تماس برای مشاوره رایگان!</span>
+                                <span dir='ltr' className="text-3xl md:text-5xl block text-transparent bg-clip-text bg-linear-to-br from-amber-500 to-amber-700 font-bold">0993 143 4970</span>
+                                <span className="hidden sm:inline">همین الان برای مشاوره <span className="text-amber-500">رایگان</span> تماس بگیرید!</span>
+                                <span className="inline sm:hidden">تماس برای مشاوره <span className="text-amber-500">رایگان</span>!</span>
                             </a>
-                        </div>
+                        </a>
                     </div>
                 </div>
 
