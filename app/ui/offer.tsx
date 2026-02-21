@@ -15,7 +15,7 @@ export default function RamadhanOffer(){
     return () => clearInterval(interval)
   }, [])
 
-    return (<div className="text-center border-2 border-amber-500 rounded-sm bg-amber-100 fixed z-50 w-full shadow-md">
+    return (<div className="text-center border-2 border-amber-500 animate-pulse rounded-sm bg-amber-100 fixed z-50 w-full shadow-md">
         <p className="text-xl text-funchsia">از شروع <span className="text-amber-500">ماه مبارک رمضان</span> تا <span className="text-emerald-500">عید نوروز</span> ثبت نام ها با <span className={"text-2xl " + color}>تخفیف ویژه</span> همراه می باشد</p>
     </div>)
 }
