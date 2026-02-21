@@ -9,6 +9,7 @@ import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
 import { Analytics } from '@vercel/analytics/react';
 import Script from 'next/script';
+import RamadhanOffer from './ui/offer';
 
 export const metadata: Metadata = {
   title: {
@@ -132,9 +133,13 @@ export default function RootLayout({
         <Schema/>
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
-        <Header/>
+
+        <RamadhanOffer/>
+                <Header/>
         <ClientCtaWrapper/>
-        {children}
+        <div className='pt-20'>
+          {children}
+        </div>
         <Footer/>
         {/* Vercel Analytics and Speed Insights are optimized by Vercel */}
         <Analytics />
