@@ -6,7 +6,7 @@ import { PhoneIcon } from '@heroicons/react/24/solid';
 import pouryaHOZ from '@/public/img/pourya-hoz-48.webp';
 import Link from 'next/link';
 export function Header() {
-    return (<header className="flex flex-wrap top-16 z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
+    return (<header className="flex flex-wrap top-20 md:top-16 z-50 px-4 md:px-8 shadow-md justify-between items-center fixed bg-white/95 backdrop-blur-md w-full border-b border-amber-100">
         <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent">مشاور حسینی</h1>
             <div className="relative">

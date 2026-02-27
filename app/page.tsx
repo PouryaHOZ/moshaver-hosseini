@@ -13,7 +13,6 @@ export default function Main() {
     return (
         <HomeClientComponents
             introductionId="introduction"
-            successStoriesId="success-stories"
             blogPosts={
               <Suspense fallback={
                 <div className="flex flex-wrap gap-6 md:gap-8 items-center justify-center max-w-6xl mx-auto px-4">

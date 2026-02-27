@@ -9,7 +9,7 @@ export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlo
     return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-r from-sky-50 to-indigo-100 py-16 md:py-20 shadow-2xl animated-gradient border-b-4 border-purple-200">
         <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">جدیدترین مقالات مشاوره کنکور, برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی</h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-amber-500 to-emerald-500 mx-auto rounded-full"></div>
             <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">جامع ترین مطالب آموزشی و نکات کلیدی برای موفقیت در کنکور | مشاور کنکور تجربی و ریاضی</p>
         </div>
         <div className="flex flex-wrap gap-6 md:gap-8 items-center justify-center max-w-6xl mx-auto px-4">

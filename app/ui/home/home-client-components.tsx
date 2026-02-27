@@ -1,29 +1,30 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import Introduction from './introduction';
-import PageSectionsNav from '../page-sections-nav';
-import { ZoomIn } from '../scroll-effector';
 
-const DecisionSection = dynamic(() => import('./decision-section'), { ssr: false });
-const Tops = dynamic(() => import('./tops'), { ssr: false });
+import PageSectionsNav from '@/app/ui/page-sections/page-sections-nav';
+import { ZoomIn } from '../scroll-effector';
+import Tops from '../page-sections/tops';
+import DecisionSection from './decision-section';
+import Introduction from '../page-sections/introduction';
+import FAQ from '../page-sections/faq';
+import CTA from '../page-sections/cta';
 
 export default function HomeClientComponents({
     blogPosts,
     introductionId,
-    successStoriesId,
 }: {
     blogPosts: React.ReactNode;
     introductionId: string;
-    successStoriesId: string;
 }) {
     return (
         <>
-            <PageSectionsNav/>
-            <Introduction id={introductionId}/>
+            <PageSectionsNav mode="home"/>
+            <Introduction mode="home"/>
             <DecisionSection />
-            <ZoomIn><Tops id={successStoriesId}/></ZoomIn>
+            <ZoomIn><Tops mode='home'/></ZoomIn>
+            <CTA mode="home"/>
             {blogPosts}
+            <FAQ mode='home'/>
         </>
     );
 }

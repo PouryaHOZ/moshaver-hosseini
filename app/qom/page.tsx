@@ -1,12 +1,12 @@
-import CTA from '../ui/qom/cta';
-import WhatDoWeDo from '../ui/qom/what-do-we-do';
-import Introduction from '../ui/qom/introduction';
-import Tops from '../ui/qom/tops';
-import PageSectionsNav from '../ui/qom/page-sections-nav';
+import CTA from '../ui/page-sections/cta';
+import WhatDoWeDo from '../ui/page-sections/what-do-we-do';
+import Introduction from '../ui/page-sections/introduction';
+import Tops from '../ui/page-sections/tops';
+import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import QomBlogsSection from '../ui/qom/qom-blogs-section';
-import QomFAQ from '../ui/qom/faq';
 import { BlogCardSkeleton } from '../ui/skeletons';
 import { Suspense } from 'react';
+import FAQ from '../ui/page-sections/faq';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور تجربی و ریاضی در قم | دکتر حسینی',
@@ -19,12 +19,12 @@ export const metadata = {
 
 export default function Main() {
   return (<>
-    <PageSectionsNav />
-    <Introduction id="introduction" />
-    <WhatDoWeDo id="services" />
-    <Tops id="success-stories" />
+    <PageSectionsNav mode="qom"/>
+    <Introduction mode="qom" />
+    <WhatDoWeDo mode='qom' />
+    <Tops mode='qom' />
     {/*<WhyUs/>*/}
-    <CTA id="contact-cta" />
+    <CTA mode="qom" />
     <Suspense fallback={
       <div className="flex flex-wrap gap-6 md:gap-8 items-center justify-center max-w-6xl mx-auto px-4">
         {[...Array(3)].map((_, index) => (
@@ -33,6 +33,6 @@ export default function Main() {
       </div>
     }><QomBlogsSection id="blog-posts" />
     </Suspense>
-    <QomFAQ id="faq" />
+    <FAQ mode='qom' />
   </>);
 }

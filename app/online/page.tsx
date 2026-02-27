@@ -1,14 +1,14 @@
-import CTA from '../ui/online/cta';
-import WhatDoWeDo from '../ui/online/what-do-we-do';
-import Introduction from '../ui/online/introduction';
-import Tops from '../ui/online/tops';
-import PageSectionsNav from '../ui/online/page-sections-nav';
+import CTA from '../ui/page-sections/cta';
+import WhatDoWeDo from '../ui/page-sections/what-do-we-do';
+import Introduction from '../ui/page-sections/introduction';
+import Tops from '@/app/ui/page-sections/tops';
+import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import OnlineBlogsSection from '../ui/online/online-blogs-section';
-import OnlineFAQ from '../ui/online/faq';
+import FAQ from '../ui/page-sections/faq';
 
 export const metadata = {
-  title: 'بهترین مشاور کنکور آنلاین و تلفنی در سراسر کشور | دکتر حسینی',
-  description: 'بهترین خدمات مشاوره کنکور تجربی و ریاضی در سراسر کشور. برنامه‌ریزی شخصی رتبه برتر، مشاوره تلفنی و آنلاین توسط دکتر محمدمهدی حسینی. بدون محدودیت مکان، بهترین رتبه را کسب کنید.',
+  title: 'بهترین مشاور کنکور آنلاین در سراسر کشور',
+  description: 'بهترین خدمات مشاوره کنکور تجربی و ریاضی در سراسر کشور. برنامه‌ریزی شخصی، مشاوره تلفنی و آنلاین توسط دکتر محمدمهدی حسینی. بدون محدودیت مکان، تضمینی بهترین رتبه را کسب کنید.',
   alternates: {
     canonical: 'https://moshaverhosseini.ir/online',
   },
@@ -16,13 +16,13 @@ export const metadata = {
 
 export default function Main() {
     return (<>
-        <PageSectionsNav/>
-        <Introduction id="introduction"/>
-        <WhatDoWeDo id="services"/>
-        <Tops id="success-stories"/>
+        <PageSectionsNav mode="online"/>
+        <Introduction mode="online"/>
+        <WhatDoWeDo mode="online"/>
+        <Tops mode='online'/>
         {/*<WhyUs/>*/}
-        <CTA id="contact-cta"/>
+        <CTA mode="online"/>
         <OnlineBlogsSection id="blog-posts"/>
-        <OnlineFAQ id="faq"/>
+        <FAQ mode="online"/>
         </>);
 }

@@ -5,7 +5,7 @@ export default function DecisionSection() {
     return (
         <ZoomIn>
             <FadeIn>
-                <section id="decision-section" className="py-16 md:py-24 bg-gradient-to-br from-blue-50 to-indigo-100 shadow-xl border-b-4 border-blue-200">
+                <section id="decision-section" className="py-16 md:py-24 bg-linear-to-br from-blue-50 to-indigo-100 shadow-xl border-b-4 border-blue-200">
                     <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
                         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-8">
                             خدمات مشاوره کنکور دکتر حسینی
