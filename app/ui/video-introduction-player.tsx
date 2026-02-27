@@ -18,7 +18,7 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
                 autoPlay
                 controls
                 className="w-full h-[400px] md:h-[500px] object-cover relative z-0"
-                src="/videos/introduction-video.mp4"
+                src="/videos/introduction-video-480.mp4"
                 aria-label={ariaLabel}
             >
                 <track

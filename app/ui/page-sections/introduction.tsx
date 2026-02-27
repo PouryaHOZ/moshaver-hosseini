@@ -388,7 +388,7 @@ export default function Introduction({ id = 'introduction', mode = 'home' }: Int
 
           <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
             {/* Media Container */}
-            <div className={"flex-1 relative " + (content.mediaType === "video"? '' : "flex items-center justify-center")}>
+            <div className={'flex-1 relative ' + (content.mediaType === 'video' ? '' : 'flex items-center justify-center')}>
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                 {content.mediaType === 'video' ? (
                   <>
