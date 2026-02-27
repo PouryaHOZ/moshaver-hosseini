@@ -16,14 +16,14 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
     useEffect(() => {
         const attemptPlay = () => {
             if (videoRef.current) {
-                const a = videoRef.current.play()
+                const a = videoRef.current.play();
 
                 if (a !== undefined) {
                     try {
                         setIsPlaying(true);
                         document.removeEventListener('click', attemptPlay);
                     } catch (error) {
-                        console.log("Playback prevented:", error);
+                        console.log('Playback prevented:', error);
                     }
                 }
             }
@@ -40,9 +40,9 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
 
     return (
         <div className="relative w-full h-[400px] md:h-[500px] overflow-hidden">
-            
+
             {/* 1. The Video Element */}
-            {/* We do NOT use 'muted' or 'autoPlay' attributes. 
+            {/* We do NOT use 'muted' or 'autoPlay' attributes.
                 We hide it with opacity until interaction happens, but it is in the DOM. */}
             <video
                 ref={videoRef}
@@ -80,14 +80,14 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
                         placeholder="blur"
                         quality={90}
                     />
-                    
+
                     {/* Play Button Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center z-20">
                         <div className="bg-white/30 backdrop-blur-md p-5 rounded-full shadow-2xl group-hover:bg-white/40 transition-all duration-300 group-hover:scale-110">
                             <PlayIcon className="size-12 md:size-16 text-white drop-shadow-lg" />
                         </div>
                     </div>
-                    
+
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent z-10"></div>
                 </div>

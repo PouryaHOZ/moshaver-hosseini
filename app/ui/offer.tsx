@@ -39,7 +39,7 @@ export default function RamadanOffer() {
         >
           <div className="relative overflow-hidden">
             {/* Gradient Background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500" />
+            <div className="absolute inset-0 bg-linear-to-r from-amber-500 via-amber-400 to-emerald-500" />
 
             {/* Decorative Pattern Overlay */}
             <div
@@ -50,7 +50,7 @@ export default function RamadanOffer() {
             />
 
             {/* Animated Glow Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
 
             {/* Content */}
             <div className="relative px-4 py-3 md:py-4">
@@ -83,7 +83,7 @@ export default function RamadanOffer() {
                     className="inline-flex items-center gap-1 font-extrabold text-lg md:text-xl px-3 py-0.5 bg-white/20 backdrop-blur-sm rounded-full border border-white/30"
                   >
                     <span className="text-amber-100">✨</span>
-                    <span className="bg-gradient-to-r from-yellow-200 via-white to-yellow-200 bg-clip-text text-transparent">
+                    <span className="bg-linear-to-r from-yellow-200 via-white to-yellow-200 bg-clip-text text-transparent">
                       تخفیف ویژه
                     </span>
                     <span className="text-amber-100">✨</span>
