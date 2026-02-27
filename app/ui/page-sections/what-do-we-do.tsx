@@ -345,7 +345,7 @@ export default function WhatDoWeDo({ id = 'services', mode = 'online' }: WhatDoW
               <h2 className="font-bold text-gray-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">
                 {content.title}
               </h2>
-              <div className={`w-24 h-1 bg-gradient-to-r ${content.gradientLine} mx-auto rounded-full`} />
+              <div className={`w-24 h-1 bg-linear-to-r ${content.gradientLine} mx-auto rounded-full`} />
               <p className="text-gray-600 text-base sm:text-lg md:text-xl mt-4">
                 {content.subtitle}
               </p>

@@ -1,8 +1,10 @@
-import HomeClientComponents from './ui/home/home-client-components';
-import { Suspense } from 'react';
-import { BlogCardSkeleton } from '@/app/ui/skeletons';
-import { FadeIn } from '@/app/ui/scroll-effector';
 import BlogsSection from './ui/page-sections/blogs-section';
+import PageSectionsNav from './ui/page-sections/page-sections-nav';
+import Introduction from './ui/page-sections/introduction';
+import DecisionSection from './ui/home/decision-section';
+import Tops from './ui/page-sections/tops';
+import CTA from './ui/page-sections/cta';
+import FAQ from './ui/page-sections/faq';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور در قم و سراسر کشور | مشاور دکتر حسینی',
@@ -10,10 +12,13 @@ export const metadata = {
 };
 
 export default function Main() {
-    return (
-        <HomeClientComponents
-            introductionId="introduction"
-            blogPosts={<BlogsSection mode="home"/>}
-        />
-    );
+    return (<>
+      <PageSectionsNav mode="home"/>
+      <Introduction mode="home"/>
+      <DecisionSection />
+      <Tops mode='home'/>
+      <CTA mode="home"/>
+      <BlogsSection mode='home'/>
+      <FAQ mode='home'/>
+      </>);
 }
