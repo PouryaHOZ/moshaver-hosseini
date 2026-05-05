@@ -9,12 +9,12 @@ import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
 import { Analytics } from '@vercel/analytics/react';
 import Script from 'next/script';
-import RamadhanOffer from './ui/offer';
+import PopupEitaa from './ui/popup';
 
 export const metadata: Metadata = {
   title: {
-    default: 'دکتر حسینی - بهترین مشاور کنکور در سراسر کشور و مدرس فیزیک و شیمی',
-    template: '%s | مشاور دکتر حسینی'
+    default: 'بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور | دکتر حسینی',
+    template: '%s | دکتر حسینی'
   },
   description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور و مدرس تخصصی فیزیک و شیمی. ارائه خدمات برنامه‌ریزی شخصی، مشاوره انتخاب رشته و تدریس مفهومی-تستی. مشاوره حضوری در قم و آنلاین در سراسر کشور. دانشجوی پزشکی و دبیر رسمی آموزش و پرورش.',
   keywords: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fa_IR',
     url: 'https://moshaverhosseini.ir',
-    siteName: 'مشاور حسینی - مشاور کنکور در قم',
+    siteName: 'مشاور کنکور دکتر حسینی',
     title: 'دکتر حسینی - بهترین مشاور کنکور در قم (تجربی، ریاضی) | برنامه ریزی درسی و تدریس خصوصی فیزیک و شیمی',
     description: 'دکتر محمدمهدی حسینی، مشاور برتر کنکور در قم با تخصص در رشته‌های تجربی و ریاضی. ارائه خدمات جامع مشاوره تحصیلی، برنامه ریزی درسی، انتخاب رشته و تدریس خصوصی فیزیک و شیمی. مشاوره حضوری و آنلاین برای موفقیت تضمینی در کنکور. با بیش از 6 سال تجربه و سابقه درخشان در تیزهوشان تهران و قم.',
     images: [
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
         url: 'https://moshaverhosseini.ir/img/profile.webp',
         width: 1200,
         height: 630,
-        alt: 'دکتر محمدمهدی حسینی - مشاور کنکور در قم',
+        alt: 'دکتر محمدمهدی حسینی - مشاور کنکور تجربی و ریاضی',
       },
     ],
   },
@@ -108,7 +108,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
-        <link rel="preconnect" href="https://www.transparenttextures.com"/>
+        <link rel="preconnect" href="https://www.transparenttextures.com" />
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <script
@@ -128,22 +128,21 @@ export default function RootLayout({
           }}
         />
         {/* Google Analytics is automatically deferred by @next/third-parties/google */}
-        <GoogleAnalytics gaId="G-LL8NF2QGS5"/>
-        <CanonicalUrl/>
-        <Schema/>
+        <GoogleAnalytics gaId="G-LL8NF2QGS5" />
+        <CanonicalUrl />
+        <Schema />
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
-
-        <RamadhanOffer/>
-                <Header/>
-        <ClientCtaWrapper/>
+        <PopupEitaa />
+        <Header />
+        <ClientCtaWrapper />
         <div className='pt-20'>
           {children}
         </div>
-        <Footer/>
+        <Footer />
         {/* Vercel Analytics and Speed Insights are optimized by Vercel */}
         <Analytics />
-        <SpeedInsights/>
+        <SpeedInsights />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){

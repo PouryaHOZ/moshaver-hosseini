@@ -4,7 +4,8 @@ import Introduction from '../ui/page-sections/introduction';
 import Tops from '../ui/page-sections/tops';
 import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import FAQ from '../ui/page-sections/faq';
-import BlogsSection from '../ui/page-sections/blogs-section';
+import ReviewsSection from '../ui/review-section';
+//import BlogsSection from '../ui/page-sections/blogs-section';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور تجربی و ریاضی در قم',
@@ -20,9 +21,10 @@ export default function Main() {
     <PageSectionsNav mode="qom"/>
     <Introduction mode="qom" />
     <WhatDoWeDo mode='qom' />
+          <ReviewsSection />
     <Tops mode='qom' />
     <CTA mode="qom" />
-    <BlogsSection mode="online"/>
+    {/* <BlogsSection mode="online"/> */}
     <FAQ mode='qom' />
   </>);
 }

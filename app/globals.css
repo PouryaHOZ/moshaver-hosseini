@@ -326,3 +326,17 @@ html {
     transition: none !important;
   }
 }
+
+@keyframes reviews-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(+50%);
+  }
+}
+
+/* کلاس انیمیشن */
+.animate-reviews-marquee {
+  animation: reviews-marquee 60s linear infinite;
+}

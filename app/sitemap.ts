@@ -1,17 +1,17 @@
 import type { MetadataRoute } from 'next';
-import { getWeblogs } from '@/app/lib/strapi';
+//import { getWeblogs } from '@/app/lib/strapi';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://moshaverhosseini.ir';
   const currentDate = new Date();
 
-  const weblogs = await getWeblogs();
-  const blogEntries: MetadataRoute.Sitemap = weblogs.map((blog) => ({
-    url: `${baseUrl}/blog/${blog.slug}`,
-    lastModified: blog.updatedAt || blog.publishedAt || currentDate,
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
+  // const weblogs = await getWeblogs();
+  // const blogEntries: MetadataRoute.Sitemap = weblogs.map((blog) => ({
+  //   url: `${baseUrl}/blog/${blog.slug}`,
+  //   lastModified: blog.updatedAt || blog.publishedAt || currentDate,
+  //   changeFrequency: 'weekly',
+  //   priority: 0.7,
+  // }));
 
   return [
     {
@@ -50,6 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...blogEntries,
+    // ...blogEntries,
   ];
 }

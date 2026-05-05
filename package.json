@@ -21,6 +21,8 @@
     "lucide-react": "^0.575.0",
     "next": "16.1.1",
     "next-auth": "^4.24.13",
+    "pg": "^8.20.0",
+    "postgrejs": "^2.23.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-markdown": "^10.1.0"
@@ -30,6 +32,7 @@
     "@eslint/js": "^9.39.2",
     "@next/eslint-plugin-next": "^16.1.1",
     "@types/node": "^25.0.3",
+    "@types/pg": "^8.20.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^8.51.0",

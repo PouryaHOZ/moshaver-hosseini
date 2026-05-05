@@ -4,7 +4,8 @@ import Introduction from '../ui/page-sections/introduction';
 import Tops from '@/app/ui/page-sections/tops';
 import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import FAQ from '../ui/page-sections/faq';
-import BlogsSection from '../ui/page-sections/blogs-section';
+import ReviewsSection from '../ui/review-section';
+// import BlogsSection from '../ui/page-sections/blogs-section';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور آنلاین در سراسر کشور | مشاوره تلفنی',
@@ -19,9 +20,10 @@ export default function Main() {
         <PageSectionsNav mode="online"/>
         <Introduction mode="online"/>
         <WhatDoWeDo mode="online"/>
+              <ReviewsSection />
         <Tops mode='online'/>
         <CTA mode="online"/>
-        <BlogsSection mode="online"/>
+        {/* <BlogsSection mode="online"/> */}
         <FAQ mode="online"/>
         </>);
 }

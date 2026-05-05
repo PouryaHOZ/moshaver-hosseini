@@ -119,15 +119,13 @@ export default function CTA() {
                                 <span className="hidden sm:inline">مشاوره کنکور یا تدریس خصوصی نیاز دارید؟</span>
                                 <span className="inline sm:hidden">مشاوره یا تدریس؟</span>
                             </p>
-                            <a
-                                onClick={handleClick}
-                                href="tel:09931434970"
+                            <div
                                 className='text-xs md:text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline block'
                             >
                                 <span dir='ltr' className="text-3xl md:text-5xl block text-transparent bg-clip-text bg-linear-to-br from-amber-500 to-amber-700 font-bold">0993 143 4970</span>
                                 <span className="hidden sm:inline">همین الان برای مشاوره <span className="text-amber-500">رایگان</span> تماس بگیرید!</span>
                                 <span className="inline sm:hidden">تماس برای مشاوره <span className="text-amber-500">رایگان</span>!</span>
-                            </a>
+                            </div>
                         </a>
                     </div>
                 </div>
