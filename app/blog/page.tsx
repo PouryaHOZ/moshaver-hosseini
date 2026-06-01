@@ -10,15 +10,15 @@ export const metadata = {
   description: 'جدیدترین مقالات آموزشی، بودجه‌بندی کنکور و روش‌های مطالعه دروس فیزیک و شیمی توسط دکتر محمدمهدی حسینی. راهنمای گام‌به‌گام برای قبولی در رشته‌های تاپ تجربی و ریاضی.',
 };
 
-async function BlogListContent() {
-  const allBlogs = await getWeblogs();
+// async function BlogListContent() {
+//   const allBlogs = await getWeblogs();
 
-  const formattedBlogs = allBlogs.map(blog => ({
-    ...blog,
-    persianDate: formatPersianDate(blog.publishedAt || blog.createdAt),
-  }));
-  return <BlogPageLayout allBlogs={formattedBlogs} />;
-}
+//   const formattedBlogs = allBlogs.map(blog => ({
+//     ...blog,
+//     persianDate: formatPersianDate(blog.publishedAt || blog.createdAt),
+//   }));
+//   return <BlogPageLayout allBlogs={formattedBlogs} />;
+// }
 
 export default function BlogListPage() {
 
@@ -31,7 +31,7 @@ export default function BlogListPage() {
         ]}
       />
       <Suspense fallback={<BlogListSkeleton />}>
-        <BlogListContent />
+        {/* <BlogListContent /> */}
       </Suspense>
     </>
   );

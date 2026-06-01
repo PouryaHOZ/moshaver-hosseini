@@ -19,9 +19,9 @@ interface BlogsSectionProps {
 // Cached Data Fetching (prevents duplicate requests)
 // ============================================================================
 
-const getCachedWeblogs = cache(async () => {
-  return getWeblogs();
-});
+// const getCachedWeblogs = cache(async () => {
+//   return getWeblogs();
+// });
 
 // ============================================================================
 // Mode Configuration
@@ -73,40 +73,40 @@ function BlogsSkeleton() {
 
 export const dynamic = 'force-dynamic';
 
-export default async function BlogsSection({ id = 'blog-posts', mode = 'home' }: BlogsSectionProps) {
-  const config = MODE_CONFIG[mode];
+// export default async function BlogsSection({ id = 'blog-posts', mode = 'home' }: BlogsSectionProps) {
+//   const config = MODE_CONFIG[mode];
 
-  // Fetch blogs with caching
-  const blogs = await getCachedWeblogs();
+//   // Fetch blogs with caching
+//   const blogs = await getCachedWeblogs();
 
-  // Process blogs based on mode
-  let processedBlogs = blogs;
+//   // Process blogs based on mode
+//   let processedBlogs = blogs;
 
-  // Apply category filter if specified (for qomTeaching mode)
-  if (config.filterCategory && blogs.length > 0) {
-    const filtered = blogs;
-    // Use filtered if results exist, otherwise use all
-    if (filtered.length > 0) {
-      processedBlogs = filtered;
-    }
-  }
+//   // Apply category filter if specified (for qomTeaching mode)
+//   if (config.filterCategory && blogs.length > 0) {
+//     const filtered = blogs;
+//     // Use filtered if results exist, otherwise use all
+//     if (filtered.length > 0) {
+//       processedBlogs = filtered;
+//     }
+//   }
 
-  // Apply Persian date formatting if needed (for home mode)
-  if (config.usePersianDate) {
-    processedBlogs = processedBlogs.map((blog) => ({
-      ...blog,
-      persianDate: formatPersianDate(blog.publishedAt || blog.createdAt),
-    }));
-  }
+//   // Apply Persian date formatting if needed (for home mode)
+//   if (config.usePersianDate) {
+//     processedBlogs = processedBlogs.map((blog) => ({
+//       ...blog,
+//       persianDate: formatPersianDate(blog.publishedAt || blog.createdAt),
+//     }));
+//   }
 
-  // Wrap with Suspense if skeleton is enabled
-  if (config.showSkeleton) {
-    return (
-      <Suspense fallback={<BlogsSkeleton />}>
-        <Blogs id={id} lastThreeBlogs={processedBlogs} />
-      </Suspense>
-    );
-  }
+//   // Wrap with Suspense if skeleton is enabled
+//   if (config.showSkeleton) {
+//     return (
+//       <Suspense fallback={<BlogsSkeleton />}>
+//         <Blogs id={id} lastThreeBlogs={processedBlogs} />
+//       </Suspense>
+//     );
+//   }
 
-  return <Blogs id={id} lastThreeBlogs={processedBlogs} />;
-}
+//   return <Blogs id={id} lastThreeBlogs={processedBlogs} />;
+// }
