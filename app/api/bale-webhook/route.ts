@@ -1,7 +1,7 @@
 // app/api/bale-webhook/route.ts
 
-import { answerCallbackQuery, editMessageText } from "@/app/lib/bale";
-import { query } from "@/app/lib/db";
+import { answerCallbackQuery, editMessageText } from '@/app/lib/bale';
+import { query } from '@/app/lib/db';
 
 export async function POST(req: Request) {
   const update = await req.json();
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   if (update.callback_query) {
     const cq = update.callback_query;
     const data: string = cq.data;           // مثلاً 'approve:123'
-    const from = cq.from;                   // اطلاعات یوزر
+    // const from = cq.from;                   // اطلاعات یوزر
     const chatId = cq.message?.chat?.id;
     const messageId = cq.message?.message_id;
     const callbackQueryId = cq.id;

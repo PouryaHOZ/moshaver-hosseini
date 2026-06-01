@@ -29,7 +29,7 @@ export default function PopupEitaa() {
 
           <motion.div
             className={styles.popup}
-            initial={{ opacity: 0, y: 30, scale: 0.9, transform: "revert-layer" }}
+            initial={{ opacity: 0, y: 30, scale: 0.9, transform: 'revert-layer' }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
@@ -83,7 +83,7 @@ export default function PopupEitaa() {
               </div>
 
               <a
-                href="https://web.eitaa.com/#@rah_sefid"
+                href="https://eitaa.com/rah_sefid"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.eitaaBtn}

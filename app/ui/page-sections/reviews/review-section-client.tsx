@@ -1,102 +1,101 @@
-"use client"
-
-import { useMemo, useState, useEffect, useRef } from "react"
-import ReviewCard from "./review-card"
-import ReviewFormModal from "./review-form"
-import type { Review } from "../lib/placeholder"
+'use client'
+import { useMemo, useState, useEffect, useRef } from 'react';
+import ReviewCard from './review-card';
+import ReviewFormModal from './review-form';
+import type { Review } from '../../../lib/placeholder';
 
 type Props = {
   initialReviews: Review[]
 }
 
-const ITEMS_PER_PAGE = 5
+const ITEMS_PER_PAGE = 5;
 
 export default function ReviewsSectionClient({ initialReviews }: Props) {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [reviews, setReviews] = useState<Review[]>(initialReviews || [])
-  const [isExpanded, setIsExpanded] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [reviews, setReviews] = useState<Review[]>(initialReviews || []);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const sliderRef = useRef<HTMLDivElement | null>(null)
+  const sliderRef = useRef<HTMLDivElement | null>(null);
 
   // آمار
   const { averageRating, reviewsCount } = useMemo(() => {
     if (!reviews || reviews.length === 0) {
-      return { averageRating: 5, reviewsCount: 0 }
+      return { averageRating: 5, reviewsCount: 0 };
     }
-    const sum = reviews.reduce((acc, r) => acc + r.rating, 0)
-    const avg = sum / reviews.length
+    const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+    const avg = sum / reviews.length;
     return {
       averageRating: Number(avg.toFixed(1)),
       reviewsCount: reviews.length,
-    }
-  }, [reviews])
+    };
+  }, [reviews]);
 
   const aggregateRatingJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "AggregateRating",
+    '@context': 'https://schema.org',
+    '@type': 'AggregateRating',
     itemReviewed: {
-      "@type": "Service",
-      name: "مشاوره تحصیلی آقای حسینی",
+      '@type': 'Service',
+      name: 'مشاوره تحصیلی آقای حسینی',
     },
     ratingValue: averageRating || 5,
     bestRating: 5,
     ratingCount: reviewsCount || 1,
-  }
+  };
 
   // برای loop نرم‌تر در حالت اسلایدر
   const loopedReviews =
-    reviews && reviews.length > 0 ? [...reviews, ...reviews] : []
+    reviews && reviews.length > 0 ? [...reviews, ...reviews] : [];
 
   // کنترل pause-on-hover فقط در حالت اسلایدر
   useEffect(() => {
-    if (isExpanded) return // در حالت expanded انیمیشن نداریم
+    if (isExpanded) return; // در حالت expanded انیمیشن نداریم
 
-    const el = sliderRef.current
-    if (!el) return
+    const el = sliderRef.current;
+    if (!el) return;
 
     const handleMouseEnter = () => {
-      el.style.animationPlayState = "paused"
-    }
+      el.style.animationPlayState = 'paused';
+    };
     const handleMouseLeave = () => {
-      el.style.animationPlayState = "running"
-    }
+      el.style.animationPlayState = 'running';
+    };
 
-    el.addEventListener("mouseenter", handleMouseEnter)
-    el.addEventListener("mouseleave", handleMouseLeave)
+    el.addEventListener('mouseenter', handleMouseEnter);
+    el.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
-      el.removeEventListener("mouseenter", handleMouseEnter)
-      el.removeEventListener("mouseleave", handleMouseLeave)
-    }
-  }, [isExpanded])
+      el.removeEventListener('mouseenter', handleMouseEnter);
+      el.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [isExpanded]);
 
   // بعد از submit فرم، دوباره لیست را از API بگیر
   const handleSubmitted = async () => {
-    setIsModalOpen(false)
+    setIsModalOpen(false);
     try {
-      const res = await fetch("/api/reviews", { cache: "no-store" })
+      const res = await fetch('/api/reviews', { cache: 'no-store' });
       if (res.ok) {
-        const data: Review[] = await res.json()
-        setReviews(data)
-        setCurrentPage(1)
+        const data: Review[] = await res.json();
+        setReviews(data);
+        setCurrentPage(1);
       }
     } catch (e) {
       // می‌توانی اینجا toast خطا اضافه کنی
     }
-  }
+  };
 
   // --- Pagination در حالت expanded ---
-  const totalPages = Math.ceil(reviews.length / ITEMS_PER_PAGE) || 1
-  const safeCurrentPage = Math.min(currentPage, totalPages)
-  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE
-  const endIndex = startIndex + ITEMS_PER_PAGE
-  const paginatedReviews = reviews.slice(startIndex, endIndex)
+  const totalPages = Math.ceil(reviews.length / ITEMS_PER_PAGE) || 1;
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const paginatedReviews = reviews.slice(startIndex, endIndex);
 
   const handleToggleExpanded = () => {
-    setIsExpanded((prev) => !prev)
-    setCurrentPage(1)
-  }
+    setIsExpanded((prev) => !prev);
+    setCurrentPage(1);
+  };
 
   return (
     <section
@@ -105,52 +104,50 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
     >
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+        <div className="flex flex-col items-center md:flex-row md:items-center md:justify-between gap-6 mb-8">
           <div>
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-2">
+            <h2 className="text-3xl text-center md:text-right md:text-4xl lg:text-5xl font-bold text-slate-900 mb-2">
               نظرات و تجربیات دانش‌آموزان
             </h2>
-            <p className="text-sm text-slate-600 leading-6 max-w-2xl">
-              در این بخش می‌توانید بخشی از تجربه‌ واقعی دانش‌آموزان و داوطلبانی
-              را ببینید که با برنامه‌ریزی و مشاوره‌ی آقای حسینی همراه بوده‌اند.
-              هدف از انتشار این نظرات، کمک به انتخاب آگاهانه و شفاف شماست.
+            <p className="text-lgm-automd:text-xl lg:text-2xl  text-slate-600 leading-6 max-w-2xl">
+              نظرات دانش آموزان، گویای کیفیت مشاوره کنکور و تدریس ماست!
             </p>
           </div>
 
           {/* Summary & CTA */}
-          <div className="flex flex-col items-start md:items-end gap-2">
+          <div className="flex flex-col items-center md:items-end gap-2">
             {reviewsCount > 0 ? (
               <>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center text-yellow-500 text-lg">
-                    {"★".repeat(Math.round(averageRating || 5))}
+                  <div className="flex items-center text-yellow-500 text-lg md:text-xl">
+                    {'★'.repeat(Math.round(averageRating || 5))}
                   </div>
-                  <div className="text-sm text-slate-700">
-                    <span className="font-semibold">
+                  <div className="text-lg md:text-xl text-slate-700">
+                    <span className="font-semibol">
                       {averageRating.toFixed(1)}
                     </span>
                     <span className="mx-1 text-slate-400">/</span>
                     <span>۵</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500">
-                  بر اساس{" "}
+                <p className="text-s sm:text-md md:text-lg lg:text-xl text-slate-500">
+                  بر اساس{' '}
                   <span className="font-medium">{reviewsCount}</span> نظر
                   ثبت‌شده از دانش‌آموزان
                 </p>
               </>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-s sm:text-md md:text-lg lg:text-xl text-slate-500">
                 هنوز نظری ثبت نشده است. اولین نفری باشید که تجربه‌تان را ثبت
                 می‌کنید.
               </p>
             )}
 
-            <div className="flex flex-wrap gap-2 mt-1">
+            <div className="flex flex-wrap flex-row-reverse justify-center w-full gap-2 mt-1">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-medium shadow-sm"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-lg md:text-xl lg:text-2xl font-medium shadow-sm"
               >
                 ثبت تجربه شما
               </button>
@@ -159,9 +156,9 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                 <button
                   type="button"
                   onClick={handleToggleExpanded}
-                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs md:text-sm font-medium bg-white hover:bg-slate-50"
+                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700  text-lg md:text-xl font-medium bg-white hover:bg-slate-50"
                 >
-                  {isExpanded ? "بازگشت به نمایش اسلایدی" : "مشاهده همه نظرات"}
+                  {isExpanded ? 'بازگشت به نمایش اسلایدی' : 'مشاهده همه نظرات'}
                 </button>
               )}
             </div>
@@ -210,6 +207,8 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                     gap-4 md:gap-5
                     sm:grid-cols-2
                     lg:grid-cols-3
+                    w-full
+                    justify-center
                   "
                 >
                   {paginatedReviews.map((review) => (
@@ -229,8 +228,8 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                       className={`
                         px-3 py-1 rounded-md border text-slate-600
                         ${safeCurrentPage === 1
-                          ? "opacity-40 cursor-not-allowed"
-                          : "bg-white hover:bg-slate-50 border-slate-300"
+                          ? 'opacity-40 cursor-not-allowed'
+                          : 'bg-white hover:bg-slate-50 border-slate-300'
                         }
                       `}
                     >
@@ -238,11 +237,11 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                     </button>
 
                     <span className="px-2 text-slate-500">
-                      صفحه{" "}
+                      صفحه{' '}
                       <span className="font-semibold">
                         {safeCurrentPage}
-                      </span>{" "}
-                      از{" "}
+                      </span>{' '}
+                      از{' '}
                       <span className="font-semibold">
                         {totalPages}
                       </span>
@@ -259,8 +258,8 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                       className={`
                         px-3 py-1 rounded-md border text-slate-600
                         ${safeCurrentPage === totalPages
-                          ? "opacity-40 cursor-not-allowed"
-                          : "bg-white hover:bg-slate-50 border-slate-300"
+                          ? 'opacity-40 cursor-not-allowed'
+                          : 'bg-white hover:bg-slate-50 border-slate-300'
                         }
                       `}
                     >
@@ -303,5 +302,5 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
         )}
       </div>
     </section>
-  )
+  );
 }

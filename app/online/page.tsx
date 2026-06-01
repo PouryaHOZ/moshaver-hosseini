@@ -4,15 +4,12 @@ import Introduction from '../ui/page-sections/introduction';
 import Tops from '@/app/ui/page-sections/tops';
 import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import FAQ from '../ui/page-sections/faq';
-import ReviewsSection from '../ui/review-section';
+import ReviewsSection from '../ui/page-sections/reviews/review-section';
 // import BlogsSection from '../ui/page-sections/blogs-section';
 
 export const metadata = {
   title: 'بهترین مشاور کنکور آنلاین در سراسر کشور | مشاوره تلفنی',
-  description: 'بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور. برنامه‌ریزی شخصی، مشاوره آنلاین و تلفنی توسط دکتر حسینی. بدون محدودیت مکان، تضمینی بهترین رتبه را کسب کنید.',
-  alternates: {
-    canonical: 'https://moshaverhosseini.ir/online',
-  },
+  description: 'بهترین مشاور کنکور تجربی و ریاضی در سراسر کشور. برنامه‌ریزی شخصی، مشاوره آنلاین و تلفنی توسط دکتر حسینی. بدون محدودیت مکان، تضمینی بهترین رتبه را کسب کنید.'
 };
 
 export default function Main() {

@@ -1,6 +1,6 @@
-"use client"
+'use client';
 
-import { useState } from "react"
+import { useState } from 'react';
 
 type Props = {
   onClose: () => void
@@ -8,23 +8,23 @@ type Props = {
 }
 
 export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
-  const [fullName, setFullName] = useState("")
-  const [grade, setGrade] = useState("")
-  const [major, setMajor] = useState("")
-  const [admissionResult, setAdmissionResult] = useState("")
-  const [city, setCity] = useState("")
-  const [serviceType, setServiceType] = useState("مشاوره هفتگی")
-  const [rating, setRating] = useState(5)
-  const [message, setMessage] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [fullName, setFullName] = useState('');
+  const [grade, setGrade] = useState('');
+  const [major, setMajor] = useState('');
+  const [admissionResult, setAdmissionResult] = useState('');
+  const [city, setCity] = useState('');
+  const [serviceType, setServiceType] = useState('مشاوره هفتگی');
+  const [rating, setRating] = useState(5);
+  const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     if (!fullName || !grade || !major || !city || !serviceType || !message) {
-      return
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
     try {
       const payload = {
         fullName,
@@ -35,30 +35,30 @@ export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
         serviceType,
         rating,
         message,
-      }
-      console.log("review payload:", payload)
+      };
+      // console.log('review payload:', payload);
 
-      const res = await fetch("/api/reviews", {
-        method: "POST",
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
-      })
+      });
 
-      if (res.status == 500){
-        throw new Error("خطا در ثبت نظر. لطفاً دوباره تلاش کنید.");
+      if (res.status == 500) {
+        throw new Error('خطا در ثبت نظر. لطفاً دوباره تلاش کنید.');
       }
-      alert("نظر شما ثبت شد و بعد از تأیید در سایت نمایش داده می‌شود ✅")
-      onSubmitted?.()
-      onClose()
+      alert('نظر شما ثبت شد و بعد از تأیید در سایت نمایش داده می‌شود ✅');
+      onSubmitted?.();
+      onClose();
     } catch (error) {
-      console.error(error)
-      alert(error)
+      console.error(error);
+      alert(error);
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm">
@@ -91,7 +91,7 @@ export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
           </div>
 
           {/* پایه + رشته */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block mb-1 text-xs text-slate-600">
                 پایه *
@@ -145,8 +145,8 @@ export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
               >
                 <option>مشاوره هفتگی</option>
                 <option>جلسه برنامه‌ریزی</option>
-                <option>جلسه انگیزشی</option>
-                <option>وبینار / کارگاه</option>
+                <option>تدریس در آموزشگاه فیزیک و شیمی</option>
+                <option>تدریس خصوصی فیزیک و شیمی</option>
                 <option>سایر</option>
               </select>
             </div>
@@ -180,11 +180,11 @@ export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
                   type="button"
                   onClick={() => setRating(value)}
                   className={`px-2 py-1 rounded-lg border text-sm ${rating === value
-                      ? "bg-yellow-400/90 border-yellow-500 text-slate-800"
-                      : "bg-white border-slate-200 text-slate-600"
+                      ? 'bg-yellow-400/90 border-yellow-500 text-slate-800'
+                      : 'bg-white border-slate-200 text-slate-600'
                     }`}
                 >
-                  {"★".repeat(value)}
+                  {'★'.repeat(value)}
                 </button>
               ))}
             </div>
@@ -213,11 +213,11 @@ export default function ReviewFormModal({ onClose, onSubmitted }: Props) {
               disabled={isSubmitting}
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg disabled:opacity-60"
             >
-              {isSubmitting ? "در حال ارسال..." : "ثبت نظر"}
+              {isSubmitting ? 'در حال ارسال...' : 'ثبت نظر'}
             </button>
           </div>
         </form>
       </div>
     </div>
-  )
+  );
 }

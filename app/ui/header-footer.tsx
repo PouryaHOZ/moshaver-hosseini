@@ -55,7 +55,7 @@ export function Footer() {
                                 rel="noopener"
                                 title="لینک ایتا"
                                 target="_blank"
-                                href="https://web.eitaa.com/#@rah_sefid"
+                                href="https://eitaa.com/rah_sefid"
                                 className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all"
                             >
                                 <Image src={eitaaIcon} alt="ایتا دکتر حسینی" className="size-6 md:size-8" width={32} height={32} sizes="(max-width: 768px) 24px, 32px"/>

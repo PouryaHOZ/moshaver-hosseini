@@ -1,4 +1,4 @@
-import { query } from "@/app/lib/db";
+import { query } from '@/app/lib/db';
 
 export async function GET() {
   const result = await query(`ALTER TABLE reviews
@@ -8,7 +8,7 @@ export async function GET() {
   ADD COLUMN admin_decision_at TIMESTAMPTZ,               -- زمان تصمیم
   ADD COLUMN admin_decision_note TEXT;                    -- توضیح/یادداشت ادمین (اختیاری)
 `);
-  
+
   return Response.json({
     success: true,
     time: result,

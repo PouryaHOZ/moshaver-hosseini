@@ -1,5 +1,3 @@
-'use client';
-
 import { FadeIn, ZoomIn } from '../scroll-effector';
 import Image from 'next/image';
 import { BeakerIcon, CalculatorIcon, UsersIcon } from '@heroicons/react/24/outline';

@@ -35,7 +35,7 @@ const externalHtmlStringA = `{
     "longitude": 50.8675
   },
   "sameAs": [
-    "https://web.eitaa.com/#@rah_sefid",
+    "https://eitaa.com/rah_sefid",
     "https://divar.ir/v/AayFbVEb"
   ],
   "founder": {

@@ -17,7 +17,7 @@ export async function baleSendMessage(options: {
   reply_markup?: InlineKeyboardMarkup;
 }) {
   const url = `${BALE_API_URL}${BALE_BOT_TOKEN}/sendMessage`;
-  console.log(url)
+  // console.log(url);
 
   const res = await fetch(url, {
     method: 'POST',
@@ -34,7 +34,7 @@ export async function baleSendMessage(options: {
   return res.json(); // شامل message_id و...
 }
 
-async function baleCall(method: string, payload: any) {
+async function baleCall(method: string, payload: object) {
   const url = `${BALE_API_URL}${BALE_BOT_TOKEN}/${method}`;
   const res = await fetch(url, {
     method: 'POST',

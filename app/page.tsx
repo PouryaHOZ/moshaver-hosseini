@@ -5,14 +5,15 @@ import DecisionSection from './ui/home/decision-section';
 import Tops from './ui/page-sections/tops';
 import CTA from './ui/page-sections/cta';
 import FAQ from './ui/page-sections/faq';
-import ReviewsSection from './ui/review-section';
+import ReviewsSection from './ui/page-sections/reviews/review-section';
+import { Suspense } from 'react';
 
 export default function Main() {
     return (<>
       <PageSectionsNav mode="home"/>
       <Introduction mode="home"/>
       <DecisionSection />
-      <ReviewsSection />
+      <Suspense><ReviewsSection /></Suspense>
       <Tops mode='home'/>
       <CTA mode="home"/>
       {/* <BlogsSection mode='home'/> */}

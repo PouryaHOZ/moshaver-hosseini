@@ -239,7 +239,7 @@ const EitaaButton = memo(function EitaaButton({ borderColor, hoverGradient }: Ei
       className={`group relative size-20 md:size-24 rounded-full bg-white overflow-clip border-4 ${borderColor} shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 animate-[pulse-glow_3s_ease-in-out_infinite]`}
       title="لینک ایتا"
       target="_blank"
-      href="https://web.eitaa.com/#@rah_sefid"
+      href="https://eitaa.com/rah_sefid"
     >
       <div className={`absolute inset-0 bg-linear-to-br ${hoverGradient} opacity-0 group-hover:opacity-20 transition-opacity`} />
       <Image
@@ -283,7 +283,7 @@ interface SecondaryButtonProps {
 const SecondaryButton = memo(function SecondaryButton({ text, borderColor, textColor, hoverBg }: SecondaryButtonProps) {
   return (
     <Link
-      href="https://web.eitaa.com/#@rah_sefid"
+      href="https://eitaa.com/rah_sefid"
       target="_blank"
       className={`${textColor} font-bold border-2 ${borderColor} rounded-full text-base sm:text-lg md:text-xl lg:text-2xl px-6 sm:px-8 py-3 sm:py-4 mt-2 ${hoverBg} transition-colors`}
     >

@@ -22,10 +22,7 @@ export const metadata: Metadata = {
     title: 'تماس با دکتر حسینی | رزرو مشاوره و تدریس کنکور',
     description: 'جهت دریافت وقت مشاوره حضوری یا تلفنی و ثبت‌نام در کلاس‌های فیزیک و شیمی دکتر حسینی با شماره 09931434970 تماس بگیرید.',
     url: 'https://moshaverhosseini.ir/contactus',
-  },
-  alternates: {
-    canonical: '/contactus',
-  },
+  }
 };
 
 export default function ContactUs() {
@@ -135,7 +132,7 @@ export default function ContactUs() {
                                     rel="noopener"
                                     title="کانال ایتا"
                                     target="_blank"
-                                    href="https://web.eitaa.com/#@rah_sefid"
+                                    href="https://eitaa.com/rah_sefid"
                                     className="group card-modern p-6 hover:scale-110 transition-transform"
                                 >
                                     <div className="flex flex-col items-center gap-2">

@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
     if (error instanceof Error) {
       errorMessage = error.message;
     }
-    // console.error('Error fetching comments:', error);
+    console.error('Error fetching comments:', error);
     return NextResponse.json({ message: errorMessage }, { status: 500 });
   }
 }
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
 
     if (!response.ok) {
       const errorData = await response.json();
-      // console.error('Error posting comment to Strapi:', errorData);
+      console.error('Error posting comment to Strapi:', errorData);
       return NextResponse.json({ message: 'Failed to post comment', details: errorData }, { status: response.status });
     }
 
@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
     if (error instanceof Error) {
       errorMessage = error.message;
     }
-    // console.error('Error in POST /api/comments:', error);
+    console.error('Error in POST /api/comments:', error);
     return NextResponse.json({ message: errorMessage }, { status: 500 });
   }
 }

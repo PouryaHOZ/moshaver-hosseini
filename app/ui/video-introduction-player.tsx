@@ -23,7 +23,7 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
                         setIsPlaying(true);
                         document.removeEventListener('click', attemptPlay);
                     } catch (error) {
-                        console.log('Playback prevented:', error);
+                        console.error('Playback prevented:', error);
                     }
                 }
             }
@@ -78,7 +78,7 @@ export default function VideoIntroductionPlayer({ ariaLabel }: VideoIntroduction
                         sizes="(max-width: 768px) 100vw, 640px"
                         priority
                         placeholder="blur"
-                        quality={90}
+                        quality={75}
                     />
 
                     {/* Play Button Overlay */}

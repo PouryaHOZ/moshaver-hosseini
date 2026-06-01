@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+// import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import CanonicalUrl from './ui/canonical-url';
 import Schema from './ui/schema';
 import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
-import { Analytics } from '@vercel/analytics/react';
-import Script from 'next/script';
+// import { Analytics } from '@vercel/analytics/react';
+// import Script from 'next/script';
 import PopupEitaa from './ui/popup';
 
 export const metadata: Metadata = {
@@ -44,9 +44,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://moshaverhosseini.ir'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'fa_IR',
@@ -108,7 +105,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
-        <link rel="preconnect" href="https://www.transparenttextures.com" />
+        {/* <link rel="preconnect" href="https://www.transparenttextures.com" /> */}
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <script
@@ -141,9 +138,9 @@ export default function RootLayout({
         </div>
         <Footer />
         {/* Vercel Analytics and Speed Insights are optimized by Vercel */}
-        <Analytics />
-        <SpeedInsights />
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        {/* <Analytics /> */}
+        {/* <SpeedInsights /> */}
+        {/* <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -151,7 +148,7 @@ export default function RootLayout({
                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             })(window, document, "clarity", "script", "uxyf3b96z5");
           `}
-        </Script>
+        </Script> */}
       </body>
     </html>
   );

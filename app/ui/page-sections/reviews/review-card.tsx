@@ -1,15 +1,14 @@
-import type { Review } from "../lib/placeholder"
+import type { Review } from '../../../lib/placeholder';
 
 function formatReviewDate(createdAt: string | Date) {
   const date =
-    createdAt instanceof Date ? createdAt : new Date(createdAt)
+    createdAt instanceof Date ? createdAt : new Date(createdAt);
 
-  // نمایش ساده و قابل‌خواندن برای کاربر (می‌توانی بعداً شمسی‌سازی/لوکالایز کنی)
-  return date.toLocaleDateString("fa-IR", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-  })
+  return date.toLocaleDateString('fa-IR', {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+  });
 }
 
 export default function ReviewCard({ review }: { review: Review }) {
@@ -23,14 +22,14 @@ export default function ReviewCard({ review }: { review: Review }) {
         <div>
           {/* نام دانش‌آموز */}
           <h3
-            className="text-sm font-semibold text-slate-800"
+            className="text-sm md:text-md lg:text-lg font-semibold text-slate-800"
             itemProp="author"
           >
             {review.fullName}
           </h3>
 
           {/* پایه / رشته / شهر / نوع خدمت */}
-          <div className="mt-1 text-xs text-slate-500 space-x-1 rtl:space-x-reverse">
+          <div className="mt-1 text-xs md:text-sm lg:text-md text-slate-500 space-x-1 rtl:space-x-reverse">
             {review.grade && <span>{review.grade}</span>}
 
             {review.major && (
@@ -57,7 +56,7 @@ export default function ReviewCard({ review }: { review: Review }) {
 
           {/* قبولی (اختیاری) */}
           {review.admissionResult && (
-            <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
+            <div className="mt-1 inline-flex items-center gap-1 text-xs md:text-sm lg:text-md text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
               <span className="text-[10px]">🎓</span>
               <span>قبولی: {review.admissionResult}</span>
             </div>
@@ -71,11 +70,11 @@ export default function ReviewCard({ review }: { review: Review }) {
           itemScope
           itemType="https://schema.org/Rating"
         >
-          <span className="text-xs text-slate-500">
+          <span className="text-xs md:text-sm lg:text-md text-slate-500">
             {review.rating}
           </span>
-          <span className="text-yellow-500 text-sm">
-            {"★".repeat(Math.round(review.rating))}
+          <span className="text-yellow-500 text-sm md:text-md lg:text-lg">
+            {'★'.repeat(Math.round(review.rating))}
           </span>
           <meta
             itemProp="ratingValue"
@@ -87,16 +86,16 @@ export default function ReviewCard({ review }: { review: Review }) {
 
       {/* متن نظر */}
       <p
-        className="text-sm text-slate-700 leading-6 text-wrap w-64"
+        className="text-sm md:text-md lg:text-lg text-slate-700 leading-6 text-wrap w-64"
         itemProp="reviewBody"
       >
         {review.message}
       </p>
 
       {/* تاریخ */}
-      <footer className="mt-3 text-xs text-slate-400 flex items-center justify-between">
+      <footer className="mt-3 text-xs md:text-sm lg:text-md text-slate-400 flex items-center justify-between">
         <span>{formatReviewDate(review.createdAt)}</span>
       </footer>
     </article>
-  )
+  );
 }

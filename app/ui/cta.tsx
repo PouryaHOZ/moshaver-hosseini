@@ -135,7 +135,7 @@ export default function CTA() {
                     rel="noopener"
                     title="کانال ایتا"
                     target="_blank"
-                    href="https://web.eitaa.com/#@rah_sefid"
+                    href="https://eitaa.com/rah_sefid"
                     className='
                         rounded-full p-3 md:p-4
                         backdrop-blur-lg bg-white/70 md:bg-white/80

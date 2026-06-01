@@ -1,5 +1,3 @@
-'use client';
-
 import { UserCircleIcon } from '@heroicons/react/24/outline';
 import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 import { memo } from 'react';
@@ -159,8 +157,8 @@ interface TopsProps {
 export default function Tops({ id = 'success-stories', mode = 'home' }: TopsProps) {
   const theme = MODE_THEMES[mode];
   const textureClass = theme.showTexture
-  ? "bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
-  : "";
+  ? 'bg-[url(\'https://www.transparenttextures.com/patterns/cubes.png\')]'
+  : '';
 
   return (
     <section
