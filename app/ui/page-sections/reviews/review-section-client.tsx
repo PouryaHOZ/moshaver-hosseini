@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { useMemo, useState, useEffect, useRef } from 'react';
 import ReviewCard from './review-card';
 import ReviewFormModal from './review-form';
