@@ -1,6 +1,4 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
+import BreadcrumbSchema from "./breadcrumb-schema";
 
 const externalHtmlStringA = `{
   "@context": "https://schema.org",
@@ -56,46 +54,7 @@ const externalHtmlStringA = `{
     ],
     "knowsAbout": ["مشاوره کنکور", "برنامه ریزی درسی", "تدریس فیزیک", "تدریس شیمی"],
     "image": "https://moshaverhosseini.ir/img/profile.webp"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "125",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "محمدجواد بزرگیان" },
-      "reviewBody": "رتبه برتر مهندسی برق دانشگاه تهران - با تشکر از راهنمایی‌های دقیق دکتر حسینی",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "آرمان رفیعی" },
-      "reviewBody": "قبولی پزشکی دانشگاه علوم پزشکی اراک - برنامه ریزی شخصی ایشان بی نظیر است",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "محمد جمشیدی" },
-      "reviewBody": "قبولی پزشکی دانشگاه علوم پزشکی اراک - تدریس فیزیک و شیمی فوق العاده مفهومی",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "ساجده ملاحسینی" },
-      "reviewBody": "قبولی مهندسی شیمی دانشگاه قم - آموزش‌های عالی در دروس اختصاصی",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "دینا شیرازی" },
-      "reviewBody": "قبولی هوشبری دانشگاه علوم پزشکی شهید بهشتی - بهترین مشاور برای مدیریت استرس کنکور",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-    }
-  ]
+  }
 }`;
 
 const websiteSchema = `{
@@ -113,7 +72,7 @@ const serviceSchema = `{
   "name": "خدمات آموزشی و مشاوره دکتر حسینی",
   "description": "ارائه برنامه ریزی درسی شخصی، مشاوره تحصیلی و انگیزشی، و تدریس خصوصی فیزیک و شیمی (تستی و تشریحی) برای مقاطع دهم تا دوازدهم و داوطلبان کنکور.",
   "provider": {
-    "@id": "https://moshaverhosseini.ir/#person"
+    "@id": "https://moshaverhosseini.ir/#organization"
   },
   "areaServed": [
     {
@@ -181,45 +140,7 @@ const serviceSchema = `{
   }
 }`;
 
-const breadcrumbSchema = (pathname: string) => {
-  const pathSegments = pathname.split('/').filter(segment => segment !== '');
-  const itemListElement = [
-    {
-      '@type': 'ListItem',
-      'position': 1,
-      'name': 'صفحه اصلی',
-      'item': 'https://moshaverhosseini.ir/'
-    }
-  ];
-
-  let currentPath = 'https://moshaverhosseini.ir';
-  const segmentNames: { [key: string]: string } = {
-    'qom': 'مشاور کنکور قم',
-    'online': 'مشاور کنکور تجربی و ریاضی',
-    'teaching': 'تدریس فیزیک و شیمی قم',
-    'blog': 'وبلاگ',
-    'contactus': 'تماس با ما'
-  };
-
-  pathSegments.forEach((segment, index) => {
-    currentPath += `/${segment}`;
-    itemListElement.push({
-      '@type': 'ListItem',
-      'position': index + 2,
-      'name': segmentNames[segment] || decodeURIComponent(segment),
-      'item': currentPath
-    });
-  });
-
-  return `{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": ${JSON.stringify(itemListElement)}
-  }`;
-};
-
 export default function Schema() {
-  const pathname = usePathname();
     return (<>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: externalHtmlStringA }}
@@ -230,47 +151,6 @@ export default function Schema() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serviceSchema }}
       />
-      <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: breadcrumbSchema(pathname) }}
-      />
-      {pathname === '/qom' && (
-        <script type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: `{
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "مشاور کنکور دکتر حسینی (قم)",
-            "image": "https://moshaverhosseini.ir/img/profile.webp",
-            "@id": "https://moshaverhosseini.ir/qom#localbusiness",
-            "url": "https://moshaverhosseini.ir/qom",
-            "telephone": "+989931434970",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "بلوار عراقی، شهر پزشکان",
-              "addressLocality": "قم",
-              "addressRegion": "Qom",
-              "addressCountry": "IR"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": 34.6178,
-              "longitude": 50.8675
-            },
-            "openingHoursSpecification": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": [
-                "Saturday",
-                "Sunday",
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday"
-              ],
-              "opens": "08:00",
-              "closes": "21:00"
-            }
-          }` }}
-        />
-      )}
-      {/* Removed global FAQ schema as it's now handled by individual pages */}
+      <BreadcrumbSchema/>
     </>);
 }

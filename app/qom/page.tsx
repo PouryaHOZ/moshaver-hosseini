@@ -5,6 +5,7 @@ import Tops from '../ui/page-sections/tops';
 import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import FAQ from '../ui/page-sections/faq';
 import ReviewsSection from '../ui/page-sections/reviews/review-section';
+import QomSchema from '../ui/qom-schema';
 //import BlogsSection from '../ui/page-sections/blogs-section';
 
 export const metadata = {
@@ -14,10 +15,11 @@ export const metadata = {
 
 export default function Main() {
   return (<>
-    <PageSectionsNav mode="qom"/>
+    <QomSchema />
+    <PageSectionsNav mode="qom" />
     <Introduction mode="qom" />
     <WhatDoWeDo mode='qom' />
-          <ReviewsSection />
+    <ReviewsSection />
     <Tops mode='qom' />
     <CTA mode="qom" />
     {/* <BlogsSection mode="online"/> */}

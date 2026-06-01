@@ -31,17 +31,48 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
     };
   }, [reviews]);
 
-  const aggregateRatingJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    itemReviewed: {
-      '@type': 'Service',
-      name: 'مشاوره تحصیلی آقای حسینی',
-    },
-    ratingValue: averageRating || 5,
-    bestRating: 5,
-    ratingCount: reviewsCount || 1,
-  };
+  // ساخت JSON-LD شامل AggregateRating و تمام نظرات
+  const reviewsJsonLd = useMemo(() => {
+    if (reviewsCount === 0) return null;
+
+    const reviewItems = reviews.map((review) => ({
+      '@type': 'Review' as const,
+      itemReviewed: {
+        '@id': 'https://moshaverhosseini.ir/#organization',
+      },
+      author: {
+        '@type': 'Person' as const,
+        name: review.fullName,
+      },
+      reviewBody: review.message,
+      reviewRating: {
+        '@type': 'Rating' as const,
+        ratingValue: String(review.rating),
+        bestRating: '5',
+        worstRating: '1',
+      },
+      ...(review.createdAt && {
+        datePublished: new Date(review.createdAt).toISOString(),
+      }),
+    }));
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AggregateRating',
+          itemReviewed: {
+            '@id': 'https://moshaverhosseini.ir/#organization',
+          },
+          ratingValue: String(averageRating || 5),
+          bestRating: '5',
+          worstRating: '1',
+          ratingCount: String(reviewsCount),
+        },
+        ...reviewItems,
+      ],
+    };
+  }, [reviews, averageRating, reviewsCount]);
 
   // برای loop نرم‌تر در حالت اسلایدر
   const loopedReviews =
@@ -283,12 +314,12 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
           مرتبط با خدمات مشاوره بوده و پس از بررسی، تأیید شده باشند.
         </p>
 
-        {/* JSON-LD برای AggregateRating */}
-        {reviewsCount > 0 && (
+        {/* JSON-LD برای AggregateRating + تمام نظرات */}
+        {reviewsJsonLd && (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(aggregateRatingJsonLd),
+              __html: JSON.stringify(reviewsJsonLd),
             }}
           />
         )}

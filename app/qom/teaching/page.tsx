@@ -8,6 +8,7 @@ import Tops from '@/app/ui/page-sections/tops';
 import FAQ from '@/app/ui/page-sections/faq';
 import CTA from '@/app/ui/page-sections/cta';
 import ReviewsSection from '@/app/ui/page-sections/reviews/review-section';
+import QomSchema from '@/app/ui/qom-schema';
 
 export const metadata = {
     title: 'تدریس فیزیک و شیمی نهایی و کنکور در قم | دکتر حسینی',
@@ -16,16 +17,15 @@ export const metadata = {
 };
 
 export default function TeachingPage() {
-    return (
-        <>
-            <PageSectionsNav mode="qomTeaching"/>
-            <Introduction mode="qomTeaching" />
-            <WhatDoWeDo mode='qomTeaching' />
-                  <ReviewsSection />
-            <Tops mode='qomTeaching'/>
-            <CTA mode="qomTeaching" />
-            {/* <BlogsSection mode="qomTeaching" /> */}
-            <FAQ mode='qomTeaching' />
-        </>
-    );
+    return (<>
+        <QomSchema />
+        <PageSectionsNav mode="qomTeaching" />
+        <Introduction mode="qomTeaching" />
+        <WhatDoWeDo mode='qomTeaching' />
+        <ReviewsSection />
+        <Tops mode='qomTeaching' />
+        <CTA mode="qomTeaching" />
+        {/* <BlogsSection mode="qomTeaching" /> */}
+        <FAQ mode='qomTeaching' />
+    </>);
 }

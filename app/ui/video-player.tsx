@@ -5,7 +5,7 @@ import 'video.js/dist/video-js.css';
 
 import Player from 'video.js/dist/types/player';
 
-const VideoPlayer = ({ options, onReady, className }:{ options: object, onReady?:(player: Player)=>void, className?: string }) => {
+export default function VideoPlayer({ options, onReady, className }: { options: object, onReady?: (player: Player) => void, className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<Player | null>(null);
 
@@ -31,5 +31,3 @@ const VideoPlayer = ({ options, onReady, className }:{ options: object, onReady?
     </div>
   );
 };
-
-export default VideoPlayer;
