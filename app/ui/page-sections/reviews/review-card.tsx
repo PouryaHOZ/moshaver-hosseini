@@ -86,7 +86,7 @@ export default function ReviewCard({ review }: { review: Review }) {
 
       {/* متن نظر */}
       <p
-        className="text-sm md:text-md lg:text-lg text-slate-700 leading-6 text-wrap w-64"
+        className="text-sm md:text-md lg:text-lg whitespace-pre-line text-slate-700 leading-6 text-wrap w-64"
         itemProp="reviewBody"
       >
         {review.message}
