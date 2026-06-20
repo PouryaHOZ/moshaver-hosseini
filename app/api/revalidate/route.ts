@@ -26,3 +26,4 @@
 //     return NextResponse.json({ message: 'Error revalidating', error: err }, { status: 500 });
 //   }
 // }
+export {};

@@ -14,3 +14,4 @@
 //     time: result,
 //   });
 // }
+export {};

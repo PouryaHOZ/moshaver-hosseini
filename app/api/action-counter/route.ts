@@ -13,3 +13,4 @@
 //         NextResponse.json({ error: `Couldn't update userActions ${error}` });
 //     }
 // }
+export {};

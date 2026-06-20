@@ -55,3 +55,4 @@
 //   // سایر نوع آپدیت‌ها فعلاً نادیده گرفته شود
 //   return new Response('ignored');
 // }
+export {};

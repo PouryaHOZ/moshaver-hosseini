@@ -115,3 +115,4 @@
 //     return NextResponse.json({ message: errorMessage }, { status: 500 });
 //   }
 // }
+export {};
