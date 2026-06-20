@@ -31,12 +31,12 @@
     "@eslint/compat": "^2.1.0",
     "@eslint/js": "^9.39.4",
     "@next/eslint-plugin-next": "^16.2.6",
-    "@types/node": "^22.15.21",
+    "@types/node": "^22.19.18",
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@typescript-eslint/eslint-plugin": "^8.58.1",
-    "@typescript-eslint/parser": "^8.58.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.3",
+    "@typescript-eslint/parser": "^8.59.3",
     "cross-env": "^10.1.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.6",
@@ -47,7 +47,7 @@
     "postcss": "^8.5.14",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.1",
+    "typescript-eslint": "^8.59.3",
     "video.js": "^8.23.7"
   }
 }
