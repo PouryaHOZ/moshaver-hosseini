@@ -10,7 +10,6 @@ import ClientCtaWrapper from './ui/client-cta-wrapper';
 // import { Analytics } from '@vercel/analytics/react';
 // import Script from 'next/script';
 import PopupEitaa from './ui/popup';
-import SkipToContent from './ui/components/SkipToContent';
 
 export const metadata: Metadata = {
   title: {
@@ -45,9 +44,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://moshaverhosseini.ir'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'fa_IR',
@@ -109,18 +105,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
-        {/* Phase 3: Mobile Browser Optimization - Theme Color */}
-        <meta name="theme-color" content="#f59e0b" />
-        <meta name="msapplication-TileColor" content="#f59e0b" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* <link rel="preconnect" href="https://www.transparenttextures.com" /> */}
-        {/* Phase 1 LCP Optimization: Preload hero image for Largest Contentful Paint */}
-        <link
-          rel="preload"
-          href="/img/introduction-image.webp"
-          as="image"
-          type="image/webp"
-        />
         <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
         <meta name="apple-mobile-web-app-title" content="مشاوره حسینی" />
         <script
@@ -145,11 +130,10 @@ export default function RootLayout({
         <Schema />
       </head>
       <body className={`${iranSans.variable} ${Morvarid.variable} ${Elham.variable} font-elham antialiased min-h-screen`}>
-        <SkipToContent />
         <PopupEitaa />
         <Header />
         <ClientCtaWrapper />
-        <div id="main-content" className='pt-20'>
+        <div className='pt-20'>
           {children}
         </div>
         <Footer />

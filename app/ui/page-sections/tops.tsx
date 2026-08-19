@@ -146,7 +146,7 @@ const STUDENT_CATEGORIES: readonly StudentCategory[] = [
     title: 'قبولی‌های رشته تجربی',
     subtitle: 'دانشجویان ممتاز در رشته‌های پزشکی، دندانپزشکی، داروسازی و علوم پایه',
     students: TAJROBI_STUDENTS,
-    initialVisible: undefined, // Show all
+    initialVisible: 7, // Show 7 initially, rest can be expanded
   },
   {
     id: 'riyazi',
@@ -300,8 +300,8 @@ export default function Tops({ id = 'success-stories', mode = 'home' }: TopsProp
   const theme = MODE_THEMES[mode];
   // Phase 3: Replaced external texture URL with CSS pattern to eliminate DNS lookup
   const textureClass = theme.showTexture
-    ? 'bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[length:20px_20px]'
-    : '';
+    ? //'bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[length:20px_20px]'
+    '' : '';
 
   return (
     <section
