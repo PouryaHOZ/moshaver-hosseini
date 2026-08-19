@@ -22,7 +22,10 @@ export const metadata: Metadata = {
     title: 'تماس با دکتر حسینی | رزرو مشاوره و تدریس کنکور',
     description: 'جهت دریافت وقت مشاوره حضوری یا تلفنی و ثبت‌نام در کلاس‌های فیزیک و شیمی دکتر حسینی با شماره 09931434970 تماس بگیرید.',
     url: 'https://moshaverhosseini.ir/contactus',
-  }
+  },
+  alternates: {
+    canonical: '/contactus',
+  },
 };
 
 export default function ContactUs() {

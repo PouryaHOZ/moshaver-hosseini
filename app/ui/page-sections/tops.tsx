@@ -1,6 +1,8 @@
-import { UserCircleIcon } from '@heroicons/react/24/outline';
+'use client';
+
+import { UserCircleIcon, ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
-import { memo } from 'react';
+import { memo, useState, useCallback } from 'react';
 
 // ============================================================================
 // Types
@@ -16,6 +18,15 @@ interface Student {
   readonly name: string;
   readonly avatar: AvatarIcon;
   readonly acceptance: string;
+  readonly category?: string;
+}
+
+interface StudentCategory {
+  readonly id: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly students: readonly Student[];
+  readonly initialVisible?: number;
 }
 
 interface ModeTheme {
@@ -82,23 +93,75 @@ const MODE_THEMES: Record<TopsMode, ModeTheme> = {
 } as const;
 
 // ============================================================================
-// Student Data
+// Student Data by Category
 // ============================================================================
 
-const STUDENTS: readonly Student[] = [
-  { name: 'ریحانه محمدی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی شیراز' },
-  { name: 'سهیل سهیلی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی سنندج' },
-  { name: 'فاطمه رضایی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی اراک' },
-  { name: 'سید ارحام طباطبایی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی رشت' },
-  { name: 'زهرا مرادی', avatar: UserCircleIcon, acceptance: 'داروسازی آزاد تهران' },
-  { name: 'محمدطاها رازقی', avatar: UserCircleIcon, acceptance: 'پزشکی بقیه الله تهران' },
-  { name: 'ماهان بیغال', avatar: UserCircleIcon, acceptance: 'پزشکی ساری' },
-  { name: 'علی نوروزی', avatar: UserCircleIcon, acceptance: 'پزشکی کرمان' },
-  { name: 'آرمان رفیعی', avatar: UserCircleIcon, acceptance: 'پزشکی اراک' },
-  { name: 'دینا شیرازی', avatar: UserCircleIcon, acceptance: 'هوشبری دانشگاه شهید بهشتی' },
-  { name: 'محمد جمشیدی', avatar: UserCircleIcon, acceptance: 'پزشکی دانشگاه اراک' },
-  { name: 'ساجده ملاحسینی', avatar: UserCircleIcon, acceptance: 'مهندسی شیمی دانشگاه قم' },
-  { name: 'محمدجواد بزرگیان', avatar: UserCircleIcon, acceptance: 'مهندسی برق دانشگاه تهران' },
+// تجربی (Experimental Sciences) - Displayed at top, all visible
+const TAJROBI_STUDENTS: readonly Student[] = [
+  { name: 'آریان حدادی', avatar: UserCircleIcon, acceptance: 'پزشکی اهواز', category: 'tajrobi' },
+  { name: 'محیا صادقی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی قم', category: 'tajrobi' },
+  { name: 'فاطمه طهماسبی', avatar: UserCircleIcon, acceptance: 'پزشکی شهید بهشتی تهران', category: 'tajrobi' },
+  { name: 'آیدا قاسمی', avatar: UserCircleIcon, acceptance: 'داروسازی اصفهان', category: 'tajrobi' },
+  { name: 'میترا ابوالحسنی', avatar: UserCircleIcon, acceptance: 'پزشکی اراک', category: 'tajrobi' },
+  { name: 'امیرحسین یزدانی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی شیراز', category: 'tajrobi' },
+  { name: 'مهدی شاکری', avatar: UserCircleIcon, acceptance: 'دندانپزشکی اصفهان', category: 'tajrobi' },
+  { name: 'فاطمه انصاری', avatar: UserCircleIcon, acceptance: 'پزشکی قزوین', category: 'tajrobi' },
+  { name: 'محمد حیدری', avatar: UserCircleIcon, acceptance: 'پزشکی البرز', category: 'tajrobi' },
+  { name: 'زهرا سالاری', avatar: UserCircleIcon, acceptance: 'داروسازی تهران', category: 'tajrobi' },
+  // Older Acceptance
+  { name: 'ریحانه محمدی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی شیراز', category: 'tajrobi' },
+  { name: 'سهیل سهیلی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی سنندج', category: 'tajrobi' },
+  { name: 'فاطمه رضایی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی اراک', category: 'tajrobi' },
+  { name: 'سید ارحام طباطبایی', avatar: UserCircleIcon, acceptance: 'دندانپزشکی رشت', category: 'tajrobi' },
+  { name: 'زهرا مرادی', avatar: UserCircleIcon, acceptance: 'داروسازی آزاد تهران', category: 'tajrobi' },
+  { name: 'محمدطاها رازقی', avatar: UserCircleIcon, acceptance: 'پزشکی بقیه الله تهران', category: 'tajrobi' },
+  { name: 'ماهان بیغال', avatar: UserCircleIcon, acceptance: 'پزشکی ساری', category: 'tajrobi' },
+  { name: 'علی نوروزی', avatar: UserCircleIcon, acceptance: 'پزشکی کرمان', category: 'tajrobi' },
+  { name: 'آرمان رفیعی', avatar: UserCircleIcon, acceptance: 'پزشکی اراک', category: 'tajrobi' },
+  { name: 'دینا شیرازی', avatar: UserCircleIcon, acceptance: 'هوشبری دانشگاه شهید بهشتی', category: 'tajrobi' },
+  { name: 'محمد جمشیدی', avatar: UserCircleIcon, acceptance: 'پزشکی دانشگاه اراک', category: 'tajrobi' },
+  { name: 'ساجده ملاحسینی', avatar: UserCircleIcon, acceptance: 'مهندسی شیمی دانشگاه قم', category: 'tajrobi' },
+  { name: 'محمدجواد بزرگیان', avatar: UserCircleIcon, acceptance: 'مهندسی برق دانشگاه تهران', category: 'tajrobi' },
+] as const;
+
+// ریاضی (Mathematics) - Show more functionality
+const RIYAZI_STUDENTS: readonly Student[] = [
+  { name: 'محمد حسین مجیدیان', avatar: UserCircleIcon, acceptance: 'مهندسی کامپیوتر دانشگاه صنعتی شریف تهران', category: 'riyazi' },
+  { name: 'سینا صالحی', avatar: UserCircleIcon, acceptance: 'مهندسی برق صنعتی شریف', category: 'riyazi' },
+  { name: 'معصومه علیزاده', avatar: UserCircleIcon, acceptance: 'مهندسی کامپیوتر اصفهان', category: 'riyazi' },
+] as const;
+
+// انسانی (Humanities) - Show more functionality
+const ENSANI_STUDENTS: readonly Student[] = [
+  { name: 'مهدیه رضایی', avatar: UserCircleIcon, acceptance: 'روانشناسی دانشگاه تهران', category: 'ensani' },
+  { name: 'فاطمه جابری', avatar: UserCircleIcon, acceptance: 'حقوق دانشگاه شهید بهشتی تهران', category: 'ensani' },
+  { name: 'امیر رضا خادم', avatar: UserCircleIcon, acceptance: 'حقوق دانشگاه تهران', category: 'ensani' },
+  { name: 'حسین یکتا نژاد', avatar: UserCircleIcon, acceptance: 'فرهنگیان تهران', category: 'ensani' },
+] as const;
+
+// Category configurations
+const STUDENT_CATEGORIES: readonly StudentCategory[] = [
+  {
+    id: 'tajrobi',
+    title: 'قبولی‌های رشته تجربی',
+    subtitle: 'دانشجویان ممتاز در رشته‌های پزشکی، دندانپزشکی، داروسازی و علوم پایه',
+    students: TAJROBI_STUDENTS,
+    initialVisible: undefined, // Show all
+  },
+  {
+    id: 'riyazi',
+    title: 'قبولی‌های رشته ریاضی',
+    subtitle: 'دانشجویان ممتاز در رشته‌های مهندسی و علوم ریاضی',
+    students: RIYAZI_STUDENTS,
+    initialVisible: 1, // Show only 1 initially
+  },
+  {
+    id: 'ensani',
+    title: 'قبولی‌های رشته انسانی',
+    subtitle: 'دانشجویان ممتاز در رشته‌های حقوق، روانشناسی و علوم انسانی',
+    students: ENSANI_STUDENTS,
+    initialVisible: 1, // Show only 1 initially
+  },
 ] as const;
 
 // ============================================================================
@@ -144,6 +207,85 @@ const TopElement = memo(function TopElement({ student, theme }: TopElementProps)
 });
 
 // ============================================================================
+// Expandable Category Section Component
+// ============================================================================
+
+interface CategorySectionProps {
+  category: StudentCategory;
+  theme: ModeTheme;
+  isLastCategory: boolean;
+}
+
+function CategorySection({ category, theme, isLastCategory }: CategorySectionProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const hasMoreButton = category.initialVisible !== undefined && category.students.length > category.initialVisible!;
+  const visibleCount = isExpanded ? category.students.length : (category.initialVisible ?? category.students.length);
+  const visibleStudents = category.students.slice(0, visibleCount);
+  const hiddenCount = category.students.length - visibleCount;
+
+  const handleToggleExpand = useCallback(() => {
+    setIsExpanded(prev => !prev);
+  }, []);
+
+  return (
+    <div className={`w-full max-w-6xl mx-auto ${!isLastCategory ? 'mb-12 md:mb-16' : ''}`}>
+      {/* Category Header */}
+      <div className="text-center mb-8">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3">
+          {category.title}
+        </h3>
+        <p className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
+          {category.subtitle}
+        </p>
+        <div className={`w-20 h-1 bg-linear-to-r ${theme.dividerGradient} mx-auto rounded-full mt-4`} />
+      </div>
+
+      {/* Students Grid */}
+      <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center px-4">
+        {visibleStudents.map((student) => (
+          <TopElement
+            key={`${category.id}-${student.name}`}
+            student={student}
+            theme={theme}
+          />
+        ))}
+      </div>
+
+      {/* Show More/Less Button */}
+      {hasMoreButton && (
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={handleToggleExpand}
+            className="
+              group flex items-center gap-2 px-8 py-3
+              bg-gradient-to-r from-emerald-500 to-teal-600
+              hover:from-emerald-600 hover:to-teal-700
+              text-white font-semibold rounded-full
+              shadow-lg hover:shadow-xl
+              transform hover:-translate-y-0.5
+              transition-all duration-300
+              focus:outline-none focus:ring-4 focus:ring-emerald-300
+              active:translate-y-0
+            "
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? `بستن لیست ${category.title}` : `نمایش تمام ${category.title}`}
+          >
+            <span className="text-sm sm:text-base">
+              {isExpanded ? 'نمایش کمتر' : `نمایش بیشتر (${hiddenCount} نفر دیگر)`}
+            </span>
+            {isExpanded ? (
+              <ChevronUpIcon className="size-5 group-hover:animate-bounce" />
+            ) : (
+              <ChevronDownIcon className="size-5 group-hover:animate-bounce" />
+            )}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
 // Main Component
 // ============================================================================
 
@@ -156,9 +298,10 @@ interface TopsProps {
 
 export default function Tops({ id = 'success-stories', mode = 'home' }: TopsProps) {
   const theme = MODE_THEMES[mode];
+  // Phase 3: Replaced external texture URL with CSS pattern to eliminate DNS lookup
   const textureClass = theme.showTexture
-  ? 'bg-[url(\'https://www.transparenttextures.com/patterns/cubes.png\')]'
-  : '';
+    ? 'bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[length:20px_20px]'
+    : '';
 
   return (
     <section
@@ -170,7 +313,7 @@ export default function Tops({ id = 'success-stories', mode = 'home' }: TopsProp
         border-b-4 ${theme.borderClass}
       `}
     >
-      {/* Header */}
+      {/* Main Header */}
       <header className="text-center px-4">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">
           {theme.title}
@@ -181,16 +324,15 @@ export default function Tops({ id = 'success-stories', mode = 'home' }: TopsProp
         </p>
       </header>
 
-      {/* Students Grid */}
-      <div className="flex flex-wrap items-center gap-6 md:gap-8 justify-center max-w-6xl mx-auto px-4">
-        {STUDENTS.map((student) => (
-          <TopElement
-            key={student.name}
-            student={student}
-            theme={theme}
-          />
-        ))}
-      </div>
+      {/* Category Sections */}
+      {STUDENT_CATEGORIES.map((category, index) => (
+        <CategorySection
+          key={category.id}
+          category={category}
+          theme={theme}
+          isLastCategory={index === STUDENT_CATEGORIES.length - 1}
+        />
+      ))}
     </section>
   );
 }
