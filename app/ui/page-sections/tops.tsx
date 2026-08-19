@@ -120,8 +120,6 @@ const TAJROBI_STUDENTS: readonly Student[] = [
   { name: 'آرمان رفیعی', avatar: UserCircleIcon, acceptance: 'پزشکی اراک', category: 'tajrobi' },
   { name: 'دینا شیرازی', avatar: UserCircleIcon, acceptance: 'هوشبری دانشگاه شهید بهشتی', category: 'tajrobi' },
   { name: 'محمد جمشیدی', avatar: UserCircleIcon, acceptance: 'پزشکی دانشگاه اراک', category: 'tajrobi' },
-  { name: 'ساجده ملاحسینی', avatar: UserCircleIcon, acceptance: 'مهندسی شیمی دانشگاه قم', category: 'tajrobi' },
-  { name: 'محمدجواد بزرگیان', avatar: UserCircleIcon, acceptance: 'مهندسی برق دانشگاه تهران', category: 'tajrobi' },
 ] as const;
 
 // ریاضی (Mathematics) - Show more functionality
@@ -129,6 +127,8 @@ const RIYAZI_STUDENTS: readonly Student[] = [
   { name: 'محمد حسین مجیدیان', avatar: UserCircleIcon, acceptance: 'مهندسی کامپیوتر دانشگاه صنعتی شریف تهران', category: 'riyazi' },
   { name: 'سینا صالحی', avatar: UserCircleIcon, acceptance: 'مهندسی برق صنعتی شریف', category: 'riyazi' },
   { name: 'معصومه علیزاده', avatar: UserCircleIcon, acceptance: 'مهندسی کامپیوتر اصفهان', category: 'riyazi' },
+  { name: 'ساجده ملاحسینی', avatar: UserCircleIcon, acceptance: 'مهندسی شیمی دانشگاه قم', category: 'riyazi' },
+  { name: 'محمدجواد بزرگیان', avatar: UserCircleIcon, acceptance: 'مهندسی برق دانشگاه تهران', category: 'riyazi' },
 ] as const;
 
 // انسانی (Humanities) - Show more functionality
