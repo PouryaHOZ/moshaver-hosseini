@@ -115,7 +115,7 @@ export default function BlogCard({ blog, _index, featured = false }: BlogCardPro
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-amber-100 via-emerald-100 to-sky-100 flex items-center justify-center">
-                  <PhotoIcon className="w-16 h-16 text-gray-400" />
+                  <PhotoIcon className="w-16 h-16 text-gray-500" />
                 </div>
               )}
               {/* افکت hover */}

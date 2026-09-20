@@ -27,8 +27,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
+# local env files - FIX AUD-011 (P0): .env is now gitignored too.
+# All real secrets live in .env.local (also gitignored). Use .env.example
+# for the public template only.
+.env
 .env*.local
+!.env.example
 
 # vercel
 .vercel
@@ -36,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Archived files (per audit) - kept locally but not deployed
+/archive/

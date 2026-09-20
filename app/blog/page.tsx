@@ -8,6 +8,8 @@ import Breadcrumbs from '@/app/ui/breadcrumbs'; // Import Breadcrumbs
 export const metadata = {
   title: 'وبلاگ دکتر حسینی | مقالات تخصصی مشاوره کنکور و تدریس فیزیک و شیمی',
   description: 'جدیدترین مقالات آموزشی، بودجه‌بندی کنکور و روش‌های مطالعه دروس فیزیک و شیمی توسط دکتر محمدمهدی حسینی. راهنمای گام‌به‌گام برای قبولی در رشته‌های تاپ تجربی و ریاضی.',
+  // FIX AUD-005 (P0): server-rendered canonical.
+  alternates: { canonical: '/blog' },
 };
 
 // async function BlogListContent() {

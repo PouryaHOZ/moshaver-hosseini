@@ -63,21 +63,21 @@ export default function PageSectionsNav({ mode = 'online' }: { mode?: Mode }) {
       online: {
         activeText: 'text-emerald-700',
         activeDot: 'bg-emerald-500 ring-2 ring-emerald-500/50',
-        activeBg: 'bg-white/80 backdrop-blur-sm',
+        activeBg: 'bg-white/95',
         containerRounded: 'rounded-xl',
         containerShadow: 'shadow-xl',
       },
       qom: {
         activeText: 'text-emerald-700',
         activeDot: 'bg-emerald-500 ring-2 ring-emerald-500/50',
-        activeBg: 'bg-white/80 backdrop-blur-sm',
+        activeBg: 'bg-white/95',
         containerRounded: 'rounded-xl',
         containerShadow: 'shadow-xl',
       },
       qomTeaching: {
         activeText: 'text-blue-700',
         activeDot: 'bg-blue-500 ring-2 ring-blue-500/50',
-        activeBg: 'bg-white/80 backdrop-blur-sm',
+        activeBg: 'bg-white/95',
         containerRounded: 'rounded-xl',
         containerShadow: 'shadow-xl',
       },
@@ -102,50 +102,51 @@ export default function PageSectionsNav({ mode = 'online' }: { mode?: Mode }) {
     }
   }, []);
 
-  // -------- Stable Scroll Spy (NO IntersectionObserver) --------
+  // FIX BP-04 (P2): refactored from getBoundingClientRect-on-scroll to
+  // IntersectionObserver — eliminates forced reflow on every scroll event.
+  // IntersectionObserver fires only when sections enter/leave viewport,
+  // with zero main-thread cost during scroll.
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!('IntersectionObserver' in window)) return;
 
-    const handleScroll = () => {
-      const viewportCenter = window.innerHeight * 0.45;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Find the entry closest to viewport center that is intersecting
+        let bestEntry: IntersectionObserverEntry | null = null;
+        let bestDistance = Infinity;
+        const viewportCenter = window.innerHeight * 0.45;
 
-      let closestId: string | null = null;
-      let closestDistance = Infinity;
-
-      sections.forEach((section) => {
-        const el = document.getElementById(section.id);
-        if (!el) return;
-
-        const rect = el.getBoundingClientRect();
-        const sectionCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(sectionCenter - viewportCenter);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestId = section.id;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const rect = entry.boundingClientRect;
+          const sectionCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(sectionCenter - viewportCenter);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            bestEntry = entry;
+          }
         }
-      });
 
-      if (closestId) {
-        setActiveSection(closestId);
+        if (bestEntry) {
+          const id = (bestEntry.target as HTMLElement).id;
+          if (id) setActiveSection(id);
+        }
+      },
+      {
+        // Trigger when section is within 45% of viewport from top
+        rootMargin: '-45% 0px -45% 0px',
+        threshold: 0,
       }
-    };
+    );
 
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    // Observe all section elements
+    sections.forEach((section) => {
+      const el = document.getElementById(section.id);
+      if (el) observer.observe(el);
+    });
 
-    handleScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => observer.disconnect();
   }, [sections]);
 
   // -------- Click Handler --------

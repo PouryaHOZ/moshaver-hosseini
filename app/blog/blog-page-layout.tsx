@@ -148,7 +148,7 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
             {filteredBlogs.length === 0 ? (
               <div className="text-center py-20">
                 <div className="inline-block p-4 bg-white rounded-full shadow-lg mb-4">
-                  <MagnifyingGlassIcon className="w-12 h-12 text-gray-400" />
+                  <MagnifyingGlassIcon className="w-12 h-12 text-gray-500" />
                 </div>
                 <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-3">مقاله‌ای یافت نشد</h2>
                 <p className="text-gray-600 text-base mb-4">لطفاً کلمه دیگری را امتحان کنید یا فیلترها را حذف کنید</p>
@@ -206,7 +206,7 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
                           </button>
                         );
                       } else if (page === currentPage - 2 || page === currentPage + 2) {
-                        return <span key={page} className="px-1 text-gray-400 text-sm">...</span>;
+                        return <span key={page} className="px-1 text-gray-500 text-sm">...</span>;
                       }
                       return null;
                     })}
@@ -329,7 +329,7 @@ export default function BlogPageLayout({ allBlogs }: BlogPageLayoutProps) {
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center rounded-md">
-                        <PhotoIcon className="w-7 h-7 text-gray-400" />
+                        <PhotoIcon className="w-7 h-7 text-gray-500" />
                       </div>
                     )}
                   </div>

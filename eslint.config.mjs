@@ -9,7 +9,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 export default [
   // Global ignores
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'public/**', 'videos/**', 'img/**', 'strapi-backend/**', 'dist/**', 'tailwind.config.js']
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'public/**', 'videos/**', 'img/**', 'strapi-backend/**', 'dist/**', 'tailwind.config.js', 'archive/**']
   },
 
   // JavaScript recommended rules
@@ -46,7 +46,9 @@ export default [
       // General ESLint rules
       'indent': 'off', // Handled by Prettier
       'linebreak-style': ['error', 'unix'], // Changed from "windows" to "unix"
-      'quotes': ['error', 'single'],
+      // FIX AUD-028 (P1): allow template literals so CSP strings with 'self'
+      // (single-quoted inside) can be expressed without escaping.
+      'quotes': ['error', 'single', { allowTemplateLiterals: true }],
       'semi': ['error', 'always'],
       'no-trailing-spaces': 'error',
       'eol-last': ['error', 'always'],

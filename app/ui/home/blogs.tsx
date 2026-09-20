@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PhotoIcon, CalendarIcon } from '@heroicons/react/24/outline';
 import { Weblog } from '@/app/lib/strapi';
+import { stripMarkdown } from '@/app/lib/blogUtils';  // FIX AUD-090 (P2)
 
 export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlogs: Weblog[] }) {
     return (<div id={id} className="flex flex-col pb-12 md:pb-16 items-center gap-12 md:gap-16 bg-gradient-to-r from-sky-50 to-indigo-100 py-16 md:py-20 shadow-2xl animated-gradient border-b-4 border-purple-200">
@@ -21,7 +22,8 @@ export default function Blogs({ id, lastThreeBlogs }: { id: string, lastThreeBlo
 }
 export function BlogElement({ data }: { data: Weblog }) {
   const thumbnailUrl = data.thumbnail?.url || null;
-  const summary = data.content.substring(0, 150) + '...';
+  // FIX AUD-090 (P2): use stripMarkdown to extract a clean summary without markdown syntax.
+  const summary = stripMarkdown(data.content, 150);
 
   return (
     <div className="group w-full md:w-80">
@@ -37,7 +39,7 @@ export function BlogElement({ data }: { data: Weblog }) {
               className="object-cover group-hover:scale-110 active:scale-110 transition-transform duration-500"
             />
           ) : (
-            <PhotoIcon className="w-full h-full object-cover text-gray-400 group-hover:scale-110 active:scale-110 transition-transform duration-500 p-8" />
+            <PhotoIcon className="w-full h-full object-cover text-gray-500 group-hover:scale-110 active:scale-110 transition-transform duration-500 p-8" />
           )}
 
           {/* Gradient overlay on hover */}

@@ -1,309 +1,282 @@
-/* پس‌زمینه تاریک */
+/* New promotional popup for entekhab-reshte
+   Replaces the old Eitaa toast popup.
+   Large overlay, animated, no backdrop-filter. */
+
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 16, 32, 0.7);
-  backdrop-filter: blur(2px);
+  background: rgba(7, 16, 32, 0.55);
   z-index: 999;
-}
-
-/* کارت اصلی */
-.popup {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(900px, 92vw);
-  background: radial-gradient(circle at top left, #fffde7 0, #ffffff 45%, #e8f5e9 100%);
-  border-radius: 22px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
-  padding: 1.4rem 1.8rem 1.6rem;
-  z-index: 1000;
-  font-family: 'IRANSans', system-ui, -apple-system, sans-serif;
-  direction: rtl;
-  text-align: right;
-}
-
-/* نوار بالا */
-.headerBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
-}
-
-.badgeFree {
-  background: linear-gradient(135deg, #ffb300, #ff6f00);
-  color: #fff;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  box-shadow: 0 4px 10px rgba(255, 143, 0, 0.4);
-}
-
-/* دکمه بستن */
-.closeBtn {
-  border: none;
-  background: transparent;
-  font-size: 1.2rem;
-  color: #616161;
-  cursor: pointer;
-  padding: 0.1rem 0.4rem;
-  border-radius: 999px;
-  transition: background 0.15s ease, transform 0.1s ease, color 0.15s ease;
-}
-
-.closeBtn:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: #d84315;
-  transform: scale(1.05);
-}
-
-/* بدنه اصلی */
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.topRow {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 1.2rem;
-  align-items: stretch;
-}
-
-@media (max-width: 768px) {
-  .popup {
-    padding: 1.2rem 1rem 1.4rem;
-    border-radius: 18px;
-  }
-
-  .topRow {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* متن سمت راست */
-.textSide {
-  color: #263238;
-}
-
-.subTitle {
-  font-size: 0.82rem;
-  color: #00a27a;
-  font-weight: 600;
-  margin-bottom: 0.2rem;
-}
-
-.title {
-  font-size: 1.35rem;
-  font-weight: 900;
-  color: #263238;
-  margin: 0.2rem 0 0.5rem;
-}
-
-.title span {
-  color: #ff8f00;
-}
-
-.desc {
-  font-size: 0.9rem;
-  line-height: 1.9;
-  color: #455a64;
-}
-
-/* لیست مزایا */
-.benefits {
-  list-style: none;
-  padding: 0;
-  margin: 0.7rem 0 0;
-  font-size: 0.86rem;
-  color: #37474f;
-}
-
-.benefits li {
-  margin-bottom: 0.25rem;
-}
-
-/* کارت سمت چپ */
-.sideCard {
-  background: linear-gradient(135deg, #004d40, #00796b);
-  color: #e0f2f1;
-  border-radius: 16px;
-  padding: 0.9rem 1rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.sideCard::before {
-  content: '';
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 65%);
-  top: -40px;
-  left: -20px;
-  opacity: 0.9;
-}
-
-.sideTitle {
-  position: relative;
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-
-.sideText {
-  position: relative;
-  font-size: 0.8rem;
-  line-height: 1.7;
-  margin-bottom: 0.7rem;
-}
-
-/* نوار پیشرفت */
-.progressWrap {
-  position: relative;
-}
-
-.progressBar {
-  width: 100%;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(224, 242, 241, 0.3);
-  overflow: hidden;
-}
-
-.progressFill {
-  display: block;
-  width: 78%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #ffeb3b, #ffb300, #ff6f00);
-  animation: pulseWidth 1.8s ease-in-out infinite alternate;
-}
-
-@keyframes pulseWidth {
-  from {
-    width: 68%;
-  }
-  to {
-    width: 88%;
-  }
-}
-
-.progressLabel {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.75rem;
-  color: #e0f2f1;
-}
-
-/* دکمه ایتا */
-.eitaaBtn {
-  margin-top: 0.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.7rem;
-  background: linear-gradient(90deg, #ffca28, #ff9800, #fb8c00);
-  border-radius: 999px;
-  padding: 0.55rem 1.1rem;
-  color: #212121;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-}
-
-.eitaaBtn::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: -40px;
-  width: 60px;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(255, 255, 255, 0)
-  );
-  transform: skewX(-20deg);
-  animation: shine 2.2s ease-in-out infinite;
-}
-
-@keyframes shine {
-  0% {
-    right: -60px;
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    right: 110%;
-    opacity: 0;
-  }
-}
-
-.eitaaBtn:hover {
-  transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 10px 24px rgba(255, 152, 0, 0.65);
-}
-
-.eitaaLeft {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
 }
 
-.eitaaRight {
+.popup {
+  position: relative;
+  width: min(440px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #fffde7 0%, #ffffff 40%, #ecfdf5 100%);
+  border: 2px solid rgba(16, 185, 129, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(255, 255, 255, 0.5);
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+  direction: rtl;
+}
+
+/* Shimmer animation on background */
+.shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 185, 129, 0.06),
+    rgba(245, 158, 11, 0.04),
+    transparent
+  );
+  animation: shimmer-sweep 4s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% { left: -50%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #6b7280;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #374151;
+}
+
+.closeIcon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Floating icon */
+.iconWrap {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.5rem;
+}
+
+.iconCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #f59e0b);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3), 0 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.iconEmoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Title */
+.title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0 0 0.15rem;
+}
+
+.subtitle {
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #10b981;
+  margin: 0 0 0.8rem;
+}
+
+/* Marketing copy */
+.desc {
+  position: relative;
+  z-index: 1;
+  font-size: 0.88rem;
+  color: #4b5563;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Stats bar */
+.statsBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(16, 185, 129, 0.05);
+  border-radius: 12px;
+}
+
+.statItem {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
-.btnLabel {
-  font-size: 0.9rem;
+.statNum {
+  font-size: 1.1rem;
   font-weight: 800;
+  color: #10b981;
+  line-height: 1;
 }
 
-.btnSub {
-  font-size: 0.78rem;
-  opacity: 0.9;
+.statLabel {
+  font-size: 0.65rem;
+  color: #6b7280;
+  margin-top: 2px;
 }
 
-/* متن پایینی */
-.note {
-  margin-top: 0.35rem;
+.statDivider {
+  width: 1px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* CTA button */
+.ctaBtn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 14px;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  transition: filter 0.2s ease;
+}
+
+.ctaBtn:hover {
+  filter: brightness(1.1);
+}
+
+.ctaInner {
+  display: block;
+}
+
+/* Phone button */
+.phoneBtn {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: white;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+}
+
+/* Eitaa link */
+.eitaaRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.eitaaIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.eitaaLink {
   font-size: 0.75rem;
-  color: #607d8b;
+  color: #6b7280;
+  text-decoration: none;
 }
 
-/* ریسپانسیو برای موبایل */
-@media (max-width: 540px) {
+.eitaaLink:hover {
+  color: #10b981;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .popup {
+    width: 95vw;
+    padding: 1.5rem 1rem 1rem;
+  }
+
   .title {
-    font-size: 1.15rem;
+    font-size: 1.4rem;
   }
 
-  .desc {
-    font-size: 0.83rem;
+  .iconCircle {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::before {
+    animation: none;
   }
 
-  .benefits {
-    font-size: 0.8rem;
-  }
-
-  .sideCard {
-    order: -1;
-  }
-
-  .eitaaBtn {
-    padding: 0.55rem 0.85rem;
+  .iconWrap,
+  .ctaInner {
+    animation: none !important;
   }
 }

@@ -47,7 +47,7 @@ export default function CommentList({
     <div className="space-y-6">
       {comments.length === 0 ? (
         <div className="text-center py-8 text-gray-500 flex flex-col items-center gap-3">
-          <ChatBubbleLeftRightIcon className="w-10 h-10 text-gray-400" />
+          <ChatBubbleLeftRightIcon className="w-10 h-10 text-gray-500" />
           <p className="text-lg font-medium">تاکنون هیچ دیدگاهی ثبت نشده است.</p>
           <p className="text-sm">اولین نفری باشید که دیدگاه خود را به اشتراک می‌گذارد!</p>
         </div>

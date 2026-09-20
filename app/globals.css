@@ -327,6 +327,17 @@ html {
   }
 }
 
+/* FIX AUD-048 (P2): no-JS fallback. If JavaScript is disabled, the
+   IntersectionObserver hook never runs, so content would remain at
+   opacity: 0. This rule makes content visible when the html tag has
+   the .no-js class (default). The ScrollEffector client component
+   removes .no-js once it hydrates, allowing the animation to take over. */
+html.no-js .zoom-in-initial,
+html.no-js .fade-in-initial {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 @keyframes reviews-marquee {
   0% {
     transform: translateX(0);

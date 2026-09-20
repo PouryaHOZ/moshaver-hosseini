@@ -71,8 +71,8 @@ export default function CTA() {
                 {/* Main CTA Container - Glassmorphism Design */}
                 <div className={`
                     relative flex items-center gap-3 rounded-full
-                    backdrop-blur-lg bg-white/70 md:bg-white/80
-                    border border-white/70 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-105
+                    bg-white/95
+                    border border-amber-100 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-105
                     px-3 md:px-4 py-2 md:py-3
                     transition-all duration-300
                     ${isExpanded ? 'px-4 md:px-6' : 'px-3 md:px-4'}
@@ -138,11 +138,11 @@ export default function CTA() {
                     href="https://eitaa.com/rah_sefid"
                     className='
                         rounded-full p-3 md:p-4
-                        backdrop-blur-lg bg-white/70 md:bg-white/80
-                        border border-white/70 shadow-xl hover:shadow-2xl
+                        bg-white/95
+                        border border-emerald-100 shadow-xl hover:shadow-2xl
                         hover:scale-110 active:scale-95
                         transition-all duration-300
-                        hover:bg-emerald-50/50
+                        hover:bg-emerald-50
                         w-12 h-12 md:w-14 md:h-14 flex items-center justify-center
                     '
                     aria-label="کانال ایتا دکتر حسینی - مشاوره و برنامه ریزی کنکور"

@@ -1,16 +1,20 @@
-'use client';
+// FIX AUD-047 (P2): converted from 'use client' to Server Component.
+// The gtag click handler is delegated to the client CTAButton component
+// (app/ui/page-sections/cta-button.tsx). All other content (titles,
+// subtitles, gradients, layout) is now server-rendered.
 
 import Link from 'next/link';
 import Image from 'next/image';
 import { FadeIn, ZoomIn } from '../scroll-effector';
 import eitaaImage from '@/public/icons/eitaa-colorful.svg';
-import { memo, useCallback, type ReactNode } from 'react';
+import CTAButton from './cta-button';
+import { memo, type ReactNode } from 'react';
 
 // ============================================================================
 // Types
 // ============================================================================
 
-export type CTAMode = 'home' | 'online' | 'qom' | 'qomTeaching';
+export type CTAMode = 'home' | 'online' | 'qom' | 'qomTeaching' | 'entekhabReshte';
 
 interface ModeContent {
   // Background
@@ -222,6 +226,39 @@ const MODE_CONTENT: Record<CTAMode, ModeContent> = {
     finalHighlightColor: 'text-blue-800',
     eventLabel: 'تماس برای تدریس فیزیک و شیمی - دکتر حسینی',
   },
+  entekhabReshte: {
+    backgroundGradient: 'from-emerald-100 via-amber-50 to-emerald-100',
+    radialGradientColor: 'rgba(16,185,129,0.15)',
+    borderColor: 'border-emerald-300',
+    eitaaTitle: 'انتخاب رشته موفق با دکتر حسینی',
+    eitaaSubtitle: 'برای دیدن نمونه چیدمان‌های قبولی و نکات انتخاب رشته، کانال ایتای راه سفید را دنبال کنید!',
+    eitaaBorderColor: 'border-emerald-400',
+    eitaaHoverGradient: 'from-emerald-400 to-emerald-500',
+    ctaPreTitle: 'یک انتخاب رشته درست، آینده‌ای متفاوت می‌سازد!',
+    ctaHighlight: (
+      <>
+        ما با <strong className="text-emerald-600">مشاوره تخصصی انتخاب رشته</strong>{' '}
+        دانش‌آموزان زیادی را به رشته دلخواهشان رسانده‌ایم.
+      </>
+    ),
+    ctaOffer: (
+      <>
+        <strong>جلسه اول مشاوره انتخاب رشته کاملاً رایگان است</strong> — همین حالا تماس بگیرید!
+      </>
+    ),
+    ctaButtonEmoji: '🎯',
+    ctaButtonText: 'مشاوره انتخاب رشته رایگان',
+    ctaButtonClass: 'bg-emerald-600 hover:bg-emerald-700',
+    ctaSecondaryText: 'یا کانال ایتای ما را دنبال کنید',
+    finalMessage: (
+      <>
+        آینده تو با یک <strong className="text-emerald-600">انتخاب درست</strong>{' '}
+        رقم می‌خورد — همین امروز شروع کن!
+      </>
+    ),
+    finalHighlightColor: 'text-emerald-700',
+    eventLabel: 'entekhab-reshte - phone',
+  },
 };
 
 // ============================================================================
@@ -258,20 +295,11 @@ interface CTAButtonProps {
   buttonClass: string;
   buttonEmoji: string;
   buttonText: ReactNode;
-  onClick: () => void;
+  eventLabel: string;
 }
 
-const CTAButton = memo(function CTAButton({ buttonClass, buttonEmoji, buttonText, onClick }: CTAButtonProps) {
-  return (
-    <a
-      onClick={onClick}
-      href="tel:09931434970"
-      className={`inline-flex items-center gap-2 ${buttonClass} text-white font-bold text-base sm:text-lg md:text-xl lg:text-2xl px-8 sm:px-10 py-4 sm:py-5 rounded-full shadow-lg hover:scale-105 transition-all duration-300 animate-[pulse-glow_2s_ease-in-out_infinite]`}
-    >
-      {buttonEmoji} {buttonText}
-    </a>
-  );
-});
+// CTAButton is now imported from ./cta-button (Client Component).
+// The inline definition has been removed; the parent CTA is a Server Component.
 
 interface SecondaryButtonProps {
   text: string;
@@ -306,15 +334,8 @@ interface CTAProps {
 export default function CTA({ id = 'contact-cta', mode = 'home' }: CTAProps) {
   const content = MODE_CONTENT[mode];
 
-  // Stable event handler
-  const handleClick = useCallback(() => {
-    if (typeof window !== 'undefined' && 'gtag' in window) {
-      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'click_phone', {
-        event_category: 'contact',
-        event_label: content.eventLabel,
-      });
-    }
-  }, [content.eventLabel]);
+  // FIX AUD-047 (P2): removed useCallback - the click handler is now
+  // inside the CTAButton client component (./cta-button.tsx).
 
   return (
     <ZoomIn>
@@ -362,7 +383,7 @@ export default function CTA({ id = 'contact-cta', mode = 'home' }: CTAProps) {
                 buttonClass={content.ctaButtonClass}
                 buttonEmoji={content.ctaButtonEmoji}
                 buttonText={content.ctaButtonText}
-                onClick={handleClick}
+                eventLabel={content.eventLabel}
               />
 
               <SecondaryButton

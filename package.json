@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "analyze": "ANALYZE=true next build",
+    "lighthouse": "lhci autorun --config=./lighthouserc.json",
+    "lighthouse:collect": "lhci collect --url=http://localhost:3000 --numberOfRuns=3",
+    "axe": "axe http://localhost:3000 http://localhost:3000/online http://localhost:3000/qom --exit"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
@@ -48,6 +52,14 @@
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.3",
-    "video.js": "^8.23.7"
-  }
+    "video.js": "^8.23.7",
+    "@lhci/cli": "^0.15.1",
+    "@axe-core/cli": "^4.13.0",
+    "schema-validator": "^3.3.1",
+    "@next/bundle-analyzer": "^16.3.5"
+  },
+  "browserslist": [
+    "defaults and fully supports es6-module",
+    "maintained node versions"
+  ]
 }

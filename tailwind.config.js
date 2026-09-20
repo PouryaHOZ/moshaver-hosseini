@@ -14,7 +14,7 @@ module.exports = {
         },
       },
       animation: {
-        "reviews-marquee": "reviews-marquee 30s linear infinite",
+        "reviews-marquee": "reviews-marquee 60s linear infinite"  // FIX AUD-088 (P2): aligned with globals.css,
       },
     },
   },

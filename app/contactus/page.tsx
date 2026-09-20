@@ -6,6 +6,9 @@ import divarIcon from '@/public/icons/divar.svg';
 import { FadeIn, ZoomIn } from '../ui/scroll-effector';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import QomSchema from '../ui/qom-schema';
+import { JsonLd } from '../ui/json-ld';
+import { webPageSchema } from '../lib/schema-data';
 
 export const metadata: Metadata = {
   title: 'تماس با دکتر حسینی | رزرو مشاوره کنکور و کلاس فیزیک و شیمی در قم',
@@ -31,6 +34,15 @@ export const metadata: Metadata = {
 export default function ContactUs() {
     return (
         <ZoomIn>
+            {/* G-04/V-11: /contactus gets LocalBusiness (same @id as /qom) + WebPage */}
+            <JsonLd data={webPageSchema({
+              path: '/contactus',
+              name: 'تماس با دکتر حسینی - رزرو مشاوره کنکور در قم',
+              description: 'راه‌های ارتباطی با دکتر محمدمهدی حسینی جهت رزرو وقت مشاوره حضوری در قم یا تلفنی سراسر کشور.',
+              areaServed: { '@type': 'City', name: 'Qom' },
+              about: { '@id': 'https://moshaverhosseini.ir/#organization' },
+            })} />
+            <QomSchema />
             <div className="min-h-screen pt-24 md:pt-28 pb-12 relative overflow-hidden">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50"></div>
@@ -44,7 +56,7 @@ export default function ContactUs() {
                                 <li>
                                     <Link href="/" className="hover:text-amber-600 transition-colors">صفحه اصلی</Link>
                                 </li>
-                                <li className="text-gray-400">/</li>
+                                <li className="text-gray-500">/</li>
                                 <li className="text-gray-800 font-semibold">تماس با ما</li>
                             </ol>
                         </nav>

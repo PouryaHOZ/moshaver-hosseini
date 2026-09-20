@@ -74,9 +74,14 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
     };
   }, [reviews, averageRating, reviewsCount]);
 
-  // برای loop نرم‌تر در حالت اسلایدر
+  // FIX P-04 (P2): cap marquee at first 12 reviews (was duplicating ALL
+  // reviews → 50 DOM cards for 25 reviews). 12 cards still create a smooth
+  // loop with the CSS marquee animation, while reducing DOM by ~60%.
+  const MAX_MARQUEE_CARDS = 12;
   const loopedReviews =
-    reviews && reviews.length > 0 ? [...reviews, ...reviews] : [];
+    reviews && reviews.length > 0
+      ? [...reviews.slice(0, MAX_MARQUEE_CARDS), ...reviews.slice(0, MAX_MARQUEE_CARDS)]
+      : [];
 
   // کنترل pause-on-hover فقط در حالت اسلایدر
   useEffect(() => {
@@ -140,7 +145,7 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
             <h2 className="text-3xl text-center md:text-right md:text-4xl lg:text-5xl font-bold text-slate-900 mb-2">
               نظرات و تجربیات دانش‌آموزان
             </h2>
-            <p className="text-lgm-automd:text-xl lg:text-2xl  text-slate-600 leading-6 max-w-2xl">
+            <p className="text-lg md:text-xl lg:text-2xl  text-slate-600 leading-6 max-w-2xl">
               نظرات دانش آموزان، گویای کیفیت مشاوره کنکور و تدریس ماست!
             </p>
           </div>
@@ -154,10 +159,10 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
                     {'★'.repeat(Math.round(averageRating || 5))}
                   </div>
                   <div className="text-lg md:text-xl text-slate-700">
-                    <span className="font-semibol">
+                    <span className="font-semibold">
                       {averageRating.toFixed(1)}
                     </span>
-                    <span className="mx-1 text-slate-400">/</span>
+                    <span className="mx-1 text-slate-500">/</span>
                     <span>۵</span>
                   </div>
                 </div>
@@ -309,20 +314,12 @@ export default function ReviewsSectionClient({ initialReviews }: Props) {
         )}
 
         {/* Trust note */}
-        <p className="mt-6 text-[11px] text-slate-400">
+        <p className="mt-6 text-[11px] text-slate-500">
           برای حفظ صداقت و شفافیت، تنها نظراتی در سایت نمایش داده می‌شوند که
           مرتبط با خدمات مشاوره بوده و پس از بررسی، تأیید شده باشند.
         </p>
 
-        {/* JSON-LD برای AggregateRating + تمام نظرات */}
-        {reviewsJsonLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(reviewsJsonLd),
-            }}
-          />
-        )}
+        {/* FIX V-15 (P2): JSON-LD removed - now server-rendered via reviewsGraph() */}
 
         {/* Modal */}
         {isModalOpen && (
