@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   creator: 'دکتر محمدمهدی حسینی',
   publisher: 'مشاور حسینی',
   // FIX AUD-021 (P1): link the PWA manifest via metadata API.
-  manifest: '/manifest.webmanifest',
+  // manifest: '/manifest.webmanifest',
   // FIX P-08 (P1): preconnect to Clarity + Google Analytics for faster 3rd-party loading.
   // FIX P-06 (P1): image optimization — next/image handles AVIF/WebP + responsive sizes.
   other: {
