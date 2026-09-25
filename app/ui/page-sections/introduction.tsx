@@ -20,6 +20,11 @@ import { memo, type ReactNode } from 'react';
 
 export type IntroductionMode = 'home' | 'online' | 'qom' | 'qomTeaching';
 
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface Badge {
   text: ReactNode;
   variant: 'emerald' | 'amber' | 'blue' | 'indigo' | 'green' | 'purple';
