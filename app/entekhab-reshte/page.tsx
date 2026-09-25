@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import Breadcrumbs from '../ui/breadcrumbs';
 import Image from 'next/image';
-import { FadeIn, ZoomIn } from '../ui/scroll-effector';
+import { FadeIn } from '../ui/scroll-effector';
 import { AcademicCapIcon, TrophyIcon, StarIcon, PhoneIcon } from '@heroicons/react/24/solid';
 import eitaaIcon from '@/public/icons/eitaa-colorful.svg';
 import profile from '@/public/img/profile.webp';
 import Tops from '../ui/page-sections/tops';
 import FAQ from '../ui/page-sections/faq';
+import PageSectionsNav from '../ui/page-sections/page-sections-nav';
 import ReviewsSection from '../ui/page-sections/reviews/review-section';
 import { JsonLd } from '../ui/json-ld';
 import { webPageSchema, reviewsGraph, entekhabReshteServiceSchema, entekhabReshteCourseSchema } from '../lib/schema-data';
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function EntekhabReshtePage() {
   const processSteps = [
-    { num: '۱', title: 'ارزیابی اولیه', desc: 'بررسی نمرات، علایق و شرایط دانشجو در جلسه کاملاً رایگان' },
+    { num: '۱', title: 'ارزیابی اولیه', desc: 'بررسی نمرات، علایق و شرایط دانشجو در جلسه کاملاً تخصصی' },
     { num: '۲', title: 'تحلیل گزینه‌ها', desc: 'بررسی ظرفیت‌ها، رشته‌های هدف و چیدمان قبولی بر اساس دفترچه' },
     { num: '۳', title: 'چیدمان نهایی', desc: 'تنظیم چیدمان اختصاصی بر اساس اولویت‌ها، ریسک و رتبه شما' },
     { num: '۴', title: 'پیگیری', desc: 'همراهی تا روز اعلام نتایج نهایی کنکور و اصلاح چیدمان در صورت نیاز' },
@@ -81,11 +83,19 @@ export default function EntekhabReshtePage() {
         return rg ? <JsonLd data={rg} /> : null;
       })()}
 
+      {/* Right-side floating section navigation (matches all other pages) */}
+      <PageSectionsNav mode="entekhabReshte" />
+
       {/* ─── بخش ۱: هیرو ─── */}
-      <ZoomIn>
-        <section className="relative overflow-hidden border-b-4 border-emerald-200 bg-gradient-to-br from-emerald-50 via-amber-50 to-white">
+      <section id="hero" className="relative overflow-hidden border-b-4 border-emerald-200 bg-gradient-to-br from-emerald-50 via-amber-50 to-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.06),transparent_50%)]" />
-          <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-14 md:py-20 max-w-7xl mx-auto">
+
+          {/* Breadcrumbs — rendered inside the first section so they share its gradient background */}
+          <Breadcrumbs items={[
+            { label: 'خانه', href: '/' },
+            { label: 'انتخاب رشته' }
+          ]} />
+          <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-8 md:py-12 max-w-7xl mx-auto">
             <div className="flex-1 relative flex items-center justify-center">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                 <Image src={profile} alt="دکتر محمدمهدی حسینی - بهترین مشاور انتخاب رشته کنکور" width={400} height={400} className="object-cover" priority placeholder="blur" />
@@ -103,7 +113,7 @@ export default function EntekhabReshtePage() {
                 بیش از <strong className="text-amber-600 font-bold">۸ سال تجربه</strong> مشاوره انتخاب رشته با
                 <strong className="text-emerald-600 font-bold"> قبولی‌های درخشان</strong> در پزشکی و مهندسی.
                 <br/>
-                <strong className="text-emerald-600">جلسه اول کاملاً رایگان!</strong>
+                <strong className="text-emerald-600">با یک جلسه تفاوت را حس کنید!</strong>
               </p>
               <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
                 <a href="tel:09931434970" className="inline-flex items-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:scale-105 transition-all duration-300">
@@ -114,6 +124,17 @@ export default function EntekhabReshtePage() {
                   ارسال پیامک
                 </a>
               </div>
+              {/* Response time notice — under the SMS / call buttons */}
+              <div className="mt-3 flex items-center justify-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-1.5 border border-amber-200 max-w-md mx-auto">
+                <svg className="size-4 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
+                  پاسخ به پیامک‌ها حداکثر ظرف{' '}
+                  <span className="font-extrabold text-amber-700">۴۸ ساعت</span>{' '}
+                  (و معمولاً کمتر) ارسال می‌شود.
+                </p>
+              </div>
               <div className="flex items-center justify-center gap-3 mt-2">
                 <Image src={eitaaIcon} alt="کانال ایتا" width={20} height={20} className="size-5" />
                 <a href="https://eitaa.com/rah_sefid" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-emerald-600 transition-colors">
@@ -123,11 +144,10 @@ export default function EntekhabReshtePage() {
             </div>
           </div>
         </section>
-      </ZoomIn>
 
       {/* ─── بخش ۲: آمار اعتماد ─── */}
       <FadeIn>
-        <section className="py-10 md:py-14 bg-gradient-to-r from-emerald-400 to-emerald-500">
+        <section id="stats" className="py-10 md:py-14 bg-gradient-to-r from-emerald-400 to-emerald-500">
           <div className="max-w-4xl mx-auto px-4 md:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {stats.map((stat) => (
@@ -146,7 +166,7 @@ export default function EntekhabReshtePage() {
 
       {/* ─── بخش ۴: معرفی دکتر حسینی + ویدیو ─── */}
       <FadeIn>
-        <section className="py-12 md:py-16 bg-gradient-to-br from-emerald-50 via-amber-50 to-white">
+        <section id="about" className="py-12 md:py-16 bg-gradient-to-br from-emerald-50 via-amber-50 to-white">
           <div className="max-w-5xl mx-auto px-4 md:px-8">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-3">
@@ -157,7 +177,10 @@ export default function EntekhabReshtePage() {
 
             {/* کارت رزومه */}
             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-emerald-100 mb-8">
-              <Image src={profile} alt="دکتر محمدمهدی حسینی - مشاور کنکور" className="rounded-2xl shadow-2xl w-40 md:w-48 h-auto object-cover border-4 border-emerald-50 flex-shrink-0" width={192} height={192} placeholder="blur" />
+              {/* Image wrapper — centers image on mobile (flex-col), normal on desktop (flex-row) */}
+              <div className="flex justify-center w-full md:w-auto md:block">
+                <Image src={profile} alt="دکتر محمدمهدی حسینی - مشاور کنکور" className="rounded-2xl shadow-2xl w-40 md:w-48 h-auto object-cover border-4 border-emerald-50" width={192} height={192} placeholder="blur" />
+              </div>
               <div className="flex flex-col gap-4 flex-1">
                 {/* عنوان */}
                 <div className="text-center md:text-right">
@@ -208,7 +231,7 @@ export default function EntekhabReshtePage() {
 
       {/* ─── بخش ۶: مراحل فرایند ─── */}
       <FadeIn>
-        <section className="py-12 md:py-16 bg-gradient-to-br from-emerald-50 via-white to-amber-50">
+        <section id="process" className="py-12 md:py-16 bg-gradient-to-br from-emerald-50 via-white to-amber-50">
           <div className="max-w-5xl mx-auto px-4 md:px-8">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-3">
@@ -234,14 +257,14 @@ export default function EntekhabReshtePage() {
 
       {/* ─── بخش ۷: CTA اختصاصی ─── */}
       <FadeIn>
-        <section className="py-16 md:py-24 bg-gradient-to-br from-emerald-500 to-emerald-600 relative overflow-hidden">
+        <section id="cta" className="py-16 md:py-24 bg-gradient-to-br from-emerald-500 to-emerald-600 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.06),transparent_70%)]" />
           <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-8 text-center">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6">
               اگر می‌خواهی <span className="text-amber-300">انتخاب رشته موفقی</span> داشته باشی...
             </h2>
             <p className="text-lg md:text-xl text-emerald-50 mb-8 leading-relaxed">
-              همین حالا با دکتر حسینی تماس بگیر. اولین جلسه کاملاً رایگان است.
+              همین حالا با دکتر حسینی تماس بگیر. با اولین جلسه کاملاً تفاوت را حس می کنید.
               آینده تو فقط با یک تماس، یک پیامک، یک تصمیم فاصله دارد.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
@@ -252,6 +275,17 @@ export default function EntekhabReshtePage() {
               <a href="sms:09931434970" className="inline-flex items-center gap-3 px-8 py-4 bg-amber-500 text-white font-semibold text-base rounded-full shadow-lg hover:bg-amber-600 transition-all duration-300">
                 ارسال پیامک
               </a>
+            </div>
+            {/* Response time notice — under the SMS button on dark emerald bg */}
+            <div className="mt-4 flex items-center justify-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-1.5 border border-white/30 max-w-md mx-auto">
+              <svg className="size-4 text-amber-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p className="text-xs md:text-sm text-emerald-50 leading-relaxed">
+                پاسخ به پیامک‌ها حداکثر ظرف{' '}
+                <span className="font-extrabold text-amber-200">۴۸ ساعت</span>{' '}
+                (و معمولاً کمتر) ارسال می‌شود.
+              </p>
             </div>
             <div className="mt-8 flex flex-col items-center gap-2">
               <p className="text-emerald-100 text-sm">با این روش‌ها می‌توانی ارتباط برقرار کنی:</p>

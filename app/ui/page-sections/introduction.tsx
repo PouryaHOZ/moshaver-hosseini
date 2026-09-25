@@ -6,12 +6,12 @@
 // is now server-rendered - in initial HTML response.
 
 import wavingHandIcon from '@/public/icons/waving-hand.svg';
-import { FadeIn, ZoomIn } from '../scroll-effector';
 import Image from 'next/image';
 import { AcademicCapIcon, TrophyIcon, StarIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
 import VideoIntroductionPlayer from '../video-introduction-player';
 import ContactSection from './contact-section';
+import Breadcrumbs from '../breadcrumbs';
 import { memo, type ReactNode } from 'react';
 
 // ============================================================================
@@ -321,23 +321,28 @@ interface IntroductionProps {
   id?: string;
   /** Display mode - determines content and styling */
   mode?: IntroductionMode;
+  /** Breadcrumb items to render inside the section (no separate background) */
+  breadcrumbsItems?: BreadcrumbItem[];
 }
 
-export default function Introduction({ id = 'introduction', mode = 'home' }: IntroductionProps) {
+export default function Introduction({ id = 'introduction', mode = 'home', breadcrumbsItems = [] }: IntroductionProps) {
   const content = MODE_CONTENT[mode];
 
   // FIX AUD-044 (P2): removed useCallback hooks - the click handlers are
   // now inside the ContactSection client component (./contact-section.tsx).
 
   return (
-    <ZoomIn>
-      <FadeIn>
-        <section id={id} className="pt-8 md:pt-12 relative overflow-hidden border-b-4 border-emerald-200">
+
+
+        <section id={id} className="pt-0 md:pt-0 relative overflow-hidden border-b-4 border-emerald-200">
           {/* Gradient Background */}
           <div className={`absolute inset-0 bg-linear-to-br ${content.gradientFrom} via-emerald-50 to-blue-50 opacity-80`} />
           <div className={`absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,${content.radialGradientColor},transparent_50%)]`} />
 
-          <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-12 md:py-16 max-w-7xl mx-auto">
+          {/* Breadcrumbs — rendered inside the section so they share its gradient background */}
+          <Breadcrumbs items={breadcrumbsItems} />
+
+          <div className="relative z-10 md:flex md:flex-row-reverse items-center gap-8 px-4 md:px-8 py-6 md:py-10 max-w-7xl mx-auto">
             {/* Media Container */}
             <div className={'flex-1 relative ' + (content.mediaType === 'video' ? '' : 'flex items-center justify-center')}>
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
@@ -389,12 +394,9 @@ export default function Introduction({ id = 'introduction', mode = 'home' }: Int
               {/* Content Section */}
               <div className="space-y-4 md:space-y-5">
                 {/* Badges Row 1 */}
-                <div className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-2 md:gap-3 justify-center">
+                <div className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed flex flex-wrap items-center gap-3 md:gap-4 justify-center">
                   {content.badges1.map((badge, index) => (
-                    <span key={index} className="flex items-center gap-2">
-                      {index > 0 && <span className="text-gray-500 text-sm sm:text-base">|</span>}
-                      <BadgeItem badge={badge} />
-                    </span>
+                    <BadgeItem key={index} badge={badge} />
                   ))}
                 </div>
 
@@ -423,7 +425,7 @@ export default function Introduction({ id = 'introduction', mode = 'home' }: Int
             </div>
           </div>
         </section>
-      </FadeIn>
-    </ZoomIn>
+
+
   );
 }

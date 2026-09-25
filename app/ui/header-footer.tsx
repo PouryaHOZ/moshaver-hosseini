@@ -6,16 +6,17 @@ import { PhoneIcon } from '@heroicons/react/24/solid';
 import pouryaHOZ from '@/public/img/pourya-hoz-48.webp';
 import Link from 'next/link';
 export function Header() {
-    return (<header className="flex flex-wrap z-50 px-3 md:px-8 shadow-md justify-between items-center fixed bg-white w-full border-b border-amber-100">
-        <div className="flex justify-center md:gap-6 flex-1 items-center py-2">
-            <p className="text-lg sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent whitespace-nowrap">مشاور حسینی</p>
-            <div className="relative">
-                <Image src={profile} alt="عکس مشاور حسینی" className="size-12 md:size-16 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300" width={64} height={64} sizes="(max-width: 768px) 48px, 64px" placeholder="blur"/>
+    return (<header className="flex flex-wrap px-3 md:px-6 shadow-md justify-between items-center bg-white w-full border-b border-amber-100 relative">
+        {/* Brand text + image — grouped together with a gap, on the right (start) in RTL */}
+        <div className="flex justify-center gap-3 md:gap-4 flex-1 items-center py-3 md:py-1 mx-auto">
+            <p className="text-lg sm:text-2xl md:text-xl font-bold bg-gradient-to-r from-amber-600 to-emerald-600 bg-clip-text text-transparent whitespace-nowrap">مشاور حسینی</p>
+            <div className="relative flex-shrink-0">
+                <Image src={profile} alt="عکس مشاور حسینی" className="size-10 md:size-12 rounded-full border-4 border-amber-200 shadow-lg hover:shadow-xl transition-shadow duration-300" width={64} height={64} sizes="(max-width: 768px) 40px, 48px" placeholder="blur"/>
             </div>
         </div>
-        <nav className="flex justify-end flex-1 gap-2 md:gap-4 items-center whitespace-nowrap">
-            <Link className="header-btn hover:bg-emerald-50 hover:border-emerald-400 hover:text-emerald-600 transition-all duration-300 font-semibold text-sm md:text-base" href="/entekhab-reshte">انتخاب رشته</Link>
-            <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold text-sm md:text-base" href="/contactus">تماس با ما</Link>
+        <nav className="flex justify-end flex-1 gap-2 md:gap-3 items-center whitespace-nowrap">
+            <Link className="header-btn hover:bg-emerald-50 hover:border-emerald-400 hover:text-emerald-600 transition-all duration-300 font-semibold text-sm md:text-sm" href="/entekhab-reshte">انتخاب رشته</Link>
+            <Link className="header-btn hover:bg-amber-50 hover:border-amber-400 hover:text-amber-600 transition-all duration-300 font-semibold text-sm md:text-sm" href="/contactus">تماس با ما</Link>
         </nav>
     </header>);
 }
@@ -102,12 +103,9 @@ export function Footer() {
 
             {/* Copyright Section - Enhanced for readability */}
             <div className="text-slate-800 text-sm md:text-base text-center border-t-2 border-amber-400 bg-gradient-to-r from-amber-200 to-amber-300 py-6 md:py-8 relative space-y-4">
-                {/* Enhanced background for better contrast */}
-                <div className="absolute inset-0 bg-gradient-to-b from-amber-200/95 to-amber-300/95"></div>
-
                     {/* Copyright Card - More prominent */}
-                    <div className="py-3 px-6 bg-white rounded-2xl w-fit mx-auto border-2 border-amber-500/50 shadow-xl">
-                        <p className="text-gray-800 font-semibold">
+                    <div className="relative z-10 py-3 px-6 bg-white rounded-2xl w-fit mx-auto border-2 border-amber-500/50 shadow-xl">
+                        <p className="text-gray-900 font-semibold">
                             حقوق این سایت برای <span className="font-bold text-amber-700 text-base md:text-lg">دکتر محمدمهدی حسینی</span> محفوظ است
                         </p>
                     </div>
@@ -119,10 +117,10 @@ export function Footer() {
                         // FIX AUD-055 (P2): developer credit link - rel=nofollow sponsored
                         // since this is a paid developer attribution, not an organic citation.
                         rel="nofollow sponsored noopener noreferrer"
-                        className="flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4 hover:scale-105 transition-transform duration-300 group z-20"
+                        className="relative z-10 flex flex-col md:flex-row gap-3 md:gap-4 w-full justify-center items-center px-4 hover:scale-105 transition-transform duration-300 group"
                     >
-                        <div className="flex items-center gap-3 bg-white/95 rounded-full px-4 py-2 shadow-lg border border-amber-300/50 group-hover:border-amber-500 transition-colors">
-                            <p className="text-gray-800 font-medium">
+                        <div className="flex items-center gap-3 bg-white rounded-full px-4 py-2 shadow-lg border border-amber-300/50 group-hover:border-amber-500 transition-colors">
+                            <p className="text-gray-900 font-medium">
                                 طراحی و توسعه و بهینه‌سازی
                             </p>
                             <span className="font-bold text-amber-700 text-base md:text-lg">پوریا حبیب اله زاده</span>

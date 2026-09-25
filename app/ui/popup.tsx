@@ -23,7 +23,7 @@ export default function PopupEitaa() {
     const timer = setTimeout(() => {
       setShow(true);
       sessionStorage.setItem('entekhab-popup-shown', '1');
-    }, 6000);
+    }, 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -65,7 +65,7 @@ export default function PopupEitaa() {
             width: 'min(440px, 90vw)',
             maxWidth: '90vw',
             maxHeight: '85vh',
-            overflowY: 'auto',
+            overflowY: 'auto', overflowX: 'hidden',
             background: 'linear-gradient(135deg, #fffde7 0%, #ffffff 40%, #ecfdf5 100%)',
             border: '2px solid rgba(16, 185, 129, 0.25)',
             borderRadius: '24px',
@@ -164,7 +164,7 @@ export default function PopupEitaa() {
             marginRight: 'auto',
           }}>
             آینده تو با یک انتخاب درست رقم می‌خورد. بیش از ۸ سال تجربه و ۵۰۰+ قبولی
-            در پزشکی و مهندسی. جلسه اول کاملاً رایگان!
+            در پزشکی و مهندسی. با یک جلسه متوجه تفاوت می شوید!
           </p>
 
           {/* Stats bar */}
@@ -218,12 +218,11 @@ export default function PopupEitaa() {
                 animate={{ scale: [1, 1.03, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               >
-                مشاوره انتخاب رشته رایگان
+                مشاوره انتخاب رشته تخصصی
               </motion.span>
             </Link>
             <a
               href="tel:09931434970"
-              dir="ltr"
               style={{
                 display: 'block',
                 width: '100%',
@@ -236,9 +235,11 @@ export default function PopupEitaa() {
                 borderRadius: '14px',
                 textDecoration: 'none',
                 marginBottom: '0.75rem',
+                direction: 'rtl',
               }}
             >
-              تماس مستقیم: 0993 143 4970
+              <span>تماس مستقیم: </span>
+              <bdi dir="ltr" style={{ unicodeBidi: 'isolate' }}>0993 143 4970</bdi>
             </a>
           </div>
 

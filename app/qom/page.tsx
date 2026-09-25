@@ -11,7 +11,7 @@ import { webPageSchema, qomServiceSchema, reviewsGraph } from '../lib/schema-dat
 
 export const metadata = {
   title: 'بهترین مشاور کنکور تجربی و ریاضی در قم',
-  description: 'ارائه حرفه‌ای‌ترین مشاوره کنکور تجربی و ریاضی در قم توسط دکتر حسینی. برنامه‌ریزی شخصی، جلسات مشاوره حضوری در قم و تدریس فیزیک و شیمی. رزرو جلسه رایگان.',
+  description: 'ارائه حرفه‌ای‌ترین مشاوره کنکور تجربی و ریاضی در قم توسط دکتر حسینی. برنامه‌ریزی شخصی، جلسات مشاوره حضوری در قم و تدریس فیزیک و شیمی. رزرو جلسه تخصصی.',
   alternates: { canonical: '/qom' },
 };
 
@@ -34,7 +34,7 @@ export default function Main() {
       })()}
       <QomSchema />
       <PageSectionsNav mode="qom" />
-      <Introduction mode="qom" />
+      <Introduction mode="qom" breadcrumbsItems={[{ label: 'خانه', href: '/' }, { label: 'مشاوره در قم' }]} />
       <WhatDoWeDo mode='qom' />
       <ReviewsSection />
       <Tops mode='qom' />

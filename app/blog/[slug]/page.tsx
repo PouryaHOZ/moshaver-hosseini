@@ -470,9 +470,9 @@ import { WeblogPageSkeleton } from '@/app/ui/skeletons';
 
 //             {/* CTA Card */}
 //             <div className="bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl shadow-lg p-6 text-white">
-//               <h3 className="text-xl font-bold mb-3">مشاوره رایگان</h3>
+//               <h3 className="text-xl font-bold mb-3">مشاوره تخصصی</h3>
 //               <p className="text-amber-50 mb-4 text-sm">
-//                 برای دریافت مشاوره رایگان با ما در تماس باشید
+//                 برای دریافت مشاوره تخصصی با ما در تماس باشید
 //               </p>
 //               <Link
 //                 href="/contactus"

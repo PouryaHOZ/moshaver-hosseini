@@ -70,15 +70,13 @@ const MODE_CONTENT: Record<CTAMode, ModeContent> = {
     ),
     ctaOffer: (
       <>
-        اولین جلسه مشاوره تحصیلی شما{' '}
-        <span className="text-emerald-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">رایگان</span>{' '}
-        است!
+        همین الان اولین جلسه مشاوره و برنامه ریزی کنکورتان را تجربه کنید!
       </>
     ),
     ctaButtonEmoji: '📞',
     ctaButtonText: (
       <>
-        درخواست <span className="text-emerald-100">مشاوره کنکور رایگان</span>
+        درخواست <span className="text-emerald-100">مشاوره کنکور تخصصی</span>
       </>
     ),
     ctaButtonClass: 'bg-amber-600 hover:bg-amber-700',
@@ -115,15 +113,13 @@ const MODE_CONTENT: Record<CTAMode, ModeContent> = {
     ),
     ctaOffer: (
       <>
-        اولین جلسه مشاوره و برنامه‌ریزی تلفنی شما{' '}
-        <span className="text-emerald-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">رایگان</span>{' '}
-        است!
+        با اولین جلسه مشاوره و برنامه‌ریزی کنکور متوجه تفاوتمان می شوید!
       </>
     ),
     ctaButtonEmoji: '📞',
     ctaButtonText: (
       <>
-        درخواست <span className="text-emerald-100">مشاوره تلفنی (رایگان)</span>
+        درخواست <span className="text-emerald-100">مشاوره تلفنی</span>
       </>
     ),
     ctaButtonClass: 'bg-emerald-600 hover:bg-emerald-700',
@@ -159,9 +155,7 @@ const MODE_CONTENT: Record<CTAMode, ModeContent> = {
     ),
     ctaOffer: (
       <>
-        رزرو اولین جلسه{' '}
-        <span className="text-emerald-600 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">رایگان</span>{' '}
-        است! (ظرفیت محدود)
+        رزرو اولین جلسه مشاوره (ظرفیت محدود)
       </>
     ),
     ctaButtonEmoji: '📞',
@@ -243,11 +237,11 @@ const MODE_CONTENT: Record<CTAMode, ModeContent> = {
     ),
     ctaOffer: (
       <>
-        <strong>جلسه اول مشاوره انتخاب رشته کاملاً رایگان است</strong> — همین حالا تماس بگیرید!
+        <strong>همین الان اولین جلسه مشاوره انتخاب رشته تان را تجربه کنید!</strong>
       </>
     ),
     ctaButtonEmoji: '🎯',
-    ctaButtonText: 'مشاوره انتخاب رشته رایگان',
+    ctaButtonText: 'مشاوره انتخاب رشته تخصصی',
     ctaButtonClass: 'bg-emerald-600 hover:bg-emerald-700',
     ctaSecondaryText: 'یا کانال ایتای ما را دنبال کنید',
     finalMessage: (

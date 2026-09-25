@@ -98,7 +98,7 @@ export default function CTA() {
                             ${prefersReducedMotion ? '' : 'animate-[pulse-glow_2s_ease-in-out_infinite]'}
                             group
                         `}
-                        aria-label="تماس با مشاور کنکور دکتر حسینی برای مشاوره رایگان"
+                        aria-label="تماس با مشاور کنکور دکتر حسینی برای مشاوره تخصصی"
                     >
                         <PhoneIcon className='size-5 md:size-6 text-white'/>
                         {/* Pulse ring effect */}
@@ -123,8 +123,8 @@ export default function CTA() {
                                 className='text-xs md:text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline block'
                             >
                                 <span dir='ltr' className="text-3xl md:text-5xl block text-transparent bg-clip-text bg-linear-to-br from-amber-500 to-amber-700 font-bold">0993 143 4970</span>
-                                <span className="hidden sm:inline">همین الان برای مشاوره <span className="text-amber-500">رایگان</span> تماس بگیرید!</span>
-                                <span className="inline sm:hidden">تماس برای مشاوره <span className="text-amber-500">رایگان</span>!</span>
+                                <span className="hidden sm:inline">همین الان برای مشاوره ای <span className="text-amber-500">کاملا حرفه ای</span> تماس بگیرید!</span>
+                                <span className="inline sm:hidden">تماس برای مشاوره ای <span className="text-amber-500">کاملا حرفه ای</span>!</span>
                             </div>
                         </a>
                     </div>

@@ -10,6 +10,8 @@ import WebVitalsReporter from './ui/web-vitals-reporter';
 import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
 import PopupEitaa from './ui/popup';
+import PromoBanner from './ui/promo-banner';
+import ScrollToTop from './ui/scroll-to-top';
 
 export const metadata: Metadata = {
   title: {
@@ -158,13 +160,19 @@ export default function RootLayout({
           پرش به محتوای اصلی
         </a>
         <PopupEitaa />
-        <Header />
+        {/* ScrollToTop — scrolls to top on every route change (Next.js App Router preserves scroll otherwise) */}
+        <ScrollToTop />
+        {/* === Sticky merged header: PromoBanner + Header stay together when scrolling === */}
+        <div className="sticky top-0 z-50 w-full shadow-md">
+          <PromoBanner />
+          <Header />
+        </div>
         <ClientCtaWrapper />
         {/* FIX AUD-039 (P2): moved <Schema /> from <head> to top of <body>. */}
         <Schema />
         {/* FIX AUD-057 (P3): Speculation Rules for likely-next navigations. */}
         <SpeculationRules />
-        <main id="main" className='pt-20'>
+        <main id="main">
           {children}
         </main>
         <Footer />

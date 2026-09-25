@@ -174,7 +174,7 @@ const STUDENT_CATEGORIES: readonly StudentCategory[] = [
     title: 'قبولی‌های رشته انسانی',
     subtitle: 'دانشجویان ممتاز در رشته‌های حقوق، روانشناسی و علوم انسانی',
     students: ENSANI_STUDENTS,
-    initialVisible: 1, // Show only 1 initially
+    initialVisible: 3, // Show 3 initially
   },
 ] as const;
 

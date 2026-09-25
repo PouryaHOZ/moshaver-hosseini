@@ -39,7 +39,7 @@ export default function TeachingPage() {
       })()}
       <QomSchema />
       <PageSectionsNav mode="qomTeaching" />
-      <Introduction mode="qomTeaching" />
+      <Introduction mode="qomTeaching" breadcrumbsItems={[{ label: 'خانه', href: '/' }, { label: 'قم', href: '/qom' }, { label: 'تدریس فیزیک و شیمی' }]} />
       <WhatDoWeDo mode='qomTeaching' />
       <ReviewsSection />
       <Tops mode='qomTeaching' />

@@ -49,11 +49,11 @@
   display: inline-block;
 }
 .link {
-	@apply hover:text-amber-500 font-bold w-fit
+        @apply hover:text-amber-500 font-bold w-fit
 }
 
 .button {
-	@apply  border-2 border-solid border-amber-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-amber-200 hover:bg-amber-50 focus:ring-3 focus:ring-amber-200;
+        @apply  border-2 border-solid border-amber-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-amber-200 hover:bg-amber-50 focus:ring-3 focus:ring-amber-200;
 }
 
 .shimmer{
@@ -65,51 +65,51 @@
 }
 
 @keyframes home-top-float-text{
-	0% {bottom:0px}
-	50% {bottom:50px}
-	100% {bottom:0px}
+        0% {bottom:0px}
+        50% {bottom:50px}
+        100% {bottom:0px}
 }
 
 @keyframes home-top-color-changing-text{
-	0% {color:forestgreen;}
-	33% {color:cornflowerblue;}
-	67% {color:darkorange;}
-	100% {color:forestgreen;}
+        0% {color:forestgreen;}
+        33% {color:cornflowerblue;}
+        67% {color:darkorange;}
+        100% {color:forestgreen;}
 }
 
 /* Modern UI Enhancements */
 @keyframes pulse-glow {
-	0%, 100% {
-		transform: scale(1);
-		box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
-	}
-	50% {
-		transform: scale(1.02);
-		box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
-	}
+        0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+        50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+        }
 }
 
 @keyframes float {
-	0%, 100% {
-		transform: translateY(0px);
-	}
-	50% {
-		transform: translateY(-10px);
-	}
+        0%, 100% {
+                transform: translateY(0px);
+        }
+        50% {
+                transform: translateY(-10px);
+        }
 }
 
 @keyframes shimmer {
-	0% {
-		background-position: -1000px 0;
-	}
-	100% {
-		background-position: 1000px 0;
-	}
+        0% {
+                background-position: -1000px 0;
+        }
+        100% {
+                background-position: 1000px 0;
+        }
 }
 
 /* Smooth scrolling */
 html {
-	scroll-behavior: smooth;
+        scroll-behavior: smooth;
 }
 
 @keyframes blob {
@@ -141,21 +141,21 @@ html {
 
 /* Custom scrollbar for TOC */
 .custom-scrollbar::-webkit-scrollbar {
-	width: 6px;
+        width: 6px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-	background: #f1f1f1;
-	border-radius: 10px;
+        background: #f1f1f1;
+        border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-	background: #f59e0b;
-	border-radius: 10px;
+        background: #f59e0b;
+        border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #d97706;
+        background: #d97706;
 }
 
 @keyframes gradient-animation {
@@ -171,119 +171,119 @@ html {
 
 /* Enhanced card styles */
 .card-modern {
-	@apply bg-white rounded-2xl shadow-lg active:shadow-2xl hover:shadow-2xl transition-all duration-300 border border-gray-100;
+        @apply bg-white rounded-2xl shadow-lg active:shadow-2xl hover:shadow-2xl transition-all duration-300 border border-gray-100;
 }
 
 .card-modern.group:hover {
-	transform: translateY(-5px);
+        transform: translateY(-5px);
 }
 .card-modern.group:active {
-	transform: translateY(-5px) scale(1.02);
+        transform: translateY(-5px) scale(1.02);
 }
 
 /* Gradient backgrounds */
 .gradient-primary {
-	background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
 }
 
 .gradient-secondary {
-	background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
 }
 
 .gradient-hero {
-	background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #d1fae5 100%);
+        background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #d1fae5 100%);
 }
 
 /* Trust badge styles */
 .trust-badge {
-	@apply inline-flex items-center gap-2 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full shadow-md border border-amber-200;
+        @apply inline-flex items-center gap-2 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full shadow-md border border-amber-200;
 }
 
 /* Enhanced button styles */
 .btn-primary {
-	@apply px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+        @apply px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
 }
 
 .btn-secondary {
-	@apply px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+        @apply px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
 }
 
 /* Section spacing */
 .section-padding {
-	@apply py-16 md:py-24 px-4 md:px-8;
+        @apply py-16 md:py-24 px-4 md:px-8;
 }
 
 /* Text gradient */
 .text-gradient {
-	background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
+        background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
 }
 
 /* Typography plugin styles for blog content */
 .prose {
-	@apply text-gray-800 leading-relaxed;
+        @apply text-gray-800 leading-relaxed;
 }
 
 .prose h1 {
-	@apply text-3xl md:text-4xl font-bold text-gray-900 mt-8 mb-4 pb-3 border-b-2 border-amber-200;
+        @apply text-3xl md:text-4xl font-bold text-gray-900 mt-8 mb-4 pb-3 border-b-2 border-amber-200;
 }
 
 .prose h2 {
-	@apply text-2xl md:text-3xl font-bold text-gray-800 mt-8 mb-4;
+        @apply text-2xl md:text-3xl font-bold text-gray-800 mt-8 mb-4;
 }
 
 .prose h3 {
-	@apply text-xl md:text-2xl font-semibold text-gray-800 mt-6 mb-3;
+        @apply text-xl md:text-2xl font-semibold text-gray-800 mt-6 mb-3;
 }
 
 .prose p {
-	@apply mb-6 leading-8 text-base md:text-lg;
+        @apply mb-6 leading-8 text-base md:text-lg;
 }
 
 .prose ul, .prose ol {
-	@apply mb-6 mr-6 space-y-2;
+        @apply mb-6 mr-6 space-y-2;
 }
 
 .prose ul {
-	@apply list-disc;
+        @apply list-disc;
 }
 
 .prose ol {
-	@apply list-decimal;
+        @apply list-decimal;
 }
 
 .prose li {
-	@apply leading-7;
+        @apply leading-7;
 }
 
 .prose a {
-	@apply text-amber-600 hover:text-amber-800 underline transition-colors;
+        @apply text-amber-600 hover:text-amber-800 underline transition-colors;
 }
 
 .prose img {
-	@apply rounded-lg shadow-lg my-8 w-full;
+        @apply rounded-lg shadow-lg my-8 w-full;
 }
 
 .prose blockquote {
-	@apply border-r-4 border-amber-400 pr-4 my-6 italic text-gray-700;
+        @apply border-r-4 border-amber-400 pr-4 my-6 italic text-gray-700;
 }
 
 .prose code {
-	@apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+        @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
 }
 
 .prose pre {
-	@apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-6;
+        @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-6;
 }
 
 .prose pre code {
-	@apply bg-transparent p-0;
+        @apply bg-transparent p-0;
 }
 
 .prose hr {
-	@apply my-8 border-t-2 border-gray-200;
+        @apply my-8 border-t-2 border-gray-200;
 }
 
 /*

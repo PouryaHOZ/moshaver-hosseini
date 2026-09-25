@@ -5,7 +5,7 @@ import profile from '@/public/img/profile.webp';
 import divarIcon from '@/public/icons/divar.svg';
 import { FadeIn, ZoomIn } from '../ui/scroll-effector';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Breadcrumbs from '../ui/breadcrumbs';
 import QomSchema from '../ui/qom-schema';
 import { JsonLd } from '../ui/json-ld';
 import { webPageSchema } from '../lib/schema-data';
@@ -43,25 +43,17 @@ export default function ContactUs() {
               about: { '@id': 'https://moshaverhosseini.ir/#organization' },
             })} />
             <QomSchema />
-            <div className="min-h-screen pt-24 md:pt-28 pb-12 relative overflow-hidden">
+            {/* Unified breadcrumbs component (matches all other pages) */}
+            <Breadcrumbs items={[
+                { label: 'صفحه اصلی', href: '/' },
+                { label: 'تماس با ما' }
+            ]} />
+            <div className="min-h-screen pt-6 md:pt-8 pb-12 relative overflow-hidden">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-emerald-50 to-blue-50"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.1),transparent_70%)]"></div>
 
                 <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-8">
-                    {/* Breadcrumbs */}
-                    <div className="pt-4">
-                        <nav aria-label="Breadcrumb" className="mb-4">
-                            <ol className="flex items-center gap-2 text-sm text-gray-600">
-                                <li>
-                                    <Link href="/" className="hover:text-amber-600 transition-colors">صفحه اصلی</Link>
-                                </li>
-                                <li className="text-gray-500">/</li>
-                                <li className="text-gray-800 font-semibold">تماس با ما</li>
-                            </ol>
-                        </nav>
-                    </div>
-
                     {/* Header */}
                     <FadeIn>
                         <div className="text-center mb-12">

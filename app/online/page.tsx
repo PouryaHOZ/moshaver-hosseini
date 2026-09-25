@@ -42,7 +42,7 @@ export default function Main() {
         return rg ? <JsonLd data={rg} /> : null;
       })()}
       <PageSectionsNav mode="online"/>
-      <Introduction mode="online"/>
+      <Introduction mode="online" breadcrumbsItems={[{ label: 'خانه', href: '/' }, { label: 'مشاوره آنلاین' }]} />
       <WhatDoWeDo mode="online"/>
       <ReviewsSection />
       <Tops mode='online'/>

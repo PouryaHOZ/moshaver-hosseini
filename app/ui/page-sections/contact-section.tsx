@@ -62,6 +62,17 @@ const ContactSection = memo(function ContactSection({ eventUrl }: ContactSection
           </span>{' '}
           برای تماس مشاور کلیک کنید.
         </a>
+        {/* Response time notice — placed directly under the SMS button */}
+        <div className="mt-3 flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-xl px-3 py-2 border border-emerald-200">
+          <svg className="size-4 md:size-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
+            پاسخ به پیامک‌ها حداکثر ظرف{' '}
+            <span className="font-extrabold text-emerald-700">۴۸ ساعت</span>{' '}
+            (و معمولاً کمتر) ارسال می‌شود.
+          </p>
+        </div>
       </div>
     </div>
   );

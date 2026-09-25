@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Breadcrumbs from '../ui/breadcrumbs';
 import Image from 'next/image';
 import Link from 'next/link';
 import profile from '@/public/img/profile.webp';
@@ -61,6 +62,11 @@ export default function AboutPage() {
 
   return (
     <ZoomIn>
+      <Breadcrumbs items={[
+          { label: 'خانه', href: '/' },
+          { label: 'درباره ما' }
+        ]} />
+
       <JsonLd data={webPageSchema({
         path: '/about',
         name: 'درباره دکتر محمدمهدی حسینی - مشاور کنکور و مدرس فیزیک و شیمی',
