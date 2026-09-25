@@ -1,3 +1,12 @@
+# pnpm 12+ uses `allowBuilds` (map of package → boolean)
 allowBuilds:
+  chromedriver: true
   sharp: true
   unrs-resolver: true
+
+# pnpm 10.x (Netlify) uses `onlyBuiltDependencies` (list of package names).
+# Kept here for backward compatibility — pnpm 12 ignores this field but pnpm 10 reads it.
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  - chromedriver
