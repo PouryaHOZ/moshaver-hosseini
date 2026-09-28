@@ -43,10 +43,15 @@ const nextConfig = {
   trailingSlash: false,
   // FIX AUD-027 (P1): suppress X-Powered-By header (security hygiene).
   poweredByHeader: false,
-  // FIX AUD-059 (P3): smaller deployment bundle for self-hosted / container deploys.
-  // Standalone output mode produces a minimal self-contained server in .next/standalone
-  // that doesn't require node_modules at runtime — ideal for Docker multi-stage builds.
-  output: 'standalone',
+  // FIX AUD-059 (P3): standalone output disabled for Chabokan compatibility.
+  // Chabokan runs `next start` (not `node .next/standalone/server.js`), and
+  // Next.js warns: "next start does not work with output: standalone configuration."
+  // This mismatch caused llms.txt and other routes to fail intermittently for
+  // Google's crawler. With standalone disabled, `next start` serves everything
+  // correctly — including public/ files (llms.txt, ai-catalog.json, favicon, etc.)
+  // and route handlers (robots.txt, sitemap.xml, llms.txt, feed.xml).
+  // For Docker deployments, the Dockerfile copies the full .next/ + public/ + node_modules.
+  // output: 'standalone',
 
   // FIX AUD-060 (P3): enable gzip/brotli compression (also handled by Vercel CDN).
   compress: true,
