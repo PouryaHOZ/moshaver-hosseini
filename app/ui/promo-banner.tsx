@@ -30,10 +30,6 @@ export default function PromoBanner() {
           className="absolute -bottom-16 -right-16 size-40 rounded-full bg-emerald-300/30 blur-3xl animate-pulse"
           style={{ animationDelay: '1.5s' }}
         />
-        <div
-          className="absolute top-1/2 left-1/3 size-24 rounded-full bg-amber-200/20 blur-2xl animate-pulse"
-          style={{ animationDelay: '0.8s' }}
-        />
 
         {/* === LAYER 3: Shimmer sweep === */}
         <div
@@ -47,42 +43,19 @@ export default function PromoBanner() {
         />
 
         {/* === LAYER 4: Content ===
-            Mobile: ~16vh (1/6 of screen), PC: ~7vh (much shorter) */}
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 py-2 md:py-1.5 h-full min-h-[16vh] md:min-h-[7vh] gap-0.5 md:gap-1">
-          {/* Headline */}
-          <div className="flex items-center gap-2 md:gap-3">
-            <span className="text-amber-200 text-base md:text-base drop-shadow-md">✦</span>
-            <p className="text-white font-extrabold text-sm md:text-base leading-tight drop-shadow-lg">
-              انتخاب رشته تخصصی با دکتر حسینی، بهترین مشاور کنکور
-            </p>
-            <span className="text-amber-200 text-base md:text-base drop-shadow-md">✦</span>
-          </div>
+            Heading-sized text matching the first section's H1 scale.
+            Mobile: bigger text (text-2xl), less side padding (px-2) so it fills the width.
+            PC: slightly taller to fit the larger heading. */}
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-2 md:px-4 py-2 md:py-2 h-full min-h-[18vh] md:min-h-[10vh] gap-1 md:gap-1.5">
+          {/* Headline — heading-sized, fills mobile width */}
+          <h2 className="text-white font-extrabold text-2xl sm:text-3xl md:text-3xl lg:text-4xl leading-tight drop-shadow-lg tracking-tight">
+            انتخاب رشته تخصصی کنکور با دکتر حسینی!
+          </h2>
 
-          {/* Subtext */}
-          <p className="text-emerald-50 text-xs md:text-xs font-medium leading-relaxed">
-            یکبار فرصت انتخاب رشته داری، فرصت طلاییت رو از دست نده!
+          {/* Subtext — one cohesive line */}
+          <p className="text-emerald-50 text-sm sm:text-base md:text-base font-medium leading-relaxed">
+            یکبار فرصت انتخاب رشته داری؛ با بهترین‌ها انجام بده!
           </p>
-
-          {/* CTA pill */}
-          <div className="mt-0.5 md:mt-0 inline-flex items-center gap-1.5 md:gap-2 bg-white/15 backdrop-blur-md px-3 md:px-3.5 py-1 md:py-0.5 rounded-full border border-white/30 shadow-lg group-hover:bg-white/25 transition-all duration-300">
-            <span className="text-white text-[10px] md:text-xs font-bold">
-              مشاهده و انتخاب رشته
-            </span>
-            <svg
-              className="size-3 md:size-3 text-white group-hover:-translate-x-1 transition-transform duration-300"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M11 17l-5-5m0 0l5-5m-5 5h12"
-              />
-            </svg>
-          </div>
         </div>
 
         {/* === LAYER 5: Bottom accent strip === */}

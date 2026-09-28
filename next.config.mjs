@@ -44,7 +44,9 @@ const nextConfig = {
   // FIX AUD-027 (P1): suppress X-Powered-By header (security hygiene).
   poweredByHeader: false,
   // FIX AUD-059 (P3): smaller deployment bundle for self-hosted / container deploys.
-  // output: 'standalone', // TEMP: disabled for preview
+  // Standalone output mode produces a minimal self-contained server in .next/standalone
+  // that doesn't require node_modules at runtime — ideal for Docker multi-stage builds.
+  output: 'standalone',
 
   // FIX AUD-060 (P3): enable gzip/brotli compression (also handled by Vercel CDN).
   compress: true,
