@@ -1,0 +1,31 @@
+# docker-compose.yml — easy local Docker dev/preview for moshaver-hosseini
+# Usage:
+#   docker compose up --build        # build + run on http://localhost:3000
+#   docker compose up -d --build     # detached (background) mode
+#   docker compose logs -f           # follow logs
+#   docker compose down              # stop + remove container
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moshaver-hosseini
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      # Inject your real env vars here (or use --env-file):
+      # - NEXT_PUBLIC_BASE_URL=https://moshaverhosseini.ir
+      # - DATABASE_URL=...
+      # - BALE_BOT_TOKEN=...
+      # - GA_MEASUREMENT_ID=G-LL8NF2QGS5
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
