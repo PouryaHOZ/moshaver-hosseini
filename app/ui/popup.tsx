@@ -141,14 +141,43 @@ export default function PopupEitaa() {
             </div>
           </motion.div>
 
-          {/* Title */}
+          {/* Title with star sparkles */}
           <div style={{ position: 'relative', zIndex: 1 }}>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1f2937', margin: '0 0 0.15rem' }}>
-              انتخاب رشته کنکور
+            {/* Star sparkles row */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.5rem' }} aria-hidden="true">
+              <span style={{ color: '#f59e0b', fontSize: '0.9rem' }}>✦</span>
+              <span style={{ color: '#f59e0b', fontSize: '0.7rem', opacity: 0.6 }}>✧</span>
+              <span style={{ color: '#f59e0b', fontSize: '0.9rem' }}>✦</span>
+            </div>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1f2937', margin: '0 0 0.15rem' }}>
+              انتخاب رشته تخصصی کنکور
             </h2>
-            <p style={{ fontSize: '1.1rem', fontWeight: 600, color: '#10b981', margin: '0 0 0.8rem' }}>
-              با دکتر حسینی
+            <p style={{ fontSize: '1.1rem', fontWeight: 600, color: '#10b981', margin: '0 0 0.6rem' }}>
+              با دکتر حسینی!
             </p>
+            {/* Cohesive subtext from banner */}
+            <p style={{ fontSize: '0.85rem', color: '#6b7280', fontWeight: 500, margin: '0 0 0.8rem', fontStyle: 'italic' }}>
+              یکبار فرصت انتخاب رشته داری؛ با بهترین‌ها انجام بده!
+            </p>
+          </div>
+
+          {/* Trust badge — rating + review count (matches banner) */}
+          <div style={{
+            position: 'relative',
+            zIndex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.5rem',
+            margin: '0 0 1rem',
+            padding: '0.4rem 0.75rem',
+            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(245, 158, 11, 0.08))',
+            borderRadius: '999px',
+            border: '1px solid rgba(16, 185, 129, 0.2)',
+          }}>
+            <span style={{ color: '#f59e0b', fontSize: '0.8rem', letterSpacing: '1px' }}>★★★★★</span>
+            <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#10b981' }}>۴.۹</span>
+            <span style={{ fontSize: '0.75rem', color: '#6b7280' }}>(۲۵ نظر دانش‌آموز)</span>
           </div>
 
           {/* Marketing copy */}
