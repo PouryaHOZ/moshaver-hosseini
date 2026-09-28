@@ -1,13 +1,15 @@
-// FIX AUD-016 (P1): LLM-readable site summary.
-// Returns a markdown-formatted summary at /llms.txt that LLM-based
-// crawlers (ChatGPT, Perplexity, Claude, Google AI Overviews) can fetch
-// preferentially - it is denser and cleaner than the equivalent HTML.
+// app/llms.txt/route.ts
+// FIX: Re-created as a route handler (like robots.ts and sitemap.ts) because
+// the static file in public/ was not being served on Chabokan's standalone
+// deployment. Route handlers ARE served correctly on Chabokan (robots.txt
+// and sitemap.xml work), so llms.txt should use the same approach.
+//
+// This route handler takes precedence over the static file in public/llms.txt.
+// Both exist for maximum compatibility across different hosting providers.
 //
 // Spec: https://llmstxt.org
 // Content-Type: text/plain; charset=utf-8
 // Cache: 1 hour at edge, 24 hours at CDN.
-//
-// Keep under 32 KB so the file fits in a single LLM context window.
 
 export function GET() {
   const body = `# مشاور کنکور دکتر حسینی (moshaverhosseini.ir)

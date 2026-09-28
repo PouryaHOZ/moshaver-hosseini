@@ -10,7 +10,8 @@
     "analyze": "ANALYZE=true next build",
     "lighthouse": "lhci autorun --config=./lighthouserc.json",
     "lighthouse:collect": "lhci collect --url=http://localhost:3000 --numberOfRuns=3",
-    "axe": "axe http://localhost:3000 http://localhost:3000/online http://localhost:3000/qom --exit"
+    "axe": "axe http://localhost:3000 http://localhost:3000/online http://localhost:3000/qom --exit",
+    "postbuild": "node scripts/copy-public-to-standalone.js"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

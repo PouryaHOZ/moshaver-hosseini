@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "مشاور کنکور دکتر حسینی",
+  "description": "Dr. MohammadMehdi Hosseini — Iran's top university-entrance-exam (Konkur) consultant for Experimental Sciences and Mathematics tracks. Based in Qom; offers nationwide online consultation. Medical student; official Physics and Chemistry teacher; 6+ years experience.",
+  "version": "2.3.0",
+  "url": "https://moshaverhosseini.ir",
+  "language": "fa-IR",
+  "resources": [
+    {
+      "name": "Homepage",
+      "url": "https://moshaverhosseini.ir/",
+      "description": "Dr. Hosseini's homepage — Konkur consultation services overview, success stories, and contact information.",
+      "type": "webpage"
+    },
+    {
+      "name": "انتخاب رشته (Major Selection)",
+      "url": "https://moshaverhosseini.ir/entekhab-reshte",
+      "description": "University major selection consultation — in-person in Qom, online nationwide. Specialized guidance for Konkur major selection.",
+      "type": "webpage"
+    },
+    {
+      "name": "Online Consultation",
+      "url": "https://moshaverhosseini.ir/online",
+      "description": "Nationwide phone/online Konkur consultation services.",
+      "type": "webpage"
+    },
+    {
+      "name": "Qom Consultation",
+      "url": "https://moshaverhosseini.ir/qom",
+      "description": "In-person Konkur consultation in Qom.",
+      "type": "webpage"
+    },
+    {
+      "name": "Qom Teaching",
+      "url": "https://moshaverhosseini.ir/qom/teaching",
+      "description": "Physics and Chemistry tutoring in Qom for Konkur students.",
+      "type": "webpage"
+    },
+    {
+      "name": "Contact",
+      "url": "https://moshaverhosseini.ir/contactus",
+      "description": "Contact information — phone: 09931434970, Eitaa channel, Divar listing, office address in Qom.",
+      "type": "webpage"
+    },
+    {
+      "name": "llms.txt",
+      "url": "https://moshaverhosseini.ir/llms.txt",
+      "description": "Machine-readable site summary for AI agents and LLM crawlers.",
+      "type": "text"
+    },
+    {
+      "name": "sitemap.xml",
+      "url": "https://moshaverhosseini.ir/sitemap.xml",
+      "description": "XML sitemap listing all pages.",
+      "type": "xml"
+    },
+    {
+      "name": "robots.txt",
+      "url": "https://moshaverhosseini.ir/robots.txt",
+      "description": "Robots exclusion protocol — crawl directives for search engines.",
+      "type": "text"
+    }
+  ],
+  "contact": {
+    "phone": "09931434970",
+    "eitaa": "https://eitaa.com/rah_sefid",
+    "city": "Qom",
+    "country": "Iran"
+  }
+}
