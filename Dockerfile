@@ -1,6 +1,9 @@
 # ============================================================================
 # Multi-stage Dockerfile for Next.js 16 (moshaver-hosseini)
-# Produces a minimal runtime image using Next.js standalone output.
+# Uses npm (pre-installed in node image) instead of pnpm to avoid downloading
+# pnpm from a registry (which times out from Iran's Docker network).
+# Uses Chabokan's own npm mirror (mirror2.chabokan.net) which is accessible
+# from inside Docker on Chabokan's infrastructure.
 # ============================================================================
 
 # ─── Stage 1: deps ─────────────────────────────────────────────────────────
@@ -8,33 +11,31 @@ FROM node:24-alpine AS deps
 
 WORKDIR /app
 
-# Install pnpm v10 via npm (uses the mirror registry, unlike corepack which
-# hardcodes registry.npmjs.org and times out from Iran).
-# Mirror options (uncomment one):
-#   https://registry.npmmirror.com/      — Chinese mirror (accessible from Iran)
-#   https://mirror2.chabokan.net/npm/    — Chabokan mirror (fastest from Chabokan)
-RUN npm install -g pnpm@10.30.3 --registry=https://registry.npmmirror.com/
+# Configure npm to use Chabokan's mirror with extended timeouts.
+# Chabokan mirror is accessible from inside Docker on Chabokan's network.
+# Alternative mirrors (if this one doesn't work):
+#   https://registry.npmmirror.com/      — Chinese mirror
+#   https://registry.npmjs.org/          — Default (may timeout in Iran)
+RUN npm config set registry https://mirror2.chabokan.net/npm/ \
+    && npm config set network-timeout 120000 \
+    && npm config set fetch-retries 5 \
+    && npm config set fetch-retry-mintimeout 20000 \
+    && npm config set fetch-retry-maxtimeout 120000
 
-# Configure pnpm to use the mirror with extended timeouts for Iran network
-RUN pnpm config set registry https://registry.npmmirror.com/ \
-    && pnpm config set network-timeout 120000 \
-    && pnpm config set fetch-retries 5 \
-    && pnpm config set fetch-retry-mintimeout 20000 \
-    && pnpm config set fetch-retry-maxtimeout 120000
+# Copy lockfile + package.json (use package-lock.json for npm ci)
+COPY package-lock.json package.json ./
 
-# Copy lockfile + workspace config + package.json first (better layer cache)
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
-
-# Install with frozen lockfile + extended timeout
-RUN pnpm install --frozen-lockfile --network-timeout 120000
+# Install with npm ci (faster than npm install, uses package-lock.json)
+RUN npm ci --network-timeout 120000
 
 # ─── Stage 2: builder ──────────────────────────────────────────────────────
 FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# Install pnpm via npm (same mirror approach as stage 1)
-RUN npm install -g pnpm@10.30.3 --registry=https://registry.npmmirror.com/
+# Configure npm mirror (same as stage 1)
+RUN npm config set registry https://mirror2.chabokan.net/npm/ \
+    && npm config set network-timeout 120000
 
 # Copy installed node_modules from deps stage
 COPY --from=deps /app/node_modules ./node_modules
@@ -46,8 +47,8 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-# Build the project — produces .next/standalone (self-contained server)
-RUN pnpm build
+# Build the project using npm (not pnpm) — npm is pre-installed, no download needed
+RUN npm run build
 
 # ─── Stage 3: runner ────────────────────────────────────────────────────────
 FROM node:24-alpine AS runner
