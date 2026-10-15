@@ -13,11 +13,24 @@ RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
 
 WORKDIR /app
 
+# Configure npm/pnpm to use an Iranian-accessible mirror with extended timeouts.
+# registry.npmjs.org times out from inside Docker in Iran (ETIMEDOUT/ERR_SOCKET_TIMEOUT).
+# Options (uncomment the one that works from your location):
+#   - Chabokan mirror: https://mirror2.chabokan.net/npm/  (fast from Chabokan/Iran)
+#   - Chinese mirror:  https://registry.npmmirror.com/      (generally accessible from Iran)
+#   - Default:         https://registry.npmjs.org/           (may timeout in Iran)
+RUN pnpm config set registry https://registry.npmmirror.com/ \
+    && pnpm config set network-timeout 120000 \
+    && pnpm config set fetch-retries 5 \
+    && pnpm config set fetch-retry-mintimeout 20000 \
+    && pnpm config set fetch-retry-maxtimeout 120000
+
 # Copy only lockfile + workspace config + package.json first (better layer cache)
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 
 # Install with frozen lockfile (CI-safe; fails fast if lockfile is stale)
-RUN pnpm install --frozen-lockfile
+# --network-timeout 120000 = 2 minutes per package download (handles slow Iran connections)
+RUN pnpm install --frozen-lockfile --network-timeout 120000
 
 # ─── Stage 2: builder ──────────────────────────────────────────────────────
 # Build the Next.js project (produces .next/standalone + .next/static)
