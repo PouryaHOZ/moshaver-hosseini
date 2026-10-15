@@ -86,7 +86,6 @@ export default function VideoIntroductionPlayer({ ariaLabel, autoPlayOnView = fa
                 className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-700 ${isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 aria-label={ariaLabel}
             >
-                <source src="/videos/introduction-video-480.webm" type="video/webm" />
                 <source src="/videos/introduction-video-480.mp4" type="video/mp4" />
                 <track kind="captions" src="/videos/introduction-video-fa.vtt" srcLang="fa" label="فارسی" default />
                 Your browser does not support the video tag.

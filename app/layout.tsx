@@ -2,15 +2,12 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import Schema from './ui/schema';
 import SpeculationRules from './ui/speculation-rules';
 import WebVitalsReporter from './ui/web-vitals-reporter';
 import { Header, Footer } from './ui/header-footer';
 import ClientCtaWrapper from './ui/client-cta-wrapper';
 import PopupEitaa from './ui/popup';
-import PromoBanner from './ui/promo-banner';
 import ScrollToTop from './ui/scroll-to-top';
 
 export const metadata: Metadata = {
@@ -47,9 +44,9 @@ export const metadata: Metadata = {
   other: {
     // Preconnect hints rendered as <link> tags in <head>
     link: [
-      '<link rel="preconnect" href="https://www.clarity.ms" />',
+      '<link rel="preconnect" href="https://www.clarity.ms https://scripts.clarity.ms" />',
       '<link rel="preconnect" href="https://scripts.clarity.ms" />',
-      '<link rel="dns-prefetch" href="https://www.clarity.ms" />',
+      '<link rel="dns-prefetch" href="https://www.clarity.ms https://scripts.clarity.ms" />',
       '<link rel="dns-prefetch" href="https://www.googletagmanager.com" />',
     ],
   },
@@ -162,9 +159,7 @@ export default function RootLayout({
         <PopupEitaa />
         {/* ScrollToTop — scrolls to top on every route change (Next.js App Router preserves scroll otherwise) */}
         <ScrollToTop />
-        {/* === Sticky merged header: PromoBanner + Header stay together when scrolling === */}
         <div className="sticky top-0 z-50 w-full shadow-md">
-          <PromoBanner />
           <Header />
         </div>
         <ClientCtaWrapper />
@@ -177,8 +172,6 @@ export default function RootLayout({
         </main>
         <Footer />
         {/* FIX AUD-066 (P3): enable Vercel Analytics + SpeedInsights for field RUM. */}
-        <Analytics />
-        <SpeedInsights />
         {/* FIX AUD-065 (P3): useReportWebVitals for field CWV collection. */}
         <WebVitalsReporter />
         {/* FIX AUD-067 (P3): Microsoft Clarity session replay + heatmap analytics.
@@ -187,7 +180,7 @@ export default function RootLayout({
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms https://scripts.clarity.ms/tag/"+i;
                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             })(window, document, "clarity", "script", "uxyf3b96z5");
           `}
